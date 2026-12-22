@@ -112,9 +112,10 @@ body:not(.shut) .recurtain { opacity: .66; pointer-events: auto; }
 /* 배경 음악 재생 바: 오른쪽 위 빈 곳(왼쪽 위 ( CURTAIN )와 짝) */
 .bgm { position: absolute; top: 8px; right: calc(var(--side) + 4px); z-index: 40; display: flex; align-items: center; gap: 8px; max-width: min(250px, calc(100vw - 2 * var(--side) - 130px)); color: var(--cream); }
 .bgm[hidden] { display: none; }
-.bgm-btn { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
-.bgm-btn::before { content: ""; position: absolute; width: 26px; height: 26px; border: 1.2px solid currentColor; border-radius: 50%; opacity: .7; transition: opacity .2s, scale .2s; }
-.bgm-btn:hover::before { opacity: 1; scale: 1.08; }
+.bgm-btn { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+/* 동그라미는 단추 한가운데에 못 박는다(아이폰 사파리는 위치를 안 주면 왼쪽에 붙여 그린다) */
+.bgm-btn::before { content: ""; position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border: 1.2px solid currentColor; border-radius: 50%; opacity: .7; transition: opacity .2s, scale .2s; pointer-events: none; }
+@media (hover: hover) { .bgm-btn:hover::before { opacity: 1; scale: 1.08; } }
 .bgm-btn:active::before { scale: .94; }
 .bgm-btn svg { width: 10px; height: 10px; fill: currentColor; }
 .bgm .i-pause, .bgm.on .i-play { display: none; }
