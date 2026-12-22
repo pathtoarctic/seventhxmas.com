@@ -137,6 +137,8 @@
       "label": "NEIGHBOURS",
       "ko": "배너 교환한 이웃 홈",
       "list": [
+        { "name": "늑골 안의 푸른 심장", "url": "https://justiceloves.me", "image": "https://club.purewith.me/banner/justice.gif" },
+        { "name": "When the Flame Goes Out", "url": "https://burns.love", "image": "https://club.purewith.me/banner/burns.png" },
         { "name": "영원의 형태", "url": "https://evig.tistory.com/", "image": "https://tistory1.daumcdn.net/tistory/9134542/skin/images/evig.png" },
         { "name": "수취인 불명", "url": "https://blind-letter.tistory.com", "image": "https://tistory1.daumcdn.net/tistory/8911850/skin/images/blindletter.png" }
       ]
