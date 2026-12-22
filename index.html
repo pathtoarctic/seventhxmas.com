@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Seventh Christmas</title>
+<meta name="description" content="INFO · PROMPT · PAIR LIST · THE TEST">
+<meta name="theme-color" content="#0c1321">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%233d5c8e%27/%3E%3Cpath d=%27M16 26 5.6 15.4A5.6 5.6 0 0 1 16 8.6a5.6 5.6 0 0 1 10.4 6.8Z%27 fill=%27%23ebe5d6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wdth,wght@0,62.5..100,300..800;1,62.5..100,300..800&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&family=Noto+Serif+KR:wght@900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/hub.css">
+</head>
+<body class="shut">
+<!-- 커튼(그림은 curtain.js가 그린다). 열면 두 폭이 양옆으로 걷혀 좁게 몰린 채 남는다 -->
+<div class="cur" aria-hidden="true"><canvas></canvas></div>
+
+<!-- 대문: 하트 조명 위에 크림색으로 찍은 글씨. 아무 데나 누르면 커튼이 열린다 -->
+<section class="gate" aria-label="대문">
+  <div class="g-t">
+    <div class="g-mast"></div>
+    <div class="g-row"><p class="g-l"></p><span class="g-plus" aria-hidden="true">+</span><p class="g-r"></p></div>
+  </div>
+  <button type="button" class="g-open" aria-label="커튼 열기"></button>
+</section>
+
+<main id="main" inert></main>
+<button type="button" class="recurtain" aria-label="커튼 닫기">( CURTAIN )</button>
+<!-- 배경 음악 재생 바(bgm.js가 채운다). 유튜브 화면은 1px 투명이라 보이지 않는다 -->
+<div class="bgm" role="region" aria-label="배경 음악" hidden></div>
+
+
+<script type="module" src="assets/js/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- 허브(인포) 배너 만들기: 200×40 배너를 3배(600×120)로 그린다. tools/make-banner.mjs가 이 쪽을 찍어 media/banner-info.png로 저장한다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>banner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wdth,wght@62.5..100,300..800&family=Inter:wght@500;600&family=Mrs+Saint+Delafield&display=swap">
+<style>
+  html, body { margin: 0; background: #0c1321; }
+  .bn { position: relative; width: 600px; height: 120px; overflow: hidden; color: #f3ecd7; }
+  .bn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .mast { position: absolute; left: 50%; top: 4px; translate: -50% 0; display: flex; flex-direction: column; align-items: center; }
+  .small { font: 600 15px/1 "Noto Serif Display", serif; font-stretch: 62.5%; letter-spacing: .14em; }
+  .big { margin-top: 1px; font: 600 104px/.78 "Noto Serif Display", serif; font-stretch: 62.5%; transform: scaleX(.72); white-space: nowrap; }
+  .script { position: absolute; left: 50%; bottom: -6px; translate: 80% 0; rotate: -8deg; font: 400 50px/1 "Mrs Saint Delafield", cursive; white-space: nowrap; }
+  .side { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 7px; font: 600 11px/1.25 Inter, sans-serif; letter-spacing: .08em; }
+  .side.l { left: 26px; } .side.r { right: 26px; align-items: flex-end; text-align: right; }
+  .dots { display: flex; gap: 4px; } .dots i { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .pill { padding: 3px 8px 2px; border: 1.3px solid currentColor; border-radius: 999px; font-size: 10px; letter-spacing: .1em; }
+  .rule { position: absolute; left: 26px; right: 26px; bottom: 9px; height: 7px; display: flex; align-items: center; opacity: .8; }
+  .rule::before { content: ""; position: absolute; left: 0; right: 0; top: 3px; height: 1.3px; background: currentColor; }
+  .rule i { position: absolute; top: 0; width: 1.3px; height: 7px; background: currentColor; }
+  .grain { position: absolute; inset: 0; opacity: .5; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+</style>
+</head>
+<body>
+<div class="bn" id="bn">
+  <canvas></canvas>
+  <div class="mast"><span class="small">THE</span><span class="big">SEVENTH</span><span class="script">Christmas</span></div>
+  <div class="grain"></div>
+</div>
+<script type="module">
+  import { makeCurtain } from '../assets/js/curtain.js';
+  const W = 600, H = 120, gif = location.search.includes('gif'), Q = new URLSearchParams(location.search), num = (k, d) => (Q.has(k) ? +Q.get(k) : d);
+  const c = makeCurtain(document.querySelector('#bn canvas'), { keep: () => (gif ? 0.16 : 0), light: 2.3, grain: gif ? num('grain', 0) : 1 });
+  c.resize(); c.set(0);
+  window.curtain = c;
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+
+  /* ── 움직이는 배너(GIF): 첫 장면은 닫힌 커튼 + 제목(움직이지 않는 곳에서도 제목이 보이게) → 제목이 지고 커튼이 걷힘 → 빈 무대
+        → 커튼이 천천히 닫히며 하트 조명이 켜짐 → 밑단이 흔들리며 멈추고 제목이 떠오름 → 처음으로 ── */
+  const easeClose = (t) => 0.5 - Math.cos(Math.PI * t) / 2;                                   // 처음부터 조금씩 움직이고 끝에서 사뿐히
+  const easeOpen = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+  function timeline() {
+    const F = [], add = (q, dir, swing, text, cs, x = false) => F.push({ q, dir, swing, text, cs, x });
+    add(0, 1, 0, 1, 420);                                                                    // 닫힌 커튼 + 제목(4.2초)
+    for (let i = 1; i <= 3; i++) add(0, 1, 0, 1 - i / 3, 7);                                 // 제목이 지고
+    const open = num('open', 8); for (let i = 1; i <= open; i++) add(easeOpen(i / open), 1, 0, 0, Math.round(112 / open));    // 걷힘
+    add(1, -1, 0, 0, 60);                                                                    // 빈 무대
+    const close = num('close', 28); for (let i = 1; i <= close; i++) add(1 - easeClose(i / close), -1, 0, 0, Math.round(350 / close), i === close); // 다 닫힌 순간은 정확히(주름 되살리기) // 3.5초 동안 천천히 닫힘
+    const settle = 10; for (let i = 1; i <= settle; i++) { const z = i * 100; add(0, -1, 15 * Math.exp(-z / 300) * Math.sin((z / 1000) * Math.PI * 2 * 1.4), Math.min(1, i / 7), 10); } // 흔들리며 멈춤 + 제목
+    return F;
+  }
+  // 색 줄이기(미디언 컷)
+  function palette(samples, n) {
+    let boxes = [samples];
+    const range = (b) => { const lo = [255, 255, 255], hi = [0, 0, 0]; for (const s of b) for (let k = 0; k < 3; k++) { if (s[k] < lo[k]) lo[k] = s[k]; if (s[k] > hi[k]) hi[k] = s[k]; } return hi.map((h, k) => h - lo[k]); };
+    while (boxes.length < n) {
+      let bi = -1, best = -1, ch = 0;
+      boxes.forEach((b, i) => { if (b.length < 2) return; const r = range(b), m = Math.max(...r), score = m * Math.sqrt(b.length); if (score > best) { best = score; bi = i; ch = r.indexOf(m); } });
+      if (bi < 0) break;
+      const b = boxes[bi].sort((x, y) => x[ch] - y[ch]), mid = b.length >> 1;
+      boxes.splice(bi, 1, b.slice(0, mid), b.slice(mid));
+    }
+    return boxes.map((b) => { const s = [0, 0, 0]; for (const x of b) for (let k = 0; k < 3; k++) s[k] += x[k]; return s.map((v) => Math.round(v / b.length)); });
+  }
+  // GIF LZW
+  function lzw(min, idx) {
+    const clear = 1 << min, eoi = clear + 1, out = [];
+    let size = min + 1, next = eoi + 1, cur = 0, bits = 0, dict = new Map();
+    const emit = (code) => { cur |= code << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>>= 8; bits -= 8; } };
+    emit(clear);
+    let prefix = idx[0];
+    for (let i = 1; i < idx.length; i++) {
+      const k = idx[i], key = prefix * 256 + k, v = dict.get(key);
+      if (v !== undefined) { prefix = v; continue; }
+      emit(prefix);
+      if (next === 4096) { emit(clear); dict = new Map(); size = min + 1; next = eoi + 1; }
+      else { if (next >= 1 << size) size++; dict.set(key, next++); }
+      prefix = k;
+    }
+    emit(prefix); emit(eoi);
+    if (bits > 0) out.push(cur & 255);
+    return out;
+  }
+  window.makeGif = async (textUrl) => {
+    const text = new Image(); text.src = textUrl; await text.decode();
+    const cv = document.querySelector('#bn canvas'), out = document.createElement('canvas'); out.width = W; out.height = H;
+    const g = out.getContext('2d', { willReadFrequently: true });
+    const tl = timeline(), last = tl[tl.length - 1];
+    const frames = tl.map((f) => {
+      c.set(f.q, f.dir, f.swing);
+      g.globalAlpha = 1; g.fillStyle = '#0c1321'; g.fillRect(0, 0, W, H);
+      g.drawImage(cv, 0, 0, W, H);
+      if (f.text > 0) { g.globalAlpha = f.text; g.drawImage(text, 0, 0, W, H); g.globalAlpha = 1; }
+      return { px: g.getImageData(0, 0, W, H).data, cs: f.cs, exact: f.cs >= 30 || f.x || f === last }; // 오래 머무는 장면은 정확히(남은 얼룩 지우기)
+    });
+    // 팔레트: 127색 + 투명 1
+    const samples = [];
+    frames.forEach((f, fi) => { for (let i = (fi * 7) % 23; i < W * H; i += 23) samples.push([f.px[i * 4], f.px[i * 4 + 1], f.px[i * 4 + 2]]); });
+    const NC = num('colors', 64), BITS = Math.max(2, Math.ceil(Math.log2(NC))), T = (1 << BITS) - 1, pal = palette(samples, T);
+    const near = new Uint8Array(32768);
+    for (let r = 0; r < 32; r++) for (let gg = 0; gg < 32; gg++) for (let b = 0; b < 32; b++) {
+      const R = r * 8 + 4, G = gg * 8 + 4, B = b * 8 + 4; let bi = 0, bd = 1e9;
+      pal.forEach((p, i) => { const d = (p[0] - R) ** 2 * 3 + (p[1] - G) ** 2 * 4 + (p[2] - B) ** 2 * 2; if (d < bd) { bd = d; bi = i; } });
+      near[(r << 10) | (gg << 5) | b] = bi;
+    }
+    const DITHER = num('dither', 0), TOL = num('tol', 7) ** 2 * 9; // 7: 눈에 안 띄는 변화는 버려서 400KB대 // 아주 살짝만(파일 크기)
+    const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+    const bytes = [];
+    const push = (...a) => { for (const x of a) bytes.push(x); }, u16 = (v) => push(v & 255, (v >> 8) & 255), str = (s) => { for (const ch of s) bytes.push(ch.charCodeAt(0)); };
+    str('GIF89a'); u16(W); u16(H); push(0xf0 | (BITS - 1), 0, 0);
+    for (let i = 0; i <= T; i++) { const p = pal[i] || [0, 0, 0]; push(p[0], p[1], p[2]); }
+    push(0x21, 0xff, 0x0b); str('NETSCAPE2.0'); push(3, 1, 0, 0, 0);
+    let prev = null, delayAt = -1, delay = 0; const sizes = [];
+    const setDelay = () => { if (delayAt >= 0) { bytes[delayAt] = delay & 255; bytes[delayAt + 1] = (delay >> 8) & 255; } };
+    for (const f of frames) {
+      const idx = new Uint8Array(W * H);
+      for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) {
+        const d = (bayer[(y & 3) * 4 + (x & 3)] / 16 - 0.47) * DITHER;
+        const r = Math.min(255, Math.max(0, f.px[i * 4] + d)) >> 3, gg = Math.min(255, Math.max(0, f.px[i * 4 + 1] + d)) >> 3, b = Math.min(255, Math.max(0, f.px[i * 4 + 2] + d)) >> 3;
+        idx[i] = near[(r << 10) | (gg << 5) | b];
+        if (prev && TOL && !f.exact) { const q = pal[prev[i]], dr = q[0] - f.px[i * 4], dg = q[1] - f.px[i * 4 + 1], db = q[2] - f.px[i * 4 + 2]; if (dr * dr * 3 + dg * dg * 4 + db * db * 2 < TOL) idx[i] = prev[i]; }
+      }
+      let x0 = 0, y0 = 0, x1 = W - 1, y1 = H - 1;
+      if (prev) {
+        x0 = W; y0 = H; x1 = -1; y1 = -1;
+        for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i++) if (idx[i] !== prev[i]) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 < 0) { delay += f.cs; setDelay(); continue; } // 그대로면 앞 장면을 그만큼 더 오래
+      }
+      const w = x1 - x0 + 1, h = y1 - y0 + 1, sub = new Uint8Array(w * h);
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y + y0) * W + x + x0; sub[y * w + x] = prev && idx[i] === prev[i] ? T : idx[i]; }
+      const startAt = bytes.length;
+      push(0x21, 0xf9, 4, (1 << 2) | (prev ? 1 : 0)); delayAt = bytes.length; delay = f.cs; u16(delay); push(prev ? T : 0, 0);
+      push(0x2c); u16(x0); u16(y0); u16(w); u16(h); push(0);
+      push(BITS); const data = lzw(BITS, sub);
+      for (let i = 0; i < data.length; i += 255) { const part = data.slice(i, i + 255); push(part.length, ...part); }
+      push(0); sizes.push(bytes.length - startAt);
+      prev = idx;
+    }
+    push(0x3b);
+    let bin = ''; const u8 = new Uint8Array(bytes); for (let i = 0; i < u8.length; i += 0x8000) bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+    return { b64: btoa(bin), frames: frames.length, size: u8.length, sizes: sizes.map((s) => Math.round(s / 1024)).join(' ') };
+  };
+</script>
+</body>
+</html>

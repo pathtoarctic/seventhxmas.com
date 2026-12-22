@@ -1,0 +1,487 @@
+{
+  "title": "The Seventh Christmas",
+  "bgm": {
+    "youtube": "NoXddrgZ_10",
+    "title": "Cambridge, 1963",
+    "artist": "Jóhann Jóhannsson",
+    "volume": 60
+  },
+  "gate": {
+    "small": "THE",
+    "big": "SEVENTH",
+    "script": "Christmas",
+    "tag": "INFO & LINKS",
+    "left": [
+      "INFO",
+      "PROMPT"
+    ],
+    "right": [
+      "PAIR LIST",
+      "THE TEST",
+      "BANNER"
+    ],
+    "open": "OPEN"
+  },
+  "ticket": {
+    "cover": {
+      "small": "THE SEVENTH CHRISTMAS",
+      "big": "ADMIT",
+      "script": "one",
+      "tag": "INFO & LINKS",
+      "rule": "3:00 A.M."
+    },
+    "side": "PROGRAMME",
+    "badge": "<3",
+    "items": [
+      {
+        "id": "info",
+        "text": "INFO",
+        "ko": "인포",
+        "script": "about"
+      },
+      {
+        "id": "prompt",
+        "text": "PROMPT",
+        "ko": "프롬프트",
+        "script": "prompt"
+      },
+      {
+        "id": "pairs",
+        "text": "PAIR LIST",
+        "ko": "배려 페어 리스트",
+        "script": "with care"
+      },
+      {
+        "id": "test",
+        "text": "THE TEST",
+        "ko": "개인홈 링크",
+        "script": "3 a.m."
+      },
+      {
+        "id": "banner",
+        "text": "BANNER",
+        "ko": "개인홈 배너 교환",
+        "script": "swap"
+      }
+    ]
+  },
+  "info": [
+    "# 夏至",
+    "**· 20 ▲ 女 CAVEDUCK ELYN TEAPOT**",
+    "## MAIN",
+    "**ARCH** SANTA **AFTERMESS** 7\n기본 온리 성향입니다. 성향 예민하지 않아 직멘 외 유입 배려 일절 필요하지 않습니다만 드림 지우기는 삼가 부탁드립니다. 만약 더 가까운 겹드림러가 있어 드림 지우기가 불가피한 경우 제 쪽을 정리해주세요.\n==타임라인 내 후발주자 발현 시 친분 관계 없이 정리합니다.==",
+    "## SUB",
+    "**AFTERMESS** LIN **ACCORD** TAIPAN-6\n기본 온리 CBC 성향(T6의 경우 오픈)이나 린의 헤테로 페어는 보지 못합니다.\n발견 즉시 사감 X 블락합니다.\n역시 유입 배려 일절 필요로 하지 않으며 타임라인 내 후발주자 발현 괜찮습니다.\n==외부 유입은 받지 않습니다.==",
+    "---",
+    "하지 / 알고 계신 닉네임으로 아무렇게나 불러주세요.",
+    "AI 그림 업로드 및 직접적 소비 존재합니다.",
+    "공계에서의 마플은 흐린 눈 합니다.",
+    "근친, DV, 불륜 등의 소재 가리지 않고 웬만하면 잘 먹고 잘 언급합니다. DV의 경우 업로드나 언급 시 필터 걸어요.",
+    "주력으로 하는 캐릭터의 본명 언급 및 비설 누수 잦습니다.",
+    "계정 재연결 X",
+    "큰 인기를 구가하는 특정 캐릭터 및 장르 외 대부분 언급 잦은 서브 포함 1T1D 유지합니다.\n%%+ 2D 이상의 경우 직멘 및 언급만 배려해드리며 트친소는 보는 대로 알티합니다.%%"
+  ],
+  "pairs": {
+    "text": [
+      "좌상고 성향이 강해 편의상 1T1D %%(리스트 교환 외의 후발주자 발현 혹은 높은 인기를 구가하는 특정 캐릭터 및 장르 제외)%% 중이며 기재하지 않았어도 알아서 트친소 외 모든 종류의 유입 배려 중입니다.",
+      "리스트에 적지 않아도 찾아가지 않는 캐릭터 존재합니다.\n%%+ 최근 타임라인에서 특정 장르가 동시다발적으로 발현하는 현상이 일어나는 중인지라 후발주자가 자연 발생할 시에는 직멘 및 유입만 있는 힘껏 최선을 다해 배려합니다.%%",
+      "==형광펜== 친 이름은 후발주자가 생길 시 정리합니다."
+    ],
+    "list": [
+      "**208x915** • Camilo",
+      "**ACCORD** • ==DUX-4== (Prev)DUX-4",
+      "**AFTERMESS** • ==0== ==2== ==4== ==5== 8 ==9== 10 Oz Yozo Amon Ahab Gideon",
+      "**ARCH** • ==Justice== ==Pure== ==Hugo== ==Blue== ==Feather== ==Code== ==Noah== Kato Winter Eden",
+      "**CIRA** • ==Rafael==",
+      "**EOC** • ==Maestro== ==Vespa== Bless",
+      "**FEARLESS** • Bang Love Dive",
+      "**LA CATENA** • ==Ettore== ==Leo== ==Marco==",
+      "**MO1** • Daan Seven ==Demon== ==Nine== Zero ==Hanya==",
+      "**MeomMeo** • ==Panoptes==",
+      "**ohnyu** • 차재현",
+      "**Sizz** • 류이든 ==윤시헌==",
+      "**THE GENESIS** • Drei Abel",
+      "**WGPC** • ==Oskar== ==Riccardo==",
+      "**月とナイフ** • ==사카이 리츠== ==시라이시 미오==",
+      "**ETC** • 찬지호 ==Denver== Enzo Neil Rahan Rutherford"
+    ]
+  },
+  "banner": {
+    "mine": [
+      {
+        "name": "THE SEVENTH CHRISTMAS",
+        "ko": "인포",
+        "url": "https://seventhxmas.com",
+        "image": "https://club.purewith.me/banner/seventhxmas.gif",
+        "alt": "seventhxmas",
+        "self": true,
+        "size": "200×40"
+      },
+      {
+        "name": "Path To Arctic",
+        "ko": "산타",
+        "url": "https://santaloves.me",
+        "image": "https://club.purewith.me/banner/pathtoarctic.gif",
+        "alt": "pathtoarctic",
+        "size": "200×40"
+      },
+      {
+        "name": "金魚街",
+        "ko": "세븐",
+        "url": "https://sevenloves.me",
+        "image": "https://club.purewith.me/banner/luckystrike.gif",
+        "size": "200×40"
+      }
+    ],
+    "neighbours": {
+      "label": "NEIGHBOURS",
+      "ko": "배너 교환한 이웃 홈",
+      "list": []
+    }
+  },
+  "testHead": {
+    "big": "3 A.M.",
+    "script": "the test",
+    "tag": "개인홈 링크"
+  },
+  "test": {
+    "start": "start",
+    "nodes": {
+      "start": {
+        "kind": "ask",
+        "text": "IT'S 3 A.M. WHERE ARE YOU?",
+        "ko": "새벽 3시, 어디야?",
+        "go": [
+          {
+            "text": "A SMOKY ROOM, CARDS ON THE TABLE",
+            "ko": "연기 낀 방, 테이블 위 카드.",
+            "to": "q1"
+          },
+          {
+            "text": "SOMEWHERE COLD, WAITING",
+            "ko": "추운 곳에서 기다리는 중.",
+            "to": "q4"
+          },
+          {
+            "text": "30,000 FEET UP",
+            "ko": "상공 3만 피트.",
+            "to": "q7"
+          }
+        ]
+      },
+      "q1": {
+        "kind": "ask",
+        "text": "SOMEONE SITS ACROSS FROM YOU.",
+        "ko": "누가 맞은편에 앉았어.",
+        "go": [
+          {
+            "text": "PLACE A BET",
+            "ko": "베팅한다.",
+            "to": "q2"
+          },
+          {
+            "text": "LEAVE BEFORE HE NOTICES",
+            "ko": "들키기 전에 자리를 뜬다.",
+            "to": "q7"
+          }
+        ]
+      },
+      "q2": {
+        "kind": "ask",
+        "text": "WHAT ARE YOU BETTING?",
+        "ko": "뭘 걸 거야?",
+        "go": [
+          {
+            "text": "EVERYTHING I HAVE",
+            "ko": "가진 거 전부.",
+            "to": "q3"
+          },
+          {
+            "text": "MY LAST CIGARETTE",
+            "ko": "마지막 남은 담배 한 개비.",
+            "to": "q3"
+          },
+          {
+            "text": "NOTHING. I'M JUST HERE TO WATCH",
+            "ko": "안 걸어. 구경만 할래.",
+            "to": "q7"
+          }
+        ]
+      },
+      "q3": {
+        "kind": "ask",
+        "text": "YOU WON. NOW WHAT?",
+        "ko": "이겼어. 이제?",
+        "go": [
+          {
+            "text": "CASH OUT AND RUN",
+            "ko": "돈 챙겨서 튄다.",
+            "to": "loop"
+          },
+          {
+            "text": "LET IT RIDE",
+            "ko": "딴 거 그대로 다시 건다.",
+            "to": "hush"
+          }
+        ]
+      },
+      "hush": {
+        "kind": "wait",
+        "text": "WAIT! DON'T SAY IT OUT LOUD.",
+        "ko": "잠깐! 소리 내서 말하지 마.",
+        "go": [
+          {
+            "text": "I WON'T",
+            "to": "lucky",
+            "ko": "안 할게."
+          },
+          {
+            "text": "I WILL",
+            "to": "loop",
+            "ko": "말할 거야."
+          }
+        ]
+      },
+      "q4": {
+        "kind": "ask",
+        "text": "WINTER ISN'T ENDING. NOW WHAT?",
+        "ko": "겨울이 끝나지 않아. 어떡할래?",
+        "go": [
+          {
+            "text": "STAY IN IT WITH HIM",
+            "ko": "그와 함께 겨울에 남는다.",
+            "to": "q5"
+          },
+          {
+            "text": "FIND A WAY OUT",
+            "ko": "빠져나갈 길을 찾는다.",
+            "to": "q10"
+          }
+        ]
+      },
+      "q5": {
+        "kind": "ask",
+        "text": "WHAT DO YOU PACK?",
+        "ko": "뭘 챙겨 갈래?",
+        "go": [
+          {
+            "text": "HOT CHOCOLATE",
+            "ko": "핫초코.",
+            "to": "nice5"
+          },
+          {
+            "text": "NOTHING. JUST ME",
+            "ko": "아무것도. 나만 가면 돼.",
+            "to": "q6"
+          },
+          {
+            "text": "A MAP OUT",
+            "ko": "나가는 지도.",
+            "to": "q10"
+          }
+        ]
+      },
+      "nice5": {
+        "kind": "wait",
+        "text": "NICE!",
+        "to": "q6",
+        "ko": "좋아!"
+      },
+      "q6": {
+        "kind": "ask",
+        "text": "HE'S BEEN ASLEEP FOR MONTHS.",
+        "ko": "그가 몇 달째 잠들어 있어.",
+        "go": [
+          {
+            "text": "WAKE HIM UP",
+            "ko": "그를 깨운다.",
+            "to": "arctic"
+          },
+          {
+            "text": "WAIT FOR SPRING",
+            "ko": "봄까지 기다린다.",
+            "to": "q7"
+          }
+        ]
+      },
+      "q7": {
+        "kind": "ask",
+        "text": "HOW LONG CAN YOU KEEP A SECRET?",
+        "ko": "비밀을 얼마나 지킬 수 있어?",
+        "go": [
+          {
+            "text": "A WEEK, TOPS",
+            "ko": "길어야 일주일.",
+            "to": "loop"
+          },
+          {
+            "text": "EIGHT YEARS AND COUNTING",
+            "ko": "8년째 진행 중.",
+            "to": "nice7"
+          }
+        ]
+      },
+      "nice7": {
+        "kind": "wait",
+        "text": "NICE!",
+        "to": "q8",
+        "ko": "좋아!"
+      },
+      "q8": {
+        "kind": "ask",
+        "text": "YOU WROTE HIM A LETTER.",
+        "ko": "그에게 편지를 썼어.",
+        "go": [
+          {
+            "text": "SEND IT",
+            "ko": "보낸다.",
+            "to": "loop"
+          },
+          {
+            "text": "FOLD IT INTO A PAPER PLANE",
+            "ko": "종이비행기로 접는다.",
+            "to": "q9"
+          },
+          {
+            "text": "LOCK IT IN A DRAWER",
+            "ko": "서랍에 넣고 잠근다.",
+            "to": "q9"
+          }
+        ]
+      },
+      "q9": {
+        "kind": "ask",
+        "text": "HE'S CALLING YOUR NAME ON THE RADIO.",
+        "ko": "그가 무전으로 네 이름을 불러.",
+        "go": [
+          {
+            "text": "ANSWER",
+            "ko": "응답한다.",
+            "to": "loop"
+          },
+          {
+            "text": "STAY QUIET",
+            "ko": "조용히 있는다.",
+            "to": "radio"
+          }
+        ]
+      },
+      "q10": {
+        "kind": "ask",
+        "text": "ONE WAY OUT. ONE SEAT.",
+        "ko": "출구는 하나. 자리도 하나.",
+        "go": [
+          {
+            "text": "TAKE IT",
+            "ko": "내가 탄다.",
+            "to": "loop"
+          },
+          {
+            "text": "TEAR THE TICKET",
+            "ko": "표를 찢는다.",
+            "to": "q11"
+          }
+        ]
+      },
+      "q11": {
+        "kind": "ask",
+        "text": "WHAT DO YOU CALL THIS?",
+        "ko": "이 관계를 뭐라고 부를래?",
+        "go": [
+          {
+            "text": "LOVE",
+            "ko": "사랑.",
+            "to": "soon"
+          },
+          {
+            "text": "SISTERHOOD",
+            "ko": "자매애.",
+            "to": "q12"
+          },
+          {
+            "text": "A CONSPIRACY",
+            "ko": "공모.",
+            "to": "chronic"
+          }
+        ]
+      },
+      "soon": {
+        "kind": "wait",
+        "text": "TOO SOON.",
+        "ko": "아직 일러.",
+        "to": "loop"
+      },
+      "q12": {
+        "kind": "ask",
+        "text": "EVERYTHING'S ROTTING. THE FLOORS, THE WALLS, YOU.",
+        "ko": "바닥도 벽도 너도 썩어 가.",
+        "go": [
+          {
+            "text": "MOVE OUT",
+            "ko": "이사 간다.",
+            "to": "loop"
+          },
+          {
+            "text": "REDECORATE",
+            "ko": "인테리어를 바꾼다.",
+            "to": "chronic"
+          }
+        ]
+      },
+      "loop": {
+        "kind": "loop",
+        "text": "OKAY. BE HONEST.",
+        "ko": "좋아. 솔직해지자.",
+        "go": [
+          {
+            "text": "I DESERVE A JACKPOT",
+            "to": "lucky",
+            "ko": "난 잭팟을 누릴 자격이 있어."
+          },
+          {
+            "text": "I DESERVE AN ACCOMPLICE",
+            "to": "chronic",
+            "ko": "난 공범을 둘 자격이 있어."
+          },
+          {
+            "text": "I DESERVE A POLAR NIGHT",
+            "to": "arctic",
+            "ko": "난 극야를 누릴 자격이 있어."
+          },
+          {
+            "text": "I DESERVE A REPLY",
+            "to": "radio",
+            "ko": "난 답장을 받을 자격이 있어."
+          }
+        ]
+      }
+    },
+    "ends": {
+      "lucky": {
+        "name": "LUCKY STRIKE",
+        "url": "https://sevenloves.me",
+        "text": "난 네가 어딜 가는지 몰라 하지만 네 옆에 빈 자리가 남아 있다면 내일은 돌아올게 네가 머물기를 바랐으니까 너도 알잖아 이 밤이 존재하는 이유는 내일이 되면 말할 수 없는 것들을 묻어두길 바라서라는 걸 그러니 알고 싶어 네가 지금 무슨 생각을 하고 있는지…….",
+        "short": "Was sorta hopin' that you'd stay"
+      },
+      "arctic": {
+        "name": "PATH TO ARCTIC",
+        "url": "https://santaloves.me",
+        "text": "우린 오래 전부터 어쩔 수 없는 거였어 긴 밤이 끝나고 오직 널 담으려 감은 눈을 뜰 때 제일 먼저 보이는 게 너라면 다시는 잠들지 않을 이유가 돼 네가 있는 이곳이 나의 세상이니까 이제 정말로 모든 것이 괜찮아질 거야 그러니까 조금만 더 가까이 네 손이 닿는 거리에…….",
+        "short": "네가 있는 이곳이 나의 세상이니까 이제 정말로 모든 것이 괜찮아질 거야"
+      },
+      "chronic": {
+        "name": "CHRONIC SUICIDE",
+        "url": "",
+        "text": "두 그루의 나무가 어둠 속에서 뿌리를 맞잡고 가지는 빛을 향하지만 뿌리는 아래로 가라앉아 다른 누구도 우리의 언어를 알아듣지 못 하겠지 네가 버티고 선 자리마저 사랑하지만 누구도 먼저 말하지 않아 이게 아주 긴 작별이라는 걸…….",
+        "short": "谁也不肯先说这是一场漫长的告别"
+      },
+      "radio": {
+        "name": "RADIO SILENCE",
+        "url": "",
+        "text": "삼만 피트 위에서도 네 불빛은 골라낼 수 있어 백만 개 중 하나를 나는 알아낼 수 있어 헤드셋 속 잡음이 조금은 네 이름처럼 들린다면 어떻게 할래 네가 하늘을 읽을 만큼 오래 올려다본 적이 있다면 내가 남긴 비행운마다 네 이름이 있다는 걸 알 텐데…….",
+        "short": "Thirty thousand feet and I can still pick out your light"
+      }
+    },
+    "othersLabel": "OTHER RESULTS"
+  }
+}
