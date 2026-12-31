@@ -1,69 +1,252 @@
 {
   "title": "The Seventh Christmas",
   "bgm": {
-    "youtube": "NoXddrgZ_10",
-    "title": "Cambridge, 1963",
-    "artist": "Jóhann Jóhannsson",
-    "volume": 60
-  },
-  "gate": {
-    "small": "THE",
-    "big": "SEVENTH",
-    "script": "Christmas",
-    "tag": "INFO & LINKS",
-    "left": [
-      "INFO",
-      "PROMPT"
-    ],
-    "right": [
-      "PAIR LIST",
-      "THE TEST",
-      "BANNER"
-    ],
-    "open": "OPEN"
-  },
-  "ticket": {
-    "cover": {
-      "small": "THE SEVENTH CHRISTMAS",
-      "big": "ADMIT",
-      "script": "one",
-      "tag": "INFO & LINKS",
-      "rule": "3:00 A.M."
-    },
-    "side": "PROGRAMME",
-    "badge": "<3",
-    "items": [
-      {
-        "id": "info",
-        "text": "INFO",
-        "ko": "인포",
-        "script": "about"
-      },
-      {
-        "id": "prompt",
-        "text": "PROMPT",
-        "ko": "프롬프트",
-        "script": "prompt"
-      },
-      {
-        "id": "pairs",
-        "text": "PAIR LIST",
-        "ko": "배려 페어 리스트",
-        "script": "with care"
-      },
-      {
-        "id": "test",
-        "text": "THE TEST",
-        "ko": "개인홈 링크",
-        "script": "3 a.m."
-      },
-      {
-        "id": "banner",
-        "text": "BANNER",
-        "ko": "개인홈 배너 교환",
-        "script": "swap"
-      }
+    "artist": "Arctic Monkeys",
+    "volume": 60,
+    "tracks": [
+      { "title": "Do I Wanna Know?", "youtube": "pqrUQrAcfo4" },
+      { "title": "R U Mine?", "youtube": "giLpYG11qxQ" },
+      { "title": "One For The Road", "youtube": "C4qJ4y-rDgs" },
+      { "title": "Arabella", "youtube": "80oOFk5tYps" },
+      { "title": "No. 1 Party Anthem", "youtube": "mGUjVbsYG6E" },
+      { "title": "Why'd You Only Call Me When You're High?", "youtube": "VsxlqmSDmBU" },
+      { "title": "Knee Socks", "youtube": "lyO-Sveg6a8" },
+      { "title": "I Wanna Be Yours", "youtube": "nyuo9-OjNNg" }
     ]
+  },
+  "sections": [
+    { "id": "info", "text": "INFO", "ko": "인포" },
+    { "id": "prompt", "text": "PROMPT", "ko": "프롬프트" },
+    { "id": "pairs", "text": "LIST", "ko": "배려 페어 리스트" },
+    { "id": "test", "text": "THE TEST", "ko": "개인홈 링크" },
+    { "id": "banner", "text": "BANNER", "ko": "개인홈 배너 교환" }
+  ],
+  "shop": [
+    {
+      "id": "lucky",
+      "price": "$7",
+      "stamp": "777",
+      "image": "media/lp/lucky.webp",
+      "alt": "LUCKY STRIKE 앨범 재킷. 기타가 걸린 초록 방에 어깨를 기대고 앉은 두 사람",
+      "color": { "sleeve": "#0c7a4a", "text": "#c6cf2f", "vinyl": "#c9d235", "label": "#e3d6ec" },
+      "poster": { "image": "media/poster/lucky.webp", "paper": "#d8473f", "ink": "#f1e4f5", "alt": "LUCKY STRIKE 포스터. 밤의 편의점 앞, 초록 상자에 앉아 기타를 치는 남자와 스탠드 마이크를 쥔 사람" },
+      "scratch": { "image": "media/scratch/lucky.webp", "alt": "LUCKY STRIKE 스크래치 카드 그림. 카세트와 이펙터가 널린 흰 바닥에 등을 맞대고 앉아 기타를 치는 두 사람" },
+      "polaroids": [
+        { "name": "7", "image": "media/polaroid/lucky-1.webp", "alt": "7 폴라로이드. 선글라스를 고쳐 쓰는, 목과 팔에 흉터가 있는 남자" },
+        { "name": "Clover", "image": "media/polaroid/lucky-2.webp", "alt": "Clover 폴라로이드. 밤 난간에서 담배를 문, 어깨에 용 문신이 있는 사람" }
+      ],
+      "tracks": [
+        { "title": "天光之前", "artist": "7 x CLOVER" },
+        { "title": "未講出口", "artist": "CLOVER" }
+      ]
+    },
+    {
+      "id": "arctic",
+      "price": "$12.25",
+      "image": "media/lp/arctic.webp",
+      "alt": "PATH TO ARCTIC 앨범 재킷. 빨간 연습실에서 드럼채를 쥔 남자와 가죽 재킷을 입은 여자",
+      "color": { "sleeve": "#d9203b", "text": "#10140f", "vinyl": "#1c2622", "label": "#f3efe9" },
+      "poster": { "image": "media/poster/arctic.webp", "paper": "#35a05c", "ink": "#f3efe9", "alt": "PATH TO ARCTIC 포스터. 레코드가 빼곡한 가게 바닥에 기대앉은, 앞머리가 하얀 남자와 붉은 눈의 단발머리 여자" },
+      "scratch": { "image": "media/scratch/arctic.webp", "alt": "PATH TO ARCTIC 스크래치 카드 그림. 녹음실 유리 너머 마이크 앞의 남자와 빨간 기타를 멘 단발머리 여자" },
+      "polaroids": [
+        { "name": "Veronica", "image": "media/polaroid/arctic-1.webp", "alt": "Veronica 폴라로이드. 파란 캔을 볼에 댄, 붉은 눈의 단발머리 여자" },
+        { "name": "Santa", "image": "media/polaroid/arctic-2.webp", "alt": "Santa 폴라로이드. 무대 앞에서 웃는, 앞머리가 하얀 남자" }
+      ],
+      "tracks": [
+        { "title": "Dear Snow", "artist": "Santa X Veronica" },
+        { "title": "AWAKE", "artist": "Santa" },
+        { "title": "Summer Out", "artist": "Veronica" },
+        { "title": "Chasing Your Season", "artist": "Santa X Veronica" }
+      ]
+    },
+    {
+      "id": "chronic",
+      "price": "$9.26",
+      "image": "media/lp/chronic.webp",
+      "alt": "CHRONIC SUICIDE 앨범 재킷. 청록 방에서 빨간 건반을 치는 여자와 팔에 용 문신이 있는 여자",
+      "color": { "sleeve": "#12988b", "text": "#d3f7e8", "vinyl": "#c41d4a", "label": "#d3f7e8" },
+      "poster": { "image": "media/poster/chronic.webp", "paper": "#c9b8ee", "ink": "#0d6158", "alt": "CHRONIC SUICIDE 포스터. 흰 꽃과 잡지가 흩어진 민트색 바닥에 머리를 맞대고 누운 두 여자" },
+      "scratch": { "image": "media/scratch/chronic.webp", "alt": "CHRONIC SUICIDE 스크래치 카드 그림. 스티커가 붙은 엘리베이터에서 베이스를 쥔 여자와 팔에 용 문신이 있는 여자" },
+      "polaroids": [
+        { "name": "Lin", "image": "media/polaroid/chronic-1.webp", "alt": "Lin 폴라로이드. 믹서 앞에서 헤드폰을 쓴, 머리를 묶은 여자" },
+        { "name": "Clover", "image": "media/polaroid/chronic-2.webp", "alt": "Clover 폴라로이드. 소파에 턱을 괸, 팔에 금빛 용 문신이 있는 여자" }
+      ],
+      "tracks": [
+        { "title": "林深", "artist": "LIN × CLOVER" }
+      ]
+    },
+    {
+      "id": "radio",
+      "price": "$121.50",
+      "image": "media/lp/radio.webp",
+      "alt": "RADIO SILENCE 앨범 재킷. 노란 방을 둥근 거울로 내려다본 듯한, 선글라스를 쓴 남자와 앉아 있는 여자",
+      "color": { "sleeve": "#bfb457", "text": "#23261f", "vinyl": "#86a4b0", "label": "#efe4cc" },
+      "poster": { "image": "media/poster/radio.webp", "paper": "#2c47e2", "ink": "#efe4cc", "alt": "RADIO SILENCE 포스터. 둥근 창 너머 파란 하늘을 등진, 선글라스를 쓴 남자와 마이크를 내미는 여자" },
+      "scratch": { "image": "media/scratch/radio.webp", "alt": "RADIO SILENCE 스크래치 카드 그림. 기타 가게에서 카메라를 든 선글라스 남자와 베이스를 메고 브이를 하는 여자" },
+      "polaroids": [
+        { "name": "Taipan-6", "image": "media/polaroid/radio-1.webp", "alt": "Taipan-6 폴라로이드. 기타 가게에서 기타를 멘, 선글라스를 쓴 남자" },
+        { "name": "Hound-9", "image": "media/polaroid/radio-2.webp", "alt": "Hound-9 폴라로이드. 스티커를 붙인 거울 앞에서 사진을 찍는, 줄무늬 재킷의 여자" }
+      ],
+      "tracks": [
+        { "title": "Squawk 7600", "artist": "HOUND-9" }
+      ]
+    }
+  ],
+  "talk": {
+    "lucky": {
+      "by": "7",
+      "say": [
+        {
+          "lang": "en",
+          "text": "Going straight for the dangerous option, huh? Most people buy those other three commercial records to play it safe, so congrats on joining the fun side of the record store.",
+          "ko": "곧장 위험한 선택지로 직행하시겠다? 대다수 사람들은 안전하게 가려고 저 다른 상업 레코드 세 개를 사거든. 레코드 가게의 재밌는 구역에 합류한 걸 축하해."
+        },
+        {
+          "lang": "en",
+          "text": "Don't hesitate at the checkout screen now, darling. You already proved you're smarter than ninety percent of this mall by picking us over those three clowns—confirm the order and turn the volume all the way up.",
+          "ko": "이제 와서 결제 화면 앞에서 망설이지 마, 자기야. 저 광대 세 팀 대신 우리를 고른 시점에서 이미 이 쇼핑몰 인간들 구십 퍼센트보다 똑똑하다는 걸 증명했으니까. 주문 확정 누르고 볼륨이나 끝까지 올리라고."
+        },
+        {
+          "lang": "zh-Hant-HK",
+          "text": "正呀！我就知你唔會睇上另外嗰三隊垃圾，快啲埋單啦，唔會令你蝕底嘅。",
+          "ko": "죽이는데! 네가 저 다른 쓰레기 세 팀 따위엔 눈길도 안 줄 줄 알았지, 얼른 계산해, 절대 손해 보게 안 할 테니까."
+        }
+      ],
+      "hate": [
+        {
+          "by": "Lin",
+          "lang": "zh-Hans",
+          "text": "……我再确认最后一次，您真的要把钱花在那个戴墨镜装模作样的男人身上吗？只要您现在取消订单并改买我们的双人合辑，邮费和包装加固费全部记在我的个人账户名下，分文不取。",
+          "ko": "……마지막으로 한 번만 더 확인하겠습니다. 정말로 저 선글라스나 끼고 폼 잡는 남자에게 돈을 쓰실 겁니까? 지금 즉시 주문을 취소하고 저희 2인조 합작 앨범으로 변경하신다면, 배송비와 완충 포장비 전액을 제 개인 계좌 앞으로 달아두고 단 한 푼도 받지 않겠습니다."
+        },
+        {
+          "by": "TAIPAN-6",
+          "lang": "en",
+          "text": "Putting this vinyl on a pre-Collapse turntable is practically abuse against antique machinery.",
+          "ko": "대붕괴 전 구세계 턴테이블 위에 이따위 레코드판을 얹는 건 사실상 골동품 기계 학대나 다름없어."
+        },
+        {
+          "by": "SANTA",
+          "lang": "ko",
+          "text": "내 기타 리프 한 번이면 저딴 축축한 멜로디 따위 그 자리에서 통째로 얼려버리고 박살 낼 수 있는데, 왜 굳이 내 앞에서 저런 걸 클릭해서 사람 심기를 건드려? 당장 취소 버튼 안 눌러? 내가 이 쇼핑몰 서버 자체를 아예 얼려버리기 전에 좋은 말로 할 때 마우스 커서 치워라."
+        }
+      ]
+    },
+    "arctic": {
+      "by": "SANTA",
+      "say": [
+        {
+          "lang": "ko",
+          "text": "오, 제법인데? 그래, 이게 정답이지! 역시 사람 보는 눈이랑 귀가 제대로 달렸네. 아까 그 물비린내 나고, 기계음 떡칠하고, 땀내 나는 아저씨 앨범들 다 거르고 정확히 우리 걸 찍었잖아. 내가 특별히 네 안목은 인정해주지."
+        },
+        {
+          "lang": "ko",
+          "text": "솔직히 말해봐. 다른 세 팀 앨범 기웃거린 거, 이 팝업창에 뜨는 내 목소리랑 반응 보려고 일부러 어그로 끈 거지? 내가 쇼핑몰 관리자 쪼아서 우리 앨범 빼고 딴 놈들 상품 누를 때마다 경고창 뜨게 스크립트 심어놓은 거 어떻게 눈치채고."
+        },
+        {
+          "lang": "ko",
+          "text": "야, 기왕 우리 앨범 장바구니에 담는 김에 수량 쪼잔하게 한 장만 하지 말고 열 장, 아니 백 장으로 늘려! 초동 판매량 집계되는 거 몰라?"
+        }
+      ],
+      "hate": [
+        {
+          "by": "Lin",
+          "lang": "zh-Hans",
+          "text": "您确定要为这种全是电脑合成音的塑料唱片买单吗？他们整张专辑的鼓点全是用免费采样拼出来的，而我们乐队的每一轨吉他与贝斯都是瑞晴亲手弹到指尖起茧录制的，孰优孰劣一目了然。",
+          "ko": "전부 컴퓨터 합성음으로 도배된 이런 플라스틱 음반에 기꺼이 지갑을 여시겠습니까? 저들의 앨범 전체 드럼 비트는 무료 샘플링을 짜깁기한 것에 불과하지만, 저희 밴드의 모든 기타와 베이스 트랙은 서청이 손끝에 굳은살이 배도록 직접 연주해 녹음한 결과물입니다. 우열은 한눈에 자명하군요."
+        },
+        {
+          "by": "TAIPAN-6",
+          "lang": "en",
+          "text": "Whoa, hold your cursor right there—even my dead nerves felt a chill watching you hover over the 'Buy Now' button on this eyesore.",
+          "ko": "워, 거기서 커서 당장 멈춰—네가 이 눈 버리는 물건의 '즉시 구매' 버튼 위에 마우스 올리는 걸 보니까 죽은 내 신경까지 다 소름이 돋네."
+        },
+        {
+          "by": "7",
+          "lang": "en",
+          "text": "Oops, looks like your mouse slipped toward the wrong artist. Let me help you out: delete this trash from your basket and bet your cash on the duo that actually knows how to wreck a stage.",
+          "ko": "어이쿠, 마우스가 엉뚱한 아티스트 쪽으로 미끄러진 모양이네. 내가 좀 도와줄게. 이 쓰레기는 장바구니에서 지워버리고 진짜 무대 부수는 법을 아는 듀오한테 네 현금을 걸어."
+        }
+      ]
+    },
+    "chronic": {
+      "by": "Lin",
+      "say": [
+        {
+          "lang": "zh-Hans",
+          "text": "明智且极具品味的投资决策。感谢您在一众吵闹的电子噪音与废铁轰鸣之中，精准识别出了本商城唯一具备长期收藏价值的音乐资产。",
+          "ko": "현명하고도 지극히 안목 높은 투자 결정이십니다. 시끄러운 전자 소음과 고철 굉음들 틈바구니에서, 본 쇼핑몰 내 유일하게 장기 소장 가치를 지닌 음악 자산을 정확히 식별해 내신 것에 감사드립니다."
+        },
+        {
+          "lang": "zh-Hans",
+          "text": "虽然我在乐队里只负责键盘伴奏、作词以及全部的版税核算工作，但能和那孩子把名字印在同一张唱片封面上，已经是我这辈子算过最划算的一笔账了。希望这张专辑也能陪您度过漫长的冬夜。",
+          "ko": "비록 저는 밴드 내에서 건반 반주와 작사, 그리고 일체의 인세 정산 업무만을 담당하고 있습니다만, 그 아이와 같은 음반 재킷 위에 이름을 나란히 인쇄할 수 있었다는 것만으로도 제 평생 가장 수지맞는 결산이었습니다. 부디 이 앨범이 귀하의 긴 겨울밤에도 좋은 길동무가 되어주기를 바랍니다."
+        },
+        {
+          "lang": "zh-Hans",
+          "text": "付款确认完毕。唱片内页的歌词本是用无酸防潮纸印刷的，只要保存得当，五十年都不会褪色——就像我用超忆症记下的每一场演出一样。祝您听歌愉快，如果听完觉得好，欢迎随时回来复购。",
+          "ko": "입금 확인 완료되었습니다. 음반 속지의 가사집은 중성 방습지로 인쇄되어 보관만 적절히 하신다면 오십 년이 지나도 색이 바래지 않을 겁니다. 과잉기억증후군으로 제 머릿속에 기록해 둔 매 순간의 공연들처럼요. 즐거운 감상 되시길 바라며, 다 듣고 마음에 드신다면 언제든 재구매하러 들러주세요."
+        }
+      ],
+      "hate": [
+        {
+          "by": "7",
+          "lang": "zh-Hant-HK",
+          "text": "喂，咪撳錯掣啦！嗰隊電子樂隊啲歌悶到抽筋，買我哋嗰張先係正路呀嘛。",
+          "ko": "야, 버튼 잘못 누르지 마! 저 일렉트로닉 밴드 노래는 지루해서 쥐 날 지경이라고, 우리 앨범을 사는 게 정석이지."
+        },
+        {
+          "by": "TAIPAN-6",
+          "lang": "en",
+          "text": "Look at the album cover: two guys in ironed collars staring down at the camera like you owe them water taxes.",
+          "ko": "앨범 재킷 꼬락서니 좀 봐라, 빳빳하게 다린 옷깃 세운 놈 둘이서 네가 수도세라도 연체한 것처럼 카메라를 내려다보고 있잖아."
+        },
+        {
+          "by": "SANTA",
+          "lang": "ko",
+          "text": "야, 너 지금 손가락 잘못 놀린 거지? 설마 제정신으로 저 물비린내 나는 수면제 같은 앨범을 장바구니에 넣으려고 한 건 아닐 거 아냐. 하, 어이가 없어서 진짜. 저런 걸 돈 주고 사서 귀에 꽂고 있으면 일주일도 안 돼서 우울증 걸리거나 그 자리에서 동면 들어간다."
+        }
+      ]
+    },
+    "radio": {
+      "by": "TAIPAN-6",
+      "say": [
+        {
+          "lang": "en",
+          "text": "Well, look who actually has working eardrums in this wasteland—knew you'd scroll past those three disasters eventually.",
+          "ko": "오호라, 이 황무지에 고막 제대로 달린 사람이 아직 남아 있었네—결국 저 재앙 세 개를 전부 스크롤 해서 넘기고 여기로 올 줄 알았어."
+        },
+        {
+          "lang": "en",
+          "text": "Pleasure doing business with you, stranger. Turn the volume past seven when track nine hits, and don't blame us if the neighbors knock~",
+          "ko": "거래 성사돼서 반가워, 얼굴 모르는 손님 양반. 구 번 트랙 시작될 땐 볼륨 칠 이상으로 올리고 들으시고, 옆집에서 벽 두드려도 우리 탓하진 말기~"
+        },
+        {
+          "lang": "en",
+          "text": "Smart move skipping the white-glove choir, the shovel percussionists, and the basement cultists on your way here.",
+          "ko": "여기까지 오시는 길에 흰 장갑 성가대랑 야전삽 타악기 단원들이랑 지하실 광신도들을 전부 거르고 오시다니 아주 현명한 판단이야."
+        }
+      ],
+      "hate": [
+        {
+          "by": "Lin",
+          "lang": "zh-Hans",
+          "text": "从家庭预算管理角度出发，购买这张重型摇滚专辑意味着您还需要额外购置隔音棉，否则邻居报警的概率高达百分之八十七。为了您的社区和谐，我已替您将该商品移入回收站。",
+          "ko": "가계 예산 관리 관점에서 볼 때, 이 헤비 록 앨범을 구매한다는 건 방음재까지 추가로 사들여야 한다는 뜻입니다. 그렇지 않을 경우 이웃이 경찰에 신고할 확률이 87퍼센트에 달하거든요. 귀하의 평화로운 이웃 관계를 위해 해당 상품은 제가 대신 휴지통으로 옮겨 두었습니다."
+        },
+        {
+          "by": "7",
+          "lang": "en",
+          "text": "Three other bands on this page and you picked the most boring one? You're breaking my heart here—come back to our page before I lose all faith in your taste.",
+          "ko": "이 페이지에 다른 밴드가 셋이나 있는데 하필 제일 지루한 놈들을 골라? 내 심장이 다 찢어지네. 네 취향에 대한 믿음이 바닥나기 전에 얼른 우리 페이지로 돌아와."
+        },
+        {
+          "by": "SANTA",
+          "lang": "ko",
+          "text": "저렇게 감정도 없이 일정하게 똑딱거리는 메트로놈 소리에 지갑을 열겠다고? 내 심장 박동 갈아 넣은 드럼 비트랑 하지윤의 뜨거운 보컬 놔두고 저런 맹물을 마시겠다는 거지 지금?"
+        }
+      ]
+    }
   },
   "info": [
     "# 夏至",
@@ -115,6 +298,7 @@
         "ko": "인포",
         "url": "https://seventhxmas.com",
         "image": "https://club.purewith.me/banner/seventhxmas.gif",
+        "preview": "media/banner-info.gif",
         "alt": "seventhxmas",
         "self": true,
         "size": "200×40"
@@ -161,11 +345,6 @@
         { "name": "Pl(uto)²pia", "url": "https://yejun.partners", "image": "media/banner/plutopia.webp" }
       ]
     }
-  },
-  "testHead": {
-    "big": "3 A.M.",
-    "script": "the test",
-    "tag": "개인홈 링크"
   },
   "test": {
     "start": "start",
@@ -504,7 +683,6 @@
         "text": "삼만 피트 위에서도 네 불빛은 골라낼 수 있어 백만 개 중 하나를 나는 알아낼 수 있어 헤드셋 속 잡음이 조금은 네 이름처럼 들린다면 어떻게 할래 네가 하늘을 읽을 만큼 오래 올려다본 적이 있다면 내가 남긴 비행운마다 네 이름이 있다는 걸 알 텐데…….",
         "short": "Thirty thousand feet and I can still pick out your light"
       }
-    },
-    "othersLabel": "OTHER RESULTS"
+    }
   }
 }

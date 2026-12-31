@@ -1,57 +1,59 @@
-# PATH TO (<3) — 인포 & 링크 허브
+# The Seventh Christmas — 인포 & 링크 허브 (가게)
 
-대문(파란 커튼 + 하트 조명) → 커튼이 열리면 표(크림 종이 + 파란 판, 절취선으로 이어진 두 칸) → 겉장을 누르면 PROGRAMME 칸이 펼쳐져 INFO / PROMPT / PAIR LIST / THE TEST.
-색은 커튼 색(남색·푸른 회색 + 크림), 무드는 2도 인쇄 포스터.
-TEST는 알고리즘 표(새벽 3시 테스트)이고, 끝에 나오는 네 결과가 링크예요.
+흰 바탕의 단순한 쇼핑몰이에요. 네 홈이 LP 네 장이에요. 마우스를 올리면 판이 빠져나와 돌고, 끌면 재킷이 돌아가고, 뒷면에는 수록곡이 있어요.
+상품을 누르면 상품 화면(`#/item/이름`), 나머지는 `#/info`, `#/prompt`, `#/pairs`, `#/test`, `#/banner`예요. Buy now가 그 홈으로 가는 링크이고, 영수증은 테스트 결과 왼쪽에만 나와요.
 
 미리보기: 이 폴더에서 `node preview.mjs` → http://localhost:4175
 
 ## 글과 링크 넣기 — `content/hub.json`만 고치면 돼요
 
-**테스트 결과** (`test.ends`): `text`는 결과 판에 찍히는 글, `url`이 비어 있으면 "(링크 준비 중)"으로 보여요. 결과 아래에는 나머지 세 결과가 작은 판으로 같이 나오는데 거기엔 `short`(짧은 한 줄, 없으면 `text`)가 찍히고, 그 줄 이름은 `test.othersLabel`이에요.
+**상품** (`shop`): `price`는 값(장바구니 합계는 저절로 더해져요), `image`는 재킷 앞면, `color`는 앨범 색(`sleeve` 재킷 띠와 상품 칸 바탕, `text` 뒷면 글자, `vinyl` 판, `label` 판 가운데 종이), `tracks`는 수록곡(`title`, `artist`), `alt`는 화면 읽기 프로그램만 읽는 말이에요. `id`는 아래 `test.ends`와 짝이 맞아야 해요.
+
+**상품 글과 링크** (`test.ends`): `short`와 `text`는 상품 화면과 테스트 결과에 나오는 글이에요. `url`이 비어 있으면 Buy now 대신 "Coming soon (링크 준비 중)"이 나오고, 링크가 생기면 `url`만 채우면 돼요.
 ```json
-"lucky":   { "name": "LUCKY STRIKE",    "url": "https://...", "text": "결과 글", "short": "짧은 한 줄" },
-"arctic":  { "name": "PATH TO ARCTIC",  "url": "https://...", "text": "결과 글", "short": "짧은 한 줄" },
-"chronic": { "name": "CHRONIC SUICIDE", "url": "https://...", "text": "결과 글", "short": "짧은 한 줄" },
-"radio":   { "name": "RADIO SILENCE",   "url": "https://...", "text": "결과 글", "short": "짧은 한 줄" }
+"chronic": { "name": "CHRONIC SUICIDE", "url": "https://...", "text": "글", "short": "한 줄" }
 ```
 
-**INFO** (`info`): 문단 하나는 글자만, 제목을 달려면 묶어서.
+**배너** (`banner`): 이웃 홈은 `neighbours.list` 맨 끝에 이렇게 더하면 돼요(이미지가 없으면 이름 글자만 나와요).
 ```json
-"info": [
-  "그냥 한 문단",
-  { "title": "RULES", "ko": "규칙", "text": "여러 줄도\n돼요" }
-]
+{ "name": "홈 이름", "url": "https://...", "image": "https://.../banner.gif" }
 ```
 
-**PROMPT** (`prompts`): 칸마다 COPY 버튼이 붙어요.
-```json
-"prompts": [ { "title": "OPENING", "ko": "도입", "text": "프롬프트 내용" } ]
-```
+사이트 이름은 `title`, 메뉴 이름은 `sections`, 질문은 `test.nodes`(첫 질문은 start)에 있어요.
 
-**배려 페어 리스트** (`pairs`): 글자만 넣거나, 두 이름 + 메모.
-```json
-"pairs": [ "그냥 한 줄", { "a": "이름", "b": "이름", "note": "메모" } ]
-```
-
-
-**배너** (`banner`): `mine`은 내 홈 배너(여러 개면 목록으로), 남들이 가져갈 코드는 `url`·`image`로 저절로 만들어져요. 그 아래 접혀 있는 이웃 홈은 `neighbours.list`에 이렇게 더하면 돼요(이미지가 없으면 이름 글자만 나와요).
-```json
-"neighbours": { "label": "NEIGHBOURS", "ko": "배너 교환한 이웃 홈", "list": [
-  { "name": "홈 이름", "url": "https://...", "image": "https://.../banner.gif" }
-] }
-```
-
-사이트 이름은 `title`(지금 The Seventh Christmas), 대문 글씨는 `gate`(큰 글씨 `big` + 가로지르는 필기체 `script`), 표 겉장 글씨는 `ticket.cover`, 표 칸 이름(과 제목 위 필기체 `script`)은 `ticket.items`, 테스트 머리글은 `testHead`, 질문은 `test.nodes`(q1~q12, 첫 질문은 start)에 있어요.
-
-## 글 꾸밈 (INFO · PAIR LIST)
-`**볼드**`, `!!컬러 볼드!!`, `%%연하게%%`, `==형광펜==`. INFO는 한 줄이 한 문단이고, `# ` 큰 제목, `## ` 소제목(MAIN/SUB), `---` 가름줄이에요. PAIR LIST는 `pairs.text`(위 문단들)와 `pairs.list`(한 줄씩)예요.
+## 글 꾸밈 (INFO · LIST)
+`**볼드**`, `!!볼드!!`, `%%연하게%%`, `==형광펜==`(회색). INFO는 한 줄이 한 문단이고, `# ` 큰 제목, `## ` 소제목(MAIN/SUB), `---` 가름줄이에요. LIST는 `pairs.text`(위 문단들)와 `pairs.list`(한 줄씩)예요.
 
 ## PROMPT (비밀번호 잠금)
 원문은 `private/prompts.json`에만 있고(.gitignore로 안 올라가요), 페이지는 잠긴 판 `content/prompts.lock.json`을 비밀번호로 풀어 보여 줘요. 고친 뒤에는 hub 폴더에서 `node tools/lock-prompts.mjs 비밀번호`를 실행하세요.
 
 ## 배경 음악 (`bgm`)
-`youtube`에 영상 ID(유튜브 주소의 v= 뒤나 youtu.be/ 뒤), `title`은 재생 바에 보일 노래 제목, `volume`은 0~100. 유튜브 화면은 1px 투명이라 안 보여요. 소리 자동재생은 브라우저가 막아서, 첫 클릭(보통 커튼 여는 클릭)에서 처음부터 소리가 나요. 한 곡만 반복해요.
+`tracks`에 적힌 순서대로 틀고, 끝까지 가면 처음 곡으로 돌아가요. 곡마다 `title`은 재생 바에 보일 제목, `youtube`는 영상 ID(유튜브 주소의 v= 뒤나 youtu.be/ 뒤, `?si=`부터는 빼요). `volume`은 0~100. 유튜브 화면은 1px 투명이라 안 보여요. 소리 자동재생은 브라우저가 막아서, 첫 클릭(아무 데나)에서 처음부터 소리가 나요. 제목 옆 단추로 다음 곡으로 넘기고, 제목을 누르면 노래 목록이 떠서 골라 들을 수 있어요.
+
+## 메시지창 (`talk`)
+앨범을 담거나(+ · Add to cart) Buy now를 누르면 오른쪽 아래에 검은 메시지창이 올라와서, 그 앨범 주인이 한마디 하고 나머지 셋이 차례로 악플을 달아요. 앨범마다 `by`는 주인 이름, `say`는 주인 말(여럿이면 하나를 무작위로), `hate`는 다른 사람들 말이에요. 말마다 `lang`은 글의 언어(en · ko · zh-Hans · zh-Hant-HK), `text`는 말, `ko`는 괄호 안에 나올 번역(없으면 안 나와요). 얼굴은 `polaroids`에서 같은 이름을, 색은 그 사람 앨범을 가져와요. 코드는 `assets/js/talk.js`.
 
 ## 배너
-`banner.mine`의 순서대로 01, 02… 카드가 생겨요. `self: true`는 이 허브 자기 배너예요(배너 칸을 열 때마다 GIF가 첫 장면부터). `url`을 적으면 그 주소가, 안 적으면 지금 허브 주소가 복사돼요. `image`는 복사되는 배너 이미지 링크, `preview`를 적으면 화면에는 그 그림이 보여요. `alt`를 적으면 html 태그의 alt가 그걸로 들어가요(없으면 name). 허브 배너를 다시 만들려면 미리보기를 켠 채로 `node tools/make-banner.mjs` (멈춘 그림 media/banner-info.png), `node tools/make-banner.mjs --gif` (커튼이 천천히 닫히는 media/banner-info.gif, 지금 걸린 것). 모양은 `tools/banner.html`. GIF는 첫 장면이 제목이라 움직이지 않는 곳에서도 제목이 보여요.
+`banner.mine`의 순서대로 나와요. `self: true`는 이 허브 자기 배너예요(배너 칸을 열 때마다 GIF가 첫 장면부터). `url`을 적으면 그 주소가, 안 적으면 지금 허브 주소가 복사돼요. `image`는 복사되는 배너 이미지 링크, `preview`를 적으면 화면에는 그 그림이 보여요. `alt`를 적으면 html 태그의 alt가 그걸로 들어가요(없으면 name). 허브 배너를 다시 만들려면 미리보기를 켠 채로 `node tools/make-banner.mjs`를 실행하면 media/banner-info.gif(움직이는 배너, 지금 걸린 것)와 media/banner-info.png(첫 장면)가 새로 나와요. 모양은 `tools/banner.html`이고, 그림 없이 글자만으로 First부터 세다가 Seventh에서 멈춰요. 첫 장면이 제목이라 움직이지 않는 곳에서도 이름이 보여요.
+
+## 장바구니 (`assets/js/cart.js`)
+상품 칸의 + 단추나 상품 화면의 Add to cart로 담아요. 담은 것은 그 사람 브라우저에만 남고(localStorage), 진짜로 결제되는 건 없어요. 수 바꾸기 · 빼기 · 합계 · 그 홈으로 가는 Buy now가 있어요.
+
+## LP (`assets/js/lp.js`)
+재킷 앞면(`media/lp/`)은 `tools/lp/`의 원본 그림 위에 제목을 얹어 구운 그림이에요. 제목이나 띠 색을 바꾸려면 `tools/lp/cover.html`의 COVERS를 고치고, 그림을 바꾸려면 같은 이름의 webp로 갈아 끼운 뒤, 미리보기를 켠 채로 `node tools/make-covers.mjs`를 실행하세요. 뒷면과 판은 hub.json의 색과 수록곡으로 바로 그려져요.
+
+## 접힌 포스터 (`assets/js/poster.js`)
+재킷 위로 비어져 나온 종이를 잡아당기거나 누르면 여섯 칸으로 접힌 포스터가 펼쳐져요. 다시 누르거나 Esc · 스크롤하면 접혀서 들어가요. 사진은 `media/poster/`에 있고(1216×832, 같은 비율로), hub.json의 `shop` → `poster`에서 사진(image) · 종이 색(paper) · 종이 글자 색(ink)을 바꿔요. `poster`를 지우면 그 LP에는 종이가 안 꽂혀요.
+
+## 앨범 구성품 (`assets/js/kit.js`)
+상품 화면 아래에 폴라로이드 두 장 · 필름 · 접힌 포스터 · 입장권 · 종이 팔찌 둘 · 긁는 카드 · 스티커 셋 · 기타 피크를 펼쳐 놓아요. 전부 끌어서 옮길 수 있어요.
+- 폴라로이드: 천천히 현상되고(흔들면 빨라져요) 누르면 크게 나와요. 이름과 사진은 hub.json의 `shop` → `polaroids`.
+- 입장권: 끝을 당기면 뜯겨요. 큰 숫자는 값(price)이고, 다른 숫자를 찍고 싶으면 그 앨범에 `"stamp": "777"`처럼 적어요.
+- 종이 팔찌: 누르면 동그랗게 말리고, 다시 누르면 펴져요.
+- 긁는 카드: 은박을 문지르면 숨은 그림이 나와요. 그림은 hub.json의 `shop` → `scratch`, 파일은 `media/scratch`. 검은 테두리를 잡으면 옮겨져요.
+- 스티커: 다른 구성품 위에 놓으면 붙어서 같이 움직이고, 누르면 돌아가요. 글자는 첫 곡 제목과 폴라로이드 이름이에요.
+
+글자와 색은 hub.json의 앨범 정보로 저절로 찍혀요(그리는 코드는 `assets/js/print.js`). `media/polaroid` · `poster` · `lp` · `scratch`의 그림을 바꿨으면 미리보기를 켠 채로 `node tools/make-thumbs.mjs`를 한 번 실행해 작은 그림(`이름-s.webp`)도 새로 구워 주세요.
+
+## 테스트 순서도 (`assets/js/chart.js`)
+질문과 답의 글은 hub.json에서 고치면 바로 바뀌어요. 질문을 더하거나 빼거나 이음을 바꿀 때는 `chart.js`에 자리와 선도 적어야 해요. 자리가 없는 질문이 있으면 PC에서도 폰처럼 한 칸씩 이어지는 모양으로 나와요.

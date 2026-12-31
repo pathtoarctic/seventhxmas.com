@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>…</title>
+<!-- LP 재킷(1200 × 1200): 위에 앨범 제목 두 줄을 폭에 꽉 차게, 아래에 그림 한 장 전체. 색과 줄은 COVERS에서. tools/make-covers.mjs가 찍어 media/lp에 넣는다 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=block">
+<style>body { margin: 0; } .c { position: relative; width: 1200px; height: 1200px; overflow: hidden; } .c img { position: absolute; left: 0; bottom: 0; width: 1200px; display: block; } .c svg { position: absolute; left: 38px; width: 1124px; height: 156px; }</style>
+<body><script>
+const COVERS = { // 띠 색, 글자 색, 제목 두 줄
+  lucky: ['#0c7a4a', '#c6cf2f', 'LUCKY', 'STRIKE'], arctic: ['#d9203b', '#10140f', 'PATH TO', 'ARCTIC'],
+  chronic: ['#12988b', '#d3f7e8', 'CHRONIC', 'SUICIDE'], radio: ['#bfb457', '#23261f', 'RADIO', 'SILENCE'] };
+document.body.innerHTML = Object.entries(COVERS).map(([id, [b, t, ...l]]) => `<div class="c" style="background:${b}"><img src="${id}.webp">${l.map((x, i) => `<svg style="top:${34 + i * 176}px" viewBox="0 0 1124 156" fill="${t}"><text>${x}</text></svg>`).join('')}</div>`).join('');
+document.fonts.load('900 100px Archivo').then(async () => {
+  await Promise.all([...document.images].map((i) => i.decode()));
+  for (const e of document.querySelectorAll('text')) { // 글자 폭(wdth)을 늘려 채우고, 모자란 만큼만 살짝 당긴다
+    let best = 62; const set = (w) => { e.style.cssText = `font: 900 ${156 / 0.686}px Archivo; font-variation-settings: "wdth" ${w}, "wght" 850; letter-spacing: -.01em`; };
+    for (let w = 62; w <= 125; w++) { set(w); if (e.getBBox().width <= 1128) best = w; }
+    set(best); const b = e.getBBox(); e.setAttribute('transform', `translate(${(-b.x * 1124) / b.width} 156) scale(${1124 / b.width} 1)`);
+  }
+  document.title = 'ok';
+});
+</script></body>
