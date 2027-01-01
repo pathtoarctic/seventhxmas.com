@@ -3,7 +3,7 @@
 /* 스티커: 앨범 왼쪽 어깨에 칸 밖으로 조금 나오게 붙는다 */
 .bst { --r: -11deg; position: absolute; z-index: 3; left: -16px; top: -14px; width: clamp(134px, 12.8vw, 200px); rotate: var(--r); filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, .38)); -webkit-user-select: none; user-select: none; animation: bst 5s 2s infinite; } .bst svg { width: 100%; overflow: visible; transition: transform .18s cubic-bezier(.3, 1.5, .5, 1); }
 .bst .b0 { fill: #fff; stroke: #fff; stroke-width: 9; stroke-linejoin: round; } .bst .b1 { fill: #d8473f; } .bst text { fill: #fff; text-anchor: middle; }
-.bst .b2 { font: 800 14px Archivo, sans-serif; font-stretch: 112%; letter-spacing: .01em; } .bst .b3 { font: 900 40px Archivo, sans-serif; font-stretch: 112%; letter-spacing: -.035em; } .bst .b4 { font: 700 18px var(--sans); letter-spacing: -.02em; }
+.bst .b2 { font: 800 14px Archivo, sans-serif; font-stretch: 112%; letter-spacing: .01em; } .bst .b3 { font: 900 40px Archivo, sans-serif; font-stretch: 112%; letter-spacing: -.035em; }
 .item .pic > .bst { left: 3.5%; top: 3%; width: clamp(150px, 27%, 236px); } .bst:focus-visible { outline-offset: 0; border-radius: 50%; }
 @keyframes bst { 0%, 9%, 100% { rotate: var(--r); } 1.5% { rotate: calc(var(--r) + 9deg); } 3.5% { rotate: calc(var(--r) - 8deg); } 5.5% { rotate: calc(var(--r) + 5deg); } 7.5% { rotate: calc(var(--r) - 3deg); } }
 @media (hover: hover) { .bst:hover { animation-play-state: paused; } .bst:hover svg { transform: scale(1.06) rotate(6deg); } } .bst:active svg { transform: scale(.96); }
@@ -41,7 +41,7 @@
 @media (prefers-reduced-motion: reduce) { .bst { animation: none; } .bst svg, .cd, .fan, .fc-b span, .tb-w.on, .tb-end { transition: none !important; } .tb-w.on .bb, .ms-d i { animation: none !important; } }
 
 @media (max-width: 699px) {
-  .bst { left: -11px; top: -24px; width: 90px; } .bst .b4 { font-size: 20px; } .item .pic > .bst { left: 8px; top: 8px; width: 118px; }
+  .bst { left: -11px; top: -24px; width: 90px; } .item .pic > .bst { left: 8px; top: 8px; width: 118px; }
   .tb { --w: min(44vw, 24svh); min-height: calc(100svh - 126px); } .tb-t { padding: 9px 0 12px; } .tb-say { gap: 16px; } .tb-say > b { font-size: 34px; padding-top: 11px; } .tb-say .bb { border-radius: 20px; padding: 13px 17px 14px; } .tb-say .bb::before { left: -9px; width: 11px; height: 18px; top: 20px; } .tb-say .og { font-size: 21px; line-height: 1.34; } .tb-say .ko { font-size: 14.5px; }
   .tb-f { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; margin-top: 16px; } .tb-f .btn { grid-column: 1 / -1; width: 100%; margin-top: 6px; } .tb-n { margin-bottom: 12px; padding: 9px 17px 10px; font-size: 18px; }
   [data-step=read] { --t: 46vw; } .tb-row { gap: 0 8px; margin-top: 16px; } .tb-row article { display: contents; } .tb-s { grid-row: 1; } .cd { --w: 25vw; } .tb-w { grid-column: 1 / -1; padding: 0 0 10px; } .tb-w h3 { padding: 12px 0 9px; } .tb-w .og { font-size: 17.5px; } .bb .ko { font-size: 14.5px; }

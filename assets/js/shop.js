@@ -8,7 +8,7 @@ import { mountPosters } from './poster.js';
 import { kitHtml, mountKit } from './kit.js?v=2';
 import { mountCart, roll } from './cart.js';
 import { mountTalk } from './talk.js?v=2';
-import { ALBUM, mountTable, sticker } from './table.js';
+import { ALBUM, mountTable, sticker } from './table.js?v=2';
 import { esc, rich, pairRow, unlock } from './text.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -183,7 +183,9 @@ function route() {
   else if (id === 'prompt') { main.innerHTML = promptHtml(); if (!secret) reopen(); }
   else if (id === 'banner') main.innerHTML = bannerHtml();
   else if (id === 'cards') view = mountTable(main, good(ALBUM)); // 칠복 앨범 스티커를 누르면 오는 카드점
-  else if (id === 'test') {
+  else if (id === 'duo') { // 양지 앨범 스티커를 누르면 오는 2인조 꾸미기. 무거워서 이때 처음 받는다
+    const spot = { stop() { spot.off = true; } }; view = spot; main.innerHTML = '<section class="du"></section>'; import('./duo.js').then((m) => { if (!spot.off) view = m.mountDuo(main); });
+  } else if (id === 'test') {
     main.innerHTML = '<div class="t-host"></div>';
     view = mountTest($('.t-host'), data.test, { endHtml, pic: (id) => turn(good(id)), onDraw: () => { mountLps(main); kitOn(); } });
   } else { location.hash = '#/'; return; }

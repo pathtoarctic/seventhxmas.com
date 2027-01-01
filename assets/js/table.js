@@ -12,7 +12,11 @@ const HAN = 'https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400..700
 /* ── 앨범 위에 붙는 스티커 ── */
 const star = (n, a, b) => Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? b : a, q = (Math.PI * i) / n; return `${(Math.sin(q) * r).toFixed(1)},${(-Math.cos(q) * r).toFixed(1)}`; }).join(' ');
 export const ALBUM = 'lucky'; // 이 앨범에 붙는다
-export const sticker = (p) => (p.id === ALBUM ? `<a class="bst" href="#/cards" draggable="false" aria-label="공짜 카드점 보러 가기"><svg viewBox="-106 -106 212 212" aria-hidden="true"><polygon class="b0" points="${star(20, 97, 80)}"/><polygon class="b1" points="${star(20, 97, 80)}"/><text class="b2" y="-29">CARD READING</text><text class="b3" y="17">FREE!!</text><text class="b4" y="43" lang="ko">(공짜 카드점)</text></svg></a>` : '');
+export const sticker = (p) => (p.id === 'arctic' ? dress : p.id === ALBUM ? `<a class="bst" href="#/cards" draggable="false" aria-label="공짜 카드점 보러 가기"><svg viewBox="-106 -106 212 212" aria-hidden="true"><polygon class="b0" points="${star(20, 97, 80)}"/><polygon class="b1" points="${star(20, 97, 80)}"/><text class="b2" y="-20">CARD READING</text><text class="b3" y="27">FREE!!</text></svg></a>` : '');
+
+// 양지 앨범에는 동글동글한 꽃 모양 스티커 → 2인조 꾸미기(#/duo). 글자만, 동물 그림은 넣지 않는다
+const puff = Array.from({ length: 14 }, (_, i) => { const q = (i / 14) * Math.PI * 2; return `<circle cx="${(Math.sin(q) * 78).toFixed(1)}" cy="${(-Math.cos(q) * 78).toFixed(1)}" r="19"/>`; }).join('') + '<circle r="80"/>';
+const dress = `<a class="bst dst" href="#/duo" draggable="false" aria-label="동물 2인조 꾸미러 가기"><svg viewBox="-106 -106 212 212" aria-hidden="true"><g class="b0">${puff}</g><g class="b1">${puff}</g><text class="b2" y="-33">TWO-PIECE BAND</text><text class="b3" y="9">DRESS</text><text class="b3" y="47">UP!!</text></svg></a>`;
 
 /* ── 카드 그림 ── */
 const PIP = {
@@ -42,7 +46,7 @@ let words = null, han = null;
 export function mountTable(main) {
   han ||= new Promise((ok) => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = HAN; l.onload = l.onerror = ok; document.head.append(l); setTimeout(ok, 1500); });
   main.innerHTML = `<section class="tb" data-step="name">
-    <div class="tb-t"><h1 tabindex="-1">Card reading ${ko('카드점')}</h1><p class="tb-who"></p></div>
+    <div class="tb-t"><h1 tabindex="-1">Card reading</h1><p class="tb-who"></p></div>
     <h2 class="tb-n" tabindex="-1"></h2>
     <div class="tb-say"><b>7</b><div class="bb dots" role="status" aria-live="polite">${BUB}${DOTS}</div></div>
     <form class="tb-f" novalidate><input name="a" maxlength="16" placeholder="이름" aria-label="첫 번째 이름" autocomplete="off" spellcheck="false" enterkeyhint="next"><i aria-hidden="true">×</i><input name="b" maxlength="16" placeholder="이름" aria-label="두 번째 이름" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit" class="btn">Deal ${ko('카드 깔기')}</button></form>
