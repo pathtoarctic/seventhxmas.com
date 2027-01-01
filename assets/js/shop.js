@@ -8,9 +8,9 @@ import { mountPosters } from './poster.js';
 import { kitHtml, mountKit } from './kit.js';
 import { mountCart, roll } from './cart.js';
 import { mountTalk } from './talk.js';
+import { esc, rich, pairRow, unlock } from './text.js';
 
 const $ = (s, r = document) => r.querySelector(s);
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const ko = (s, tag = 'small') => (s ? `<${tag} lang="ko">(${esc(s)})</${tag}>` : '');
 const main = $('#main');
 let data = null, view = null, cart = null, posters = null, talk = null, born = false;
@@ -19,13 +19,6 @@ const ARROW = '<svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="
 const EMPTY = '<p class="none">Empty for now <span lang="ko">(아직 비어 있어요)</span></p>';
 const cap = (s) => String(s || '').charAt(0) + String(s || '').slice(1).toLowerCase(); // THE TEST → The test
 const sec = (id) => data.sections.find((x) => x.id === id) || { id, text: id.toUpperCase() };
-
-/* ── 글 속 꾸밈: **볼드**  !!컬러 볼드!!  %%연하게%%  ==형광펜==  (줄바꿈은 그대로) ── */
-const rich = (s) => esc(s)
-  .replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>')
-  .replace(/!!([\s\S]+?)!!/g, '<b class="hot">$1</b>')
-  .replace(/%%([\s\S]+?)%%/g, '<span class="faint">$1</span>')
-  .replace(/==([\s\S]+?)==/g, '<mark>$1</mark>');
 
 /* ── 상품 ── */
 const goods = () => data.shop.map((p) => ({ ...p, end: data.test.ends[p.id] || {} }));
@@ -80,7 +73,6 @@ const infoHtml = () => {
 };
 
 /* ── LIST ── */
-const pairRow = (r) => { const m = /^\*\*(.+?)\*\*\s*•\s*([\s\S]*)$/.exec(r); return m ? { g: m[1], n: m[2] } : { g: '', n: r }; };
 function pairsHtml() {
   const P = data.pairs || {}, list = (P.list || []).map(pairRow);
   return `<div class="page doc">${head('pairs')}<div class="note">${(P.text || []).map((t) => `<p>${rich(t)}</p>`).join('')}</div>
@@ -95,15 +87,7 @@ const LOCK = `<form class="lock" novalidate>
     <div class="lock-row"><input id="pw" name="pw" type="password" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="64" required><button type="submit" class="btn">Open</button></div>
     <p class="lock-msg" role="status" aria-live="polite"></p>
   </form>`;
-const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-async function unlock(pw) {
-  const L = await fetch('content/prompts.lock.json', { cache: 'no-cache' }).then((r) => r.json());
-  const { subtle } = crypto, enc = new TextEncoder();
-  const base = await subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
-  const key = await subtle.deriveKey({ name: 'PBKDF2', salt: unb64(L.salt), iterations: L.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const plain = await subtle.decrypt({ name: 'AES-GCM', iv: unb64(L.iv) }, key, unb64(L.data)); // 틀리면 여기서 실패
-  return JSON.parse(new TextDecoder().decode(plain));
-}
+const unlockAt = async (pw) => unlock(await fetch('content/prompts.lock.json', { cache: 'no-cache' }).then((r) => r.json()), pw);
 const tidy = (s) => String(s || '').trim().replace(/[,\s]+$/, '');
 const allOf = (c) => [tidy(c.looks), tidy(c.outfit)].filter(Boolean).join(', ');
 const promptsHtml = (list) => (!list.length ? EMPTY : list.map((g, gi) => `<details class="pg" open>
@@ -121,7 +105,7 @@ main.addEventListener('submit', async (e) => {
   const pw = f.pw.value.trim(), msg = f.querySelector('.lock-msg'), btn = f.querySelector('button');
   if (!pw) { msg.innerHTML = 'Enter it first <span lang="ko">(비밀번호를 넣어 주세요.)</span>'; f.pw.focus(); return; }
   btn.disabled = true; msg.textContent = '…';
-  try { secret = await unlock(pw); sessionStorage.setItem(PW, pw); openPrompts(f); }
+  try { secret = await unlockAt(pw); sessionStorage.setItem(PW, pw); openPrompts(f); }
   catch { msg.innerHTML = 'Wrong <span lang="ko">(비밀번호가 달라요.)</span>'; f.pw.select(); btn.disabled = false; }
 });
 function openPrompts(at) {
@@ -131,7 +115,7 @@ function openPrompts(at) {
 // 같은 탭에서 이미 연 적이 있으면 다시 묻지 않는다
 async function reopen() {
   const pw = sessionStorage.getItem(PW), f = main.querySelector('.p-body .lock'); if (!pw || !f) return;
-  try { secret = await unlock(pw); if (main.contains(f)) openPrompts(f); } catch { sessionStorage.removeItem(PW); }
+  try { secret = await unlockAt(pw); if (main.contains(f)) openPrompts(f); } catch { sessionStorage.removeItem(PW); }
 }
 
 /* ── BANNER: 내 홈 배너(가져갈 코드) + 그 아래 접어 둔 이웃 홈 배너들 ── */

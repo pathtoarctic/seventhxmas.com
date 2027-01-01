@@ -4,22 +4,66 @@
     "artist": "Arctic Monkeys",
     "volume": 60,
     "tracks": [
-      { "title": "Do I Wanna Know?", "youtube": "pqrUQrAcfo4" },
-      { "title": "R U Mine?", "youtube": "giLpYG11qxQ" },
-      { "title": "One For The Road", "youtube": "C4qJ4y-rDgs" },
-      { "title": "Arabella", "youtube": "80oOFk5tYps" },
-      { "title": "No. 1 Party Anthem", "youtube": "mGUjVbsYG6E" },
-      { "title": "Why'd You Only Call Me When You're High?", "youtube": "VsxlqmSDmBU" },
-      { "title": "Knee Socks", "youtube": "lyO-Sveg6a8" },
-      { "title": "I Wanna Be Yours", "youtube": "nyuo9-OjNNg" }
+      {
+        "title": "Do I Wanna Know?",
+        "youtube": "pqrUQrAcfo4"
+      },
+      {
+        "title": "R U Mine?",
+        "youtube": "giLpYG11qxQ"
+      },
+      {
+        "title": "One For The Road",
+        "youtube": "C4qJ4y-rDgs"
+      },
+      {
+        "title": "Arabella",
+        "youtube": "80oOFk5tYps"
+      },
+      {
+        "title": "No. 1 Party Anthem",
+        "youtube": "mGUjVbsYG6E"
+      },
+      {
+        "title": "Why'd You Only Call Me When You're High?",
+        "youtube": "VsxlqmSDmBU"
+      },
+      {
+        "title": "Knee Socks",
+        "youtube": "lyO-Sveg6a8"
+      },
+      {
+        "title": "I Wanna Be Yours",
+        "youtube": "nyuo9-OjNNg"
+      }
     ]
   },
   "sections": [
-    { "id": "info", "text": "INFO", "ko": "인포" },
-    { "id": "prompt", "text": "PROMPT", "ko": "프롬프트" },
-    { "id": "pairs", "text": "LIST", "ko": "배려 페어 리스트" },
-    { "id": "test", "text": "THE TEST", "ko": "개인홈 링크" },
-    { "id": "banner", "text": "BANNER", "ko": "개인홈 배너 교환" }
+    {
+      "id": "info",
+      "text": "INFO",
+      "ko": "인포"
+    },
+    {
+      "id": "prompt",
+      "text": "PROMPT",
+      "ko": "프롬프트"
+    },
+    {
+      "id": "pairs",
+      "text": "LIST",
+      "ko": "배려 페어 리스트"
+    },
+    {
+      "id": "test",
+      "text": "THE TEST",
+      "ko": "개인홈 링크"
+    },
+    {
+      "id": "banner",
+      "text": "BANNER",
+      "ko": "개인홈 배너 교환"
+    }
   ],
   "shop": [
     {
@@ -27,16 +71,43 @@
       "price": "$8.16",
       "image": "media/lp/lucky.webp",
       "alt": "LUCKY STRIKE 앨범 재킷. 기타가 걸린 초록 방에 어깨를 기대고 앉은 두 사람",
-      "color": { "sleeve": "#0c7a4a", "text": "#c6cf2f", "vinyl": "#c9d235", "label": "#e3d6ec" },
-      "poster": { "image": "media/poster/lucky.webp", "paper": "#d8473f", "ink": "#f1e4f5", "alt": "LUCKY STRIKE 포스터. 밤의 편의점 앞, 초록 상자에 앉아 기타를 치는 남자와 스탠드 마이크를 쥔 사람" },
-      "scratch": { "image": "media/scratch/lucky.webp", "alt": "LUCKY STRIKE 스크래치 카드 그림. 카세트와 이펙터가 널린 흰 바닥에 등을 맞대고 앉아 기타를 치는 두 사람" },
+      "color": {
+        "sleeve": "#0c7a4a",
+        "text": "#c6cf2f",
+        "vinyl": "#c9d235",
+        "label": "#e3d6ec"
+      },
+      "poster": {
+        "image": "media/poster/lucky.webp",
+        "paper": "#d8473f",
+        "ink": "#f1e4f5",
+        "alt": "LUCKY STRIKE 포스터. 밤의 편의점 앞, 초록 상자에 앉아 기타를 치는 남자와 스탠드 마이크를 쥔 사람"
+      },
+      "scratch": {
+        "image": "media/scratch/lucky.webp",
+        "alt": "LUCKY STRIKE 스크래치 카드 그림. 카세트와 이펙터가 널린 흰 바닥에 등을 맞대고 앉아 기타를 치는 두 사람"
+      },
       "polaroids": [
-        { "name": "7", "image": "media/polaroid/lucky-1.webp", "alt": "7 폴라로이드. 선글라스를 고쳐 쓰는, 목과 팔에 흉터가 있는 남자" },
-        { "name": "Clover", "image": "media/polaroid/lucky-2.webp", "alt": "Clover 폴라로이드. 밤 난간에서 담배를 문, 어깨에 용 문신이 있는 사람" }
+        {
+          "name": "7",
+          "image": "media/polaroid/lucky-1.webp",
+          "alt": "7 폴라로이드. 선글라스를 고쳐 쓰는, 목과 팔에 흉터가 있는 남자"
+        },
+        {
+          "name": "Clover",
+          "image": "media/polaroid/lucky-2.webp",
+          "alt": "Clover 폴라로이드. 밤 난간에서 담배를 문, 어깨에 용 문신이 있는 사람"
+        }
       ],
       "tracks": [
-        { "title": "天光之前", "artist": "7 x CLOVER" },
-        { "title": "未講出口", "artist": "CLOVER" }
+        {
+          "title": "天光之前",
+          "artist": "7 x CLOVER"
+        },
+        {
+          "title": "未講出口",
+          "artist": "CLOVER"
+        }
       ]
     },
     {
@@ -44,18 +115,51 @@
       "price": "$6.29",
       "image": "media/lp/arctic.webp",
       "alt": "PATH TO ARCTIC 앨범 재킷. 빨간 연습실에서 드럼채를 쥔 남자와 가죽 재킷을 입은 여자",
-      "color": { "sleeve": "#d9203b", "text": "#10140f", "vinyl": "#1c2622", "label": "#f3efe9" },
-      "poster": { "image": "media/poster/arctic.webp", "paper": "#35a05c", "ink": "#f3efe9", "alt": "PATH TO ARCTIC 포스터. 레코드가 빼곡한 가게 바닥에 기대앉은, 앞머리가 하얀 남자와 붉은 눈의 단발머리 여자" },
-      "scratch": { "image": "media/scratch/arctic.webp", "alt": "PATH TO ARCTIC 스크래치 카드 그림. 녹음실 유리 너머 마이크 앞의 남자와 빨간 기타를 멘 단발머리 여자" },
+      "color": {
+        "sleeve": "#d9203b",
+        "text": "#10140f",
+        "vinyl": "#1c2622",
+        "label": "#f3efe9"
+      },
+      "poster": {
+        "image": "media/poster/arctic.webp",
+        "paper": "#35a05c",
+        "ink": "#f3efe9",
+        "alt": "PATH TO ARCTIC 포스터. 레코드가 빼곡한 가게 바닥에 기대앉은, 앞머리가 하얀 남자와 붉은 눈의 단발머리 여자"
+      },
+      "scratch": {
+        "image": "media/scratch/arctic.webp",
+        "alt": "PATH TO ARCTIC 스크래치 카드 그림. 녹음실 유리 너머 마이크 앞의 남자와 빨간 기타를 멘 단발머리 여자"
+      },
       "polaroids": [
-        { "name": "Veronica", "image": "media/polaroid/arctic-1.webp", "alt": "Veronica 폴라로이드. 파란 캔을 볼에 댄, 붉은 눈의 단발머리 여자" },
-        { "name": "Santa", "image": "media/polaroid/arctic-2.webp", "alt": "Santa 폴라로이드. 무대 앞에서 웃는, 앞머리가 하얀 남자" }
+        {
+          "name": "Veronica",
+          "image": "media/polaroid/arctic-1.webp",
+          "alt": "Veronica 폴라로이드. 파란 캔을 볼에 댄, 붉은 눈의 단발머리 여자"
+        },
+        {
+          "name": "Santa",
+          "image": "media/polaroid/arctic-2.webp",
+          "alt": "Santa 폴라로이드. 무대 앞에서 웃는, 앞머리가 하얀 남자"
+        }
       ],
       "tracks": [
-        { "title": "Dear Snow", "artist": "Santa X Veronica" },
-        { "title": "AWAKE", "artist": "Santa" },
-        { "title": "Summer Out", "artist": "Veronica" },
-        { "title": "Chasing Your Season", "artist": "Santa X Veronica" }
+        {
+          "title": "Dear Snow",
+          "artist": "Santa X Veronica"
+        },
+        {
+          "title": "AWAKE",
+          "artist": "Santa"
+        },
+        {
+          "title": "Summer Out",
+          "artist": "Veronica"
+        },
+        {
+          "title": "Chasing Your Season",
+          "artist": "Santa X Veronica"
+        }
       ]
     },
     {
@@ -63,15 +167,39 @@
       "price": "$9.26",
       "image": "media/lp/chronic.webp",
       "alt": "CHRONIC SUICIDE 앨범 재킷. 청록 방에서 빨간 건반을 치는 여자와 팔에 용 문신이 있는 여자",
-      "color": { "sleeve": "#12988b", "text": "#d3f7e8", "vinyl": "#c41d4a", "label": "#d3f7e8" },
-      "poster": { "image": "media/poster/chronic.webp", "paper": "#c9b8ee", "ink": "#0d6158", "alt": "CHRONIC SUICIDE 포스터. 흰 꽃과 잡지가 흩어진 민트색 바닥에 머리를 맞대고 누운 두 여자" },
-      "scratch": { "image": "media/scratch/chronic.webp", "alt": "CHRONIC SUICIDE 스크래치 카드 그림. 스티커가 붙은 엘리베이터에서 베이스를 쥔 여자와 팔에 용 문신이 있는 여자" },
+      "color": {
+        "sleeve": "#12988b",
+        "text": "#d3f7e8",
+        "vinyl": "#c41d4a",
+        "label": "#d3f7e8"
+      },
+      "poster": {
+        "image": "media/poster/chronic.webp",
+        "paper": "#c9b8ee",
+        "ink": "#0d6158",
+        "alt": "CHRONIC SUICIDE 포스터. 흰 꽃과 잡지가 흩어진 민트색 바닥에 머리를 맞대고 누운 두 여자"
+      },
+      "scratch": {
+        "image": "media/scratch/chronic.webp",
+        "alt": "CHRONIC SUICIDE 스크래치 카드 그림. 스티커가 붙은 엘리베이터에서 베이스를 쥔 여자와 팔에 용 문신이 있는 여자"
+      },
       "polaroids": [
-        { "name": "Lin", "image": "media/polaroid/chronic-1.webp", "alt": "Lin 폴라로이드. 믹서 앞에서 헤드폰을 쓴, 머리를 묶은 여자" },
-        { "name": "Clover", "image": "media/polaroid/chronic-2.webp", "alt": "Clover 폴라로이드. 소파에 턱을 괸, 팔에 금빛 용 문신이 있는 여자" }
+        {
+          "name": "Lin",
+          "image": "media/polaroid/chronic-1.webp",
+          "alt": "Lin 폴라로이드. 믹서 앞에서 헤드폰을 쓴, 머리를 묶은 여자"
+        },
+        {
+          "name": "Clover",
+          "image": "media/polaroid/chronic-2.webp",
+          "alt": "Clover 폴라로이드. 소파에 턱을 괸, 팔에 금빛 용 문신이 있는 여자"
+        }
       ],
       "tracks": [
-        { "title": "林深", "artist": "LIN × CLOVER" }
+        {
+          "title": "林深",
+          "artist": "LIN × CLOVER"
+        }
       ]
     },
     {
@@ -79,15 +207,39 @@
       "price": "$10.28",
       "image": "media/lp/radio.webp",
       "alt": "RADIO SILENCE 앨범 재킷. 노란 방을 둥근 거울로 내려다본 듯한, 선글라스를 쓴 남자와 앉아 있는 여자",
-      "color": { "sleeve": "#bfb457", "text": "#23261f", "vinyl": "#86a4b0", "label": "#efe4cc" },
-      "poster": { "image": "media/poster/radio.webp", "paper": "#2c47e2", "ink": "#efe4cc", "alt": "RADIO SILENCE 포스터. 둥근 창 너머 파란 하늘을 등진, 선글라스를 쓴 남자와 마이크를 내미는 여자" },
-      "scratch": { "image": "media/scratch/radio.webp", "alt": "RADIO SILENCE 스크래치 카드 그림. 기타 가게에서 카메라를 든 선글라스 남자와 베이스를 메고 브이를 하는 여자" },
+      "color": {
+        "sleeve": "#bfb457",
+        "text": "#23261f",
+        "vinyl": "#86a4b0",
+        "label": "#efe4cc"
+      },
+      "poster": {
+        "image": "media/poster/radio.webp",
+        "paper": "#2c47e2",
+        "ink": "#efe4cc",
+        "alt": "RADIO SILENCE 포스터. 둥근 창 너머 파란 하늘을 등진, 선글라스를 쓴 남자와 마이크를 내미는 여자"
+      },
+      "scratch": {
+        "image": "media/scratch/radio.webp",
+        "alt": "RADIO SILENCE 스크래치 카드 그림. 기타 가게에서 카메라를 든 선글라스 남자와 베이스를 메고 브이를 하는 여자"
+      },
       "polaroids": [
-        { "name": "Taipan-6", "image": "media/polaroid/radio-1.webp", "alt": "Taipan-6 폴라로이드. 기타 가게에서 기타를 멘, 선글라스를 쓴 남자" },
-        { "name": "Hound-9", "image": "media/polaroid/radio-2.webp", "alt": "Hound-9 폴라로이드. 스티커를 붙인 거울 앞에서 사진을 찍는, 줄무늬 재킷의 여자" }
+        {
+          "name": "Taipan-6",
+          "image": "media/polaroid/radio-1.webp",
+          "alt": "Taipan-6 폴라로이드. 기타 가게에서 기타를 멘, 선글라스를 쓴 남자"
+        },
+        {
+          "name": "Hound-9",
+          "image": "media/polaroid/radio-2.webp",
+          "alt": "Hound-9 폴라로이드. 스티커를 붙인 거울 앞에서 사진을 찍는, 줄무늬 재킷의 여자"
+        }
       ],
       "tracks": [
-        { "title": "Squawk 7600", "artist": "HOUND-9" }
+        {
+          "title": "Squawk 7600",
+          "artist": "HOUND-9"
+        }
       ]
     }
   ],
@@ -322,26 +474,106 @@
       "label": "NEIGHBOURS",
       "ko": "배너 교환한 이웃 홈",
       "list": [
-        { "name": "늑골 안의 푸른 심장", "url": "https://justiceloves.me", "image": "https://club.purewith.me/banner/justice.gif" },
-        { "name": "When the Flame Goes Out", "url": "https://burns.love", "image": "https://club.purewith.me/banner/burns.png" },
-        { "name": "영원의 형태", "url": "https://evig.tistory.com/", "image": "https://tistory1.daumcdn.net/tistory/9134542/skin/images/evig.png" },
-        { "name": "수취인 불명", "url": "https://blind-letter.tistory.com", "image": "https://tistory1.daumcdn.net/tistory/8911850/skin/images/blindletter.png" },
-        { "name": "code_X_candy", "url": "https://코드.love", "image": "https://club.purewith.me/banner/codecloud.gif" },
-        { "name": "9.44", "url": "https://나인.love", "image": "https://club.purewith.me/banner/9-44.gif" },
-        { "name": "D-cherry", "url": "https://데몬.love", "image": "https://club.purewith.me/banner/d-cherry.gif" },
-        { "name": "澪標", "url": "https://xn--hg3b29p.com", "image": "https://xn--hg3b29p.com/banner.gif" },
-        { "name": "ever.fermata()", "url": "https://xn--hg3b29p.love", "image": "https://xn--hg3b29p.love/banner.gif" },
-        { "name": "愛情、致死量。", "url": "https://mioloves.me", "image": "https://tistory1.daumcdn.net/tistory/9140549/skin/images/banner.gif" },
-        { "name": "FREQUENCY LOCKED", "url": "https://xn--vk5b25d.love", "image": "https://xn--vk5b25d.love/banner.gif" },
-        { "name": "enharmonic", "url": "https://fermata.my/mio/", "image": "https://fermata.my/mio/banner.gif" },
-        { "name": "nekoloversclub", "url": "https://www.nekoloves.me", "image": "https://club.purewith.me/banner/neko.webp" },
-        { "name": "ねこベーシスト", "url": "https://www.sakairitsu.love", "image": "https://club.purewith.me/banner/ritsu.webp" },
-        { "name": "恋情不覚", "url": "https://www.hanya.love", "image": "https://club.purewith.me/banner/hanya.webp" },
-        { "name": "Ta moitié !", "url": "https://sachamercier.carrd.co/", "image": "media/banner/ta-moitie.jpg" },
-        { "name": "Keep me Near", "url": "https://kitneil.tistory.com/", "image": "media/banner/keep-me-near.jpg" },
-        { "name": "P2U", "url": "https://pureloves.me/", "image": "https://pureloves.me/p2u-1.gif" },
-        { "name": "Secret.", "url": "https://yejun.co", "image": "media/banner/secret.jpg" },
-        { "name": "Pl(uto)²pia", "url": "https://yejun.partners", "image": "media/banner/plutopia.webp" }
+        {
+          "name": "늑골 안의 푸른 심장",
+          "url": "https://justiceloves.me",
+          "image": "https://club.purewith.me/banner/justice.gif"
+        },
+        {
+          "name": "When the Flame Goes Out",
+          "url": "https://burns.love",
+          "image": "https://club.purewith.me/banner/burns.png"
+        },
+        {
+          "name": "영원의 형태",
+          "url": "https://evig.tistory.com/",
+          "image": "https://tistory1.daumcdn.net/tistory/9134542/skin/images/evig.png"
+        },
+        {
+          "name": "수취인 불명",
+          "url": "https://blind-letter.tistory.com",
+          "image": "https://tistory1.daumcdn.net/tistory/8911850/skin/images/blindletter.png"
+        },
+        {
+          "name": "code_X_candy",
+          "url": "https://코드.love",
+          "image": "https://club.purewith.me/banner/codecloud.gif"
+        },
+        {
+          "name": "9.44",
+          "url": "https://나인.love",
+          "image": "https://club.purewith.me/banner/9-44.gif"
+        },
+        {
+          "name": "D-cherry",
+          "url": "https://데몬.love",
+          "image": "https://club.purewith.me/banner/d-cherry.gif"
+        },
+        {
+          "name": "澪標",
+          "url": "https://xn--hg3b29p.com",
+          "image": "https://xn--hg3b29p.com/banner.gif"
+        },
+        {
+          "name": "ever.fermata()",
+          "url": "https://xn--hg3b29p.love",
+          "image": "https://xn--hg3b29p.love/banner.gif"
+        },
+        {
+          "name": "愛情、致死量。",
+          "url": "https://mioloves.me",
+          "image": "https://tistory1.daumcdn.net/tistory/9140549/skin/images/banner.gif"
+        },
+        {
+          "name": "FREQUENCY LOCKED",
+          "url": "https://xn--vk5b25d.love",
+          "image": "https://xn--vk5b25d.love/banner.gif"
+        },
+        {
+          "name": "enharmonic",
+          "url": "https://fermata.my/mio/",
+          "image": "https://fermata.my/mio/banner.gif"
+        },
+        {
+          "name": "nekoloversclub",
+          "url": "https://www.nekoloves.me",
+          "image": "https://club.purewith.me/banner/neko.webp"
+        },
+        {
+          "name": "ねこベーシスト",
+          "url": "https://www.sakairitsu.love",
+          "image": "https://club.purewith.me/banner/ritsu.webp"
+        },
+        {
+          "name": "恋情不覚",
+          "url": "https://www.hanya.love",
+          "image": "https://club.purewith.me/banner/hanya.webp"
+        },
+        {
+          "name": "Ta moitié !",
+          "url": "https://sachamercier.carrd.co/",
+          "image": "media/banner/ta-moitie.jpg"
+        },
+        {
+          "name": "Keep me Near",
+          "url": "https://kitneil.tistory.com/",
+          "image": "media/banner/keep-me-near.jpg"
+        },
+        {
+          "name": "P2U",
+          "url": "https://pureloves.me/",
+          "image": "https://pureloves.me/p2u-1.gif"
+        },
+        {
+          "name": "Secret.",
+          "url": "https://yejun.co",
+          "image": "media/banner/secret.jpg"
+        },
+        {
+          "name": "Pl(uto)²pia",
+          "url": "https://yejun.partners",
+          "image": "media/banner/plutopia.webp"
+        }
       ]
     }
   },
@@ -667,7 +899,7 @@
       "arctic": {
         "name": "PATH TO ARCTIC",
         "url": "https://santaloves.me",
-        "text": "우린 오래 전부터 어쩔 수 없는 거였어 긴 밤이 끝나고 오직 널 담으려 감은 눈을 뜰 때 제일 먼저 보이는 게 너라면 다시는 잠들지 않을 이유가 돼 네가 있는 이곳이 나의 세상이니까 이제 정말로 모든 것이 괜찮아질 거야 그러니까 조금만 더 가까이 네 손이 닿는 거리에…….",
+        "text": "우린 오래 전부터 어쩔 수 없는 거였어 긴 밤이 끝나고 다시 아침이 왔을 때 제일 먼저 보이는 게 너라면 다시는 잠들지 않을 이유가 돼 네가 있는 이곳이 나의 세상이니까 이제 정말로 모든 것이 괜찮아질 거야 그러니까 조금만 더 가까이 네 손이 닿는 거리에…….",
         "short": "네가 있는 이곳이 나의 세상이니까 이제 정말로 모든 것이 괜찮아질 거야"
       },
       "chronic": {

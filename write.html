@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>편집 | The Seventh Christmas</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23111%27/%3E%3Cpath d=%27M8 8h16v4l-7 13h-5l6.5-12.5H8z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:ital,wght@0,400..700;1,400..500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/css/shop.css">
+<link rel="stylesheet" href="assets/css/write.css">
+</head>
+<body class="wr">
+<header class="wbar">
+  <a class="wlogo" href="./">The Seventh Christmas</a>
+  <nav id="tabs" class="wnav" aria-label="편집 메뉴"></nav>
+  <button type="button" id="link" class="wlink">깃허브 연결</button>
+</header>
+<main id="app"></main>
+<div id="save" class="wsave" hidden><p id="what"></p><button type="button" class="ln" data-do="throw">모두 버리기</button><button type="button" class="ln" data-do="undo">되돌리기</button><button type="button" class="btn" data-do="save">저장하기</button></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="connect" aria-labelledby="c-h"></dialog>
+<script type="module" src="assets/js/write.js"></script>
+</body>
+</html>

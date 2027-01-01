@@ -5,6 +5,14 @@
 
 미리보기: 이 폴더에서 `node preview.mjs` → http://localhost:4175
 
+## 편집 페이지 — `write.html`
+
+https://seventhxmas.com/write.html 에서 인포, 리스트, 프롬프트, 앨범, 댓글, 테스트, 배너, 노래를 화면에서 고쳐 바로 올려요. 처음 한 번 깃허브 토큰(이 저장소 하나, Contents: Read and write)을 넣어 연결해요. 주소를 아는 사람이 열 수는 있어도 토큰이 없으면 저장은 못 해요.
+
+- 코드는 `assets/js/write.js`(화면과 저장), `assets/js/github.js`(다른 홈과 같은 파일), `assets/js/text.js`(홈과 같이 쓰는 글자 꾸밈 · 프롬프트 잠금), `assets/css/write.css`예요.
+- 저장하면 고친 묶음만 저장소의 최신 `hub.json`에 바꿔 넣고, 그 사이 같은 묶음이 바뀌었으면 덮을지 물어봐요.
+- 여기서 고친 뒤 컴퓨터에서 이어 고칠 때는 먼저 `git pull`을 해요. 프롬프트를 고쳤다면 `node tools/lock-prompts.mjs 비밀번호 --open`으로 원문도 되받아요.
+
 ## 글과 링크 넣기 — `content/hub.json`만 고치면 돼요
 
 **상품** (`shop`): `price`는 값(장바구니 합계는 저절로 더해져요), `image`는 재킷 앞면, `color`는 앨범 색(`sleeve` 재킷 띠와 상품 칸 바탕, `text` 뒷면 글자, `vinyl` 판, `label` 판 가운데 종이), `tracks`는 수록곡(`title`, `artist`), `alt`는 화면 읽기 프로그램만 읽는 말이에요. `id`는 아래 `test.ends`와 짝이 맞아야 해요.
