@@ -1,7 +1,7 @@
 // 메시지창: 앨범을 담거나 사면 오른쪽 아래에 검은 메시지창이 올라오고, 앨범 주인이 한마디 한 다음 나머지 셋이 차례로 악플을 단다.
 // 글은 hub.json의 talk(앨범 id → 주인 by, 주인 말 say[], 다른 사람들 hate[]). say는 여럿이면 하나를 무작위로(바로 앞과 같은 말은 피해서) 고른다.
 // 얼굴은 그 이름의 폴라로이드에서, 이름 색은 그 사람 앨범에서 온다. 창은 머리를 잡고 옮기고, × 나 Esc로 닫는다(폰은 바깥을 눌러도 닫힌다).
-import { lum } from './print.js';
+import { lum } from './print.js?v=2';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const small = (src) => src.replace(/\.webp$/, '-s.webp');

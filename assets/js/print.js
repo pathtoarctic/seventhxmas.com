@@ -1,27 +1,40 @@
-// 구성품에 찍는 글자와 그림: 입장권의 큰 제목과 스프레이 숫자, 종이 팔찌, 긁는 카드의 은박, 스티커. 자리와 옮기기는 kit.js가 맡는다.
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// 구성품에 찍는 글자와 그림: 입장권, 종이 팔찌, 긁는 카드의 은박, 스티커, 폴라로이드의 손글씨. 자리와 옮기기는 kit.js가 맡는다.
+// 글자는 전부 캔버스에 그림으로 찍는다. 글씨로 두면 폰의 글자 크기 설정이나 글꼴 차이 때문에 칸을 넘어 잘린다.
 export const lum = (h) => { const v = parseInt(String(h || '#111').slice(1), 16); return (v >> 16) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11; };
 const TALL = '900 extra-condensed 100px Archivo, "Inter Tight", sans-serif', WIDE = '800 expanded 100px Archivo, "Inter Tight", sans-serif', FAT = '400 100px "Dela Gothic One", Archivo, "Inter Tight", sans-serif', PEN = '400 100px "Pinyon Script", cursive';
+export const HAND = '400 100px "Nothing You Could Do", cursive', BOLD = '700 100px "Inter Tight", sans-serif', THIN = '400 100px "Inter Tight", sans-serif';
 const at = (font, px) => font.replace('100px', `${px}px`);
 const dpr = () => Math.min(2, window.devicePixelRatio || 1);
 
-// 두꺼운 스티커 글꼴은 쓰는 글자만 받는다(한자 한 벌이 너무 커서)
-export async function fonts(words) {
-  const text = [...new Set((words.join('') + words.join('').toUpperCase() + 'Seventh').replace(/\s/g, ''))].sort().join(''), id = 'f' + [...text].map((c) => c.codePointAt(0).toString(36)).join('');
-  if (!document.getElementById(id)) await Promise.race([new Promise((r) => { const l = Object.assign(document.createElement('link'), { id, rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Pinyon+Script&text=${encodeURIComponent(text)}&display=swap`, onload: r, onerror: r }); document.head.append(l); }), new Promise((r) => setTimeout(r, 4000))]);
-  await Promise.race([Promise.allSettled([document.fonts.load(TALL, 'A'), document.fonts.load(WIDE, 'A'), document.fonts.load(FAT, text), document.fonts.load(PEN, 'Seventh')]), new Promise((r) => setTimeout(r, 4000))]);
+// 두꺼운 스티커 글꼴은 쓰는 글자만 받는다(한자 한 벌이 너무 커서). 2.5초 안에 안 오면 있는 글꼴로 먼저 찍고, 다 오면 late로 다시 찍는다
+const got = new Map();
+export async function fonts(words, late) {
+  const text = [...new Set((words.join('') + words.join('').toUpperCase() + 'Seventh').replace(/\s/g, ''))].sort().join('');
+  const load = (l) => Promise.allSettled(l.map(([f, t]) => document.fonts.load(f, t)));
+  if (!got.has(text)) got.set(text, Promise.all([load([[TALL, 'A'], [WIDE, 'A'], [BOLD, 'A'], [THIN, '0'], [HAND, 'A']]), new Promise((r) => { document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Pinyon+Script&text=${encodeURIComponent(text)}&display=swap`, onload: r, onerror: r })); }).then(() => load([[FAT, text], [PEN, 'Seventh']]))]));
+  const all = got.get(text); if ((await Promise.race([all, new Promise((r) => setTimeout(r, 2500, 'late'))])) === 'late') all.then(late);
 }
 
 const pen = document.createElement('canvas').getContext('2d');
 const size = (text, font) => { pen.font = font; const m = pen.measureText(text); return { adv: m.width, l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; };
 
-// 브라우저마다 글자 폭을 다르게 재도(특히 아이폰) 재 둔 폭을 넘지 않게 묶는다: 그래야 칸 밖으로 잘리지 않는다
-const keep = (m) => `textLength="${m.adv.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`;
+// 칸에 새 캔버스를 넣는다. 크기는 실제 화면 점
+const fresh = (box, w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); box.replaceChildren(c); return [c, c.getContext('2d')]; };
+const sharp = () => Math.min(3, Math.max(2, window.devicePixelRatio || 1));
 
+// 글자 몇 줄. 크기 k는 물건 너비(--w)의 몇 배인지. 칸보다 넓으면 잘리지 않고 통째로 줄어든다(.tx canvas)
+export function write(box, text, k, { font = WIDE, lead = 1.04, track = 0 } = {}) {
+  const w = box.closest('.it, .big').offsetWidth, q = sharp(), px = w * k * q, f = at(font, px), L = px * lead, g = px * track; if (!w) return;
+  const rows = [].concat(text).map((s) => { const m = size(s, f); return { s, l: m.l, w: m.w + g * ([...s].length - 1), a: m.a, d: m.h - m.a }; }), pad = Math.ceil(px * 0.06) + 1, top = Math.max(...rows.map((r, i) => r.a - i * L)), low = Math.max(...rows.map((r, i) => r.d + i * L));
+  const [c, x] = fresh(box, Math.ceil(Math.max(...rows.map((r) => r.w))) + pad * 2, Math.ceil(top + low) + pad * 2); c.style.width = `calc(var(--w) * ${(c.width / q / w).toFixed(5)})`; c.style.height = `calc(var(--w) * ${(c.height / q / w).toFixed(5)})`; c.textContent = [].concat(text).join(' ');
+  x.font = f; x.fillStyle = getComputedStyle(box).color; rows.forEach((r, i) => { const Y = pad + top + i * L; if (!g) return x.fillText(r.s, pad + r.l, Y); let n = 0, s = ''; for (const ch of r.s) { x.fillText(ch, pad + r.l + x.measureText(s).width + g * n++, Y); s += ch; } });
+}
 // 칸에 꽉 차게 늘여 찍는 제목
-export const wideTitle = (text) => { const m = size(text, TALL); return `<svg viewBox="${-m.l} ${-m.a} ${m.w} ${m.h}" preserveAspectRatio="none" aria-hidden="true"><text fill="currentColor" ${keep(m)} style='font:${TALL}'>${esc(text)}</text></svg>`; };
+export function wideTitle(box, text) { const q = sharp(), m = size(text, TALL), [c, x] = fresh(box, box.offsetWidth * q, box.offsetHeight * q), o = 2; x.setTransform((c.width - o * 2) / m.w, 0, 0, (c.height - o * 2) / m.h, o, o); x.font = TALL; x.fillStyle = getComputedStyle(box).color; x.fillText(text, m.l, m.a); }
 // 테두리만 있는 되풀이 글자
-export const outline = (text) => { const one = text.toUpperCase(), n = Math.max(2, Math.round(17 / [...one].reduce((s, c) => s + (c.codePointAt(0) > 0x2e80 ? 1.35 : 0.8), 0))), all = Array(n).fill(one).join(' '), m = size(all, FAT), o = 5; return `<svg viewBox="${-m.l - o} ${-m.a - o} ${m.w + o * 2} ${m.h + o * 2}" aria-hidden="true"><text ${keep(m)} style='font:${FAT}' fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">${esc(all)}</text></svg>`; };
+export function outline(box, text) { const one = text.toUpperCase(), n = Math.max(2, Math.round(17 / [...one].reduce((s, c) => s + (c.codePointAt(0) > 0x2e80 ? 1.35 : 0.8), 0))), all = Array(n).fill(one).join(' '), m = size(all, FAT), o = 6, [c, x] = board(box, m.w + o * 2, m.h + o * 2); x.font = FAT; x.strokeStyle = getComputedStyle(box).color; x.lineWidth = 4.5; x.lineJoin = 'round'; x.strokeText(all, o + m.l, o + m.a); return c; }
+// 너비 w, 높이 h로 본 그림을 칸 한가운데에 통째로 들어가게 그릴 판
+function board(box, w, h) { const q = sharp(), [c, x] = fresh(box, box.offsetWidth * q, box.offsetHeight * q), s = Math.min(c.width / w, c.height / h); x.setTransform(s, 0, 0, s, (c.width - w * s) / 2, (c.height - h * s) / 2); return [c, x]; }
 
 // 스프레이로 뿌린 듯 가장자리가 자글자글한 숫자
 export function spray(c, text, ink) {
@@ -63,7 +76,8 @@ export function band(c, p, kind) {
   const fit = () => { const d = dpr(); W = Math.round(el.offsetWidth * d); H = Math.round(el.offsetHeight * d); if (!W) return; R = W / TURN; c.width = W + 4; c.height = Math.ceil(H + R * 2 * TILT + 8); c.style.width = `${c.width / d}px`; c.style.height = `${c.height / d}px`; img = face(p, kind, W, H); draw(); };
   fit(); let w0 = innerWidth, tm = 0; const re = () => { if (!el.isConnected) return removeEventListener('resize', re); if (innerWidth === w0) return; w0 = innerWidth; clearTimeout(tm); tm = setTimeout(fit, 160); }; addEventListener('resize', re);
   let to = 0, raf = 0;
-  return (ms) => { to = to ? 0 : 1; el.classList.toggle('loop', !!to); const from = t, t0 = performance.now(); cancelAnimationFrame(raf); const go = (n) => { const q = ms ? Math.min(1, (n - t0) / ms) : 1, e = 1 - (1 - q) ** 3; t = from + (to - from) * e; if (q === 1) t = to; draw(); if (q < 1 && el.isConnected) raf = requestAnimationFrame(go); }; go(performance.now()); };
+  const roll = (ms) => { to = to ? 0 : 1; el.classList.toggle('loop', !!to); const from = t, t0 = performance.now(); cancelAnimationFrame(raf); const go = (n) => { const q = ms ? Math.min(1, (n - t0) / ms) : 1, e = 1 - (1 - q) ** 3; t = from + (to - from) * e; if (q === 1) t = to; draw(); if (q < 1 && el.isConnected) raf = requestAnimationFrame(go); }; go(performance.now()); };
+  roll.fit = fit; return roll;
 }
 
 /* ── 긁는 카드의 은박 ── */
@@ -96,14 +110,16 @@ export const mark = (id) => `<svg viewBox="-44 -44 88 88" aria-hidden="true">${M
 const lit = (p) => [p.color.text, p.color.vinyl, p.color.sleeve].find((c) => lum(c) > 80) || '#fff';
 const ring = (n, a, b) => Array.from({ length: n * 2 }, (_, i) => { const r = i % 2 ? b : a, q = (Math.PI * i) / n; return `${(Math.sin(q) * r).toFixed(1)},${(-Math.cos(q) * r).toFixed(1)}`; }).join(' ');
 export const burst = (p) => `<svg viewBox="-60 -60 120 120" aria-hidden="true" style="color:${lit(p)}"><circle r="59" fill="#fff"/><polygon points="${ring(26, 55, 47.5)}" fill="#111"/><g transform="scale(.82)">${MARK[p.id] || MARK.arctic}</g></svg>`;
-export function pill(p) {
-  const t = p.polaroids.map((q) => q.name.toUpperCase()).join(' × '), m = size(t, at(WIDE, 30)), w = m.w + 62, bg = p.poster?.paper || p.color.sleeve, ink = p.poster?.ink || '#111';
-  return `<svg viewBox="0 0 ${w + 14} 76" aria-hidden="true"><rect width="${w + 14}" height="76" rx="38" fill="#fff"/><rect x="7" y="7" width="${w}" height="62" rx="31" fill="${bg}"/><rect x="13" y="13" width="${w - 12}" height="50" rx="25" fill="none" stroke="${ink}" stroke-width="2.4"/><text x="${7 + 31 + m.l}" y="${38 + m.a - m.h / 2}" fill="${ink}" ${keep(m)} style='font:${at(WIDE, 30)}'>${esc(t)}</text></svg>`;
+export function pill(box, p) {
+  const t = p.polaroids.map((q) => q.name.toUpperCase()).join(' × '), f = at(WIDE, 30), m = size(t, f), w = m.w + 76, ink = p.poster?.ink || '#111', [, x] = board(box, w + 2, 78); x.translate(1, 1);
+  const cap = (o) => { const r = 38 - o; x.beginPath(); x.arc(38, 38, r, Math.PI / 2, Math.PI * 1.5); x.arc(w - 38, 38, r, -Math.PI / 2, Math.PI / 2); x.closePath(); };
+  x.fillStyle = '#fff'; cap(0); x.fill(); x.fillStyle = p.poster?.paper || p.color.sleeve; cap(7); x.fill(); x.strokeStyle = x.fillStyle = ink; x.lineWidth = 2.4; cap(13); x.stroke(); x.font = f; x.fillText(t, 38 + m.l, 38 + m.a - m.h / 2);
 }
-// 첫 곡 제목을 두 줄로 쌓아 오려 낸 스티커(한자 넉 자는 두 자씩)
-export function logo(p) {
+// 첫 곡 제목을 두 줄로 쌓아 오려 낸 스티커(한자 넉 자는 두 자씩). 높이는 글자 모양에서 나온다(--k)
+export function logo(box, p) {
   const s = (p.tracks?.[0]?.title || p.end.name).toUpperCase(), han = /^[\u2e80-\u9fff]+$/.test(s), ln = han ? (s.length > 2 ? [s.slice(0, Math.ceil(s.length / 2)), s.slice(Math.ceil(s.length / 2))] : [s]) : s.split(' '), bg = p.color.vinyl, ink = lum(bg) > 120 ? '#111' : p.color.label;
-  let y = 0; const W = 300, row = []; for (const w of ln) { const m = size(w, FAT), k = W / m.w; y += m.a * k; row.push([m.l * k, y, k, w, m]); y += (m.h - m.a) * k + 9; }
-  const layer = (c, sw) => `<g fill="${c}"${sw ? ` stroke="${c}" stroke-linejoin="round"` : ''}>${row.map(([X, Y, k, w, m]) => `<text transform="translate(${X} ${Y}) scale(${k})"${sw ? ` stroke-width="${sw / k}"` : ''} ${keep(m)} style='font:${FAT}'>${esc(w)}</text>`).join('')}</g>`, H = y - 9;
-  return { ratio: (H + 76) / (W + 76 + H * 0.16), svg: `<svg viewBox="${-38 - H * 0.16} -38 ${W + 76 + H * 0.16} ${H + 76}" aria-hidden="true"><g transform="skewX(-9)">${layer('#fff', 62)}${layer(bg, 38)}${layer(ink)}</g></svg>` };
+  let y = 0; const W = 300, row = []; for (const w of ln) { const m = size(w, FAT), k = W / m.w; y += m.a * k; row.push([m.l * k, y, k, w]); y += (m.h - m.a) * k + 9; }
+  const H = y - 9, lean = H * 0.16, w = W + 76 + lean, h = H + 76; if (box.matches('.it')) box.style.setProperty('--k', (h / w).toFixed(3));
+  const [, x] = board(box, w, h); x.translate(38 + lean, 38); x.transform(1, 0, -Math.tan(Math.PI / 20), 1, 0, 0); x.lineJoin = 'round';
+  for (const [c, sw] of [['#fff', 62], [bg, 38], [ink, 0]]) for (const [X, Y, k, t] of row) { x.save(); x.translate(X, Y); x.scale(k, k); x.font = FAT; x.fillStyle = x.strokeStyle = c; if (sw) { x.lineWidth = sw / k; x.strokeText(t, 0, 0); } x.fillText(t, 0, 0); x.restore(); }
 }

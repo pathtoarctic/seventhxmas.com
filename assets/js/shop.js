@@ -5,9 +5,9 @@ import { mountTest } from './test.js';
 import { mountBgm } from './bgm.js';
 import { lpHtml, mountLps, sides, tint } from './lp.js';
 import { mountPosters } from './poster.js';
-import { kitHtml, mountKit } from './kit.js';
+import { kitHtml, mountKit } from './kit.js?v=2';
 import { mountCart, roll } from './cart.js';
-import { mountTalk } from './talk.js';
+import { mountTalk } from './talk.js?v=2';
 import { esc, rich, pairRow, unlock } from './text.js';
 
 const $ = (s, r = document) => r.querySelector(s);
