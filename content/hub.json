@@ -582,6 +582,21 @@
           "name": "melodicsekai",
           "url": "https://melodicsekai.tistory.com",
           "image": "media/banner/myd4x0ts.jpg"
+        },
+        {
+          "name": "COLDCURRENT",
+          "url": "https://skadi.naru.pub/",
+          "image": "media/banner/myd4ytly.webp"
+        },
+        {
+          "name": "HK-96 PAGER",
+          "url": "https://chanjiho.naru.pub/",
+          "image": "media/banner/myd4yvzs.webp"
+        },
+        {
+          "name": "ANTIDOTE",
+          "url": "https://vespa.naru.pub/",
+          "image": "media/banner/myd4yyn1.webp"
         }
       ]
     }
