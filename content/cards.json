@@ -46,6 +46,38 @@
       [
         "At this point 你唔係嚟睇牌, you're here to see me, 係咪?",
         "이쯤 되면 점 보러 오는 게 아니라 나 보러 오는 거지?"
+      ],
+      [
+        "唔好話我冇提你. Same two, same deck, same me. 邊樣會變呀?",
+        "경고 안 했다고 하지 마. 그 둘 그대로, 카드 그대로, 나도 그대로. 뭐가 바뀌겠냐?"
+      ],
+      [
+        "Debt collectors give up faster than you. 真係硬頸.",
+        "빚 받으러 오는 놈들도 너보단 빨리 포기하더라. 고집 진짜 세네."
+      ],
+      [
+        "You want a different answer, bring different names. 不過你唔捨得, 係咪?",
+        "다른 답이 듣고 싶으면 다른 이름을 대. 근데 그건 또 싫지?"
+      ],
+      [
+        "去飲杯水先. The cards aren't going anywhere. 你都唔會走㗎啦.",
+        "가서 물이나 한잔 마시고 와. 카드 어디 안 가. 너도 안 갈 거잖아."
+      ],
+      [
+        "Next time I'm charging. 一鋪一支煙. …Fine, 今次都係免費.",
+        "다음부턴 돈 받는다. 한 판에 담배 한 개비. ……됐어, 이번 것도 공짜."
+      ],
+      [
+        "洗緊喇, 洗緊喇. I can shuffle till morning, 出嚟都係嗰三張.",
+        "섞고 있어, 섞고 있다고. 아침까지도 섞을 수 있는데, 그래 봤자 그 세 장이야."
+      ],
+      [
+        "啲牌認得你喇. They see you coming and line up by themselves.",
+        "이젠 카드가 널 알아봐. 너 오는 거 보이면 알아서 줄을 서더라."
+      ],
+      [
+        "唔洗牌喇. I'll leave them right where you left them. Go on, 扮揀啦.",
+        "이제 안 섞는다. 네가 두고 간 자리에 그대로 놔뒀어. 자, 고르는 척해."
       ]
     ],
     "told": [
@@ -58,12 +90,36 @@
         "또 이 패네. 내가 말했어, 안 했어? 했지. 그것도 아주 다정하게."
       ],
       [
-        "Told you. 啲牌都開始尷尬. Nothing new to say, 同我啲前度一樣.",
-        "내가 말했잖아. 이젠 카드가 다 민망해해. 새로 할 말이 없대, 내 전 애인들처럼."
-      ],
-      [
         "I told you. 再講多次都得, I don't sleep anyway. 你呀, go bother those two instead.",
         "내가 말했잖아. 몇 번이든 또 말해 줄게, 어차피 난 못 자거든. 넌 가서 걔네 둘이나 괴롭혀."
+      ],
+      [
+        "Surprise! …先怪啦. 又係嗰三張, still sitting there.",
+        "서프라이즈! ……는 무슨. 또 그 세 장이야, 아직도 거기 앉아 있네."
+      ],
+      [
+        "講咗㗎啦. They like this answer. 我都幾鍾意.",
+        "말했잖아. 카드가 이 답이 마음에 든대. 나도 꽤 마음에 들고."
+      ],
+      [
+        "In a casino they'd have thrown me out by now. 次次都係呢三張, 似出千多過占卜.",
+        "카지노였으면 나 벌써 쫓겨났어. 매번 이 세 장이면 점이 아니라 사기 같잖아."
+      ],
+      [
+        "睇到未? Push it all you want. 有啲嘢係推唔郁㗎.",
+        "이제 보여? 실컷 밀어 봐. 안 밀리는 것도 있는 법이야."
+      ],
+      [
+        "I can say it in three languages. 都係同一手牌. Want the third one?",
+        "세 나라 말로도 해 줄 수 있어. 그래도 같은 패야. 세 번째 말로도 들을래?"
+      ],
+      [
+        "Congratulations, 一模一樣. 你知唔知幾多人想要個唔會變嘅答案?",
+        "축하해, 똑같아. 안 변하는 답을 갖고 싶은 사람이 얼마나 많은 줄 알아?"
+      ],
+      [
+        "Told you. 佢哋兩個係咁㗎喇. You can stop checking now. …聽日見.",
+        "내가 말했잖아. 걔네 둘은 원래 그래. 이제 그만 확인해도 돼. ……내일 보자."
       ]
     ]
   },

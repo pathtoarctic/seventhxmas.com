@@ -8,7 +8,7 @@ import { mountPosters } from './poster.js';
 import { kitHtml, mountKit } from './kit.js?v=2';
 import { mountCart, roll } from './cart.js';
 import { mountTalk } from './talk.js?v=2';
-import { ALBUM, mountTable, sticker } from './table.js?v=2';
+import { ALBUM, mountTable, sticker } from './table.js?v=3';
 import { esc, rich, pairRow, unlock } from './text.js';
 
 const $ = (s, r = document) => r.querySelector(s);

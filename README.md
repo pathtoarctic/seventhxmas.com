@@ -57,9 +57,13 @@ https://seventhxmas.com/write.html 에서 인포, 리스트, 프롬프트, 앨�
 
 **영어 이름**: erica라고 적으면 한국어 줄에는 에리카로 나와요. 읽는 법은 `assets/js/hangul.js` 위쪽 목록에 `철자 한글`로 적혀 있고, 목록에 없으면 철자대로 읽어요. 어색하면 한 쌍 더 적으면 돼요. erica와 에리카는 같은 이름으로 쳐서 같은 패가 나와요.
 
+**사진 저장**: 결과가 다 나오면 `Save (사진 저장)` 단추가 생겨요. 화면에 나온 말과 카드 세 장을 그대로 PNG 한 장(가로 2160)으로 그려 줘요. 폰에서는 공유 창이 떠서 사진에 저장할 수 있고, 컴퓨터에서는 바로 내려받아요. 그리는 곳은 `assets/js/sheet.js`예요.
+
+**같은 페어로 또 왔을 때**: `lines`의 `warn`(뽑기 전)과 `told`(뽑은 뒤)가 위에서부터 하나씩 나와요. 다 쓰면 첫 번째 말은 빼고 두 번째부터 다시 돌아요. 줄을 더 적으면 그만큼 늘어나요.
+
 **카드 뒷면**: `media/cards/back.webp`(가로세로 5:7)를 바꾸면 돼요.
 
-**코드**: 뽑기 규칙과 조사는 `assets/js/fortune.js`, 화면과 스티커는 `assets/js/table.js`, 꾸밈은 `assets/css/cards.css`예요.
+**코드**: 뽑기 규칙과 조사는 `assets/js/fortune.js`, 화면과 스티커는 `assets/js/table.js`, 결과 사진은 `assets/js/sheet.js`, 꾸밈은 `assets/css/cards.css`예요.
 
 ## 2인조 꾸미기 (`#/duo`)
 

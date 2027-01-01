@@ -51,15 +51,15 @@ export function mountTable(main) {
     <div class="tb-say"><b>7</b><div class="bb dots" role="status" aria-live="polite">${BUB}${DOTS}</div></div>
     <form class="tb-f" novalidate><input name="a" maxlength="16" placeholder="이름" aria-label="첫 번째 이름" autocomplete="off" spellcheck="false" enterkeyhint="next"><i aria-hidden="true">×</i><input name="b" maxlength="16" placeholder="이름" aria-label="두 번째 이름" autocomplete="off" spellcheck="false" enterkeyhint="go"><button type="submit" class="btn">Deal ${ko('카드 깔기')}</button></form>
     <div class="tb-row">${SPOTS.map(([, en, k]) => `<article><div class="tb-s"></div><div class="tb-w"><h3><span>${en} ${ko(k)}</span><span class="tb-c"></span></h3><div class="bb">${BUB}</div></div></article>`).join('')}</div>
-    <div class="tb-end"><div class="tb-say"><b>7</b><div class="bb">${BUB}</div></div><button type="button" class="btn line tb-x">Another pair ${ko('다른 페어')}</button></div>
+    <div class="tb-end"><div class="tb-say"><b>7</b><div class="bb">${BUB}</div></div><div class="tb-b"><button type="button" class="btn tb-p">Save ${ko('사진 저장')}</button><button type="button" class="btn line tb-x">Another pair ${ko('다른 페어')}</button></div></div>
     <div class="fan" role="group" aria-label="엎어 놓은 카드"></div></section>`;
   const $ = (s) => main.querySelector(s), all = (s) => [...main.querySelectorAll(s)], tb = $('.tb'), form = $('.tb-f'), fan = $('.fan'), slots = all('.tb-s'), notes = all('.tb-w'), box = $('.bb'), who = $('.tb-who');
-  let d = null, count = 0, got = [], timers = [], skip = null, dead = false;
+  let d = null, shot = null, count = 0, got = [], timers = [], skip = null, dead = false;
   const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
 
   /* 7의 말: 원문은 이름을 그대로 넣고(이름 안에서는 줄이 안 바뀐다), 한국어는 조사를 맞춘다 */
   const og = (t) => esc(t).replace(/([\u3400-\u9fff])([.,?])/g, '$1<i>$2</i>').replace(/\{([AB])\}/g, (m, k) => `<span class="nw">${esc(d?.[k])}</span>`);
-  const put = (el, [o, k]) => { el.querySelector('.og').innerHTML = og(o); el.querySelector('.ko').textContent = `(${d ? fill(k, { A: hangul(d.A), B: hangul(d.B) }, d) : k})`; };
+  const kor = (k) => `(${d ? fill(k, { A: hangul(d.A), B: hangul(d.B) }, d) : k})`, put = (el, [o, k]) => { el.querySelector('.og').innerHTML = og(o); el.querySelector('.ko').textContent = kor(k); };
   // 줄이 바뀌어도 말풍선은 글 너비에 맞춰 줄어든다
   const hug = () => all('.tb-say .bb').forEach((b) => {
     b.style.width = ''; if (!b.offsetWidth || b.classList.contains('dots')) return; const s = getComputedStyle(b), k = b.getBoundingClientRect().width / b.offsetWidth || 1; let w = 0;
@@ -72,6 +72,7 @@ export function mountTable(main) {
     clearTimeout(typing); const show = () => { box.classList.remove('dots'); put(box, t); hug(); if (!calm.matches) box.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2, .9, .3, 1.2)' }); };
     if (!ms || calm.matches) show(); else { box.classList.add('dots'); hug(); typing = later(show, ms); }
   };
+  const again = (list) => list[count <= list.length ? count - 1 : 1 + ((count - 2) % (list.length - 1 || 1))] || list[0]; // 같은 페어로 또 오면 위에서부터 하나씩, 다 쓰면 두 번째 말부터 다시 돈다
   const step = (s) => { tb.dataset.step = s; who.textContent = s === 'read' ? $('.tb-n').textContent : ''; };
   const up = () => { const y = tb.getBoundingClientRect().top + scrollY - document.querySelector('.bar').offsetHeight; if (Math.abs(scrollY - y) > 4) scrollTo({ top: Math.max(0, y), behavior: calm.matches ? 'auto' : 'smooth' }); };
 
@@ -104,7 +105,7 @@ export function mountTable(main) {
     if (isOurs(a, b, words.ours)) { const s = words.ours.say; document.activeElement?.blur?.(); tb.classList.add('drop'); say(s[seen('ours', true) % s.length], 900); return; } // 자기들 얘기라 카드를 치워 버린다
     d = deal(a, b, hangul); count = seen(d.key); document.activeElement?.blur?.();
     $('.tb-n').textContent = `${a} × ${b}`; step('pick'); spread(); gate(true); up();
-    say(count ? words.lines.warn[Math.min(count, words.lines.warn.length) - 1] : words.lines.pick[0], 650); $('.tb-n').focus({ preventScroll: true });
+    say(count ? again(words.lines.warn) : words.lines.pick[0], 650); $('.tb-n').focus({ preventScroll: true });
   });
 
   /* 고른 카드는 솟은 채로 남고, 세 장이 되면 나머지가 내려간다 */
@@ -118,20 +119,22 @@ export function mountTable(main) {
 
   /* 세 장을 차례로 뒤집고 읽는다. 아무 데나 누르면 한꺼번에 */
   function read() {
-    const cards = d.cards, was = got.map((b) => at(b.firstElementChild)), lean = got.map((b) => +(b.style.transform.match(/rotate\(([-\d.]+)rad/) || [0, 0])[1]), again = count > 0; seen(d.key, true);
+    const cards = d.cards, was = got.map((b) => at(b.firstElementChild)), lean = got.map((b) => +(b.style.transform.match(/rotate\(([-\d.]+)rad/) || [0, 0])[1]), more = count > 0; seen(d.key, true);
     slots.forEach((s, i) => { s.innerHTML = `<div class="cd"><i class="bk"></i><i class="fr" role="img" aria-label="${esc(nameOf(cards[i]))}">${face(cards[i])}</i></div>`; }); const el = slots.map((s) => s.firstElementChild);
     SPOTS.forEach(([id], i) => { put(notes[i], words.cards[cards[i]][id]); notes[i].querySelector('.tb-c').innerHTML = small(cards[i]); });
-    const list = words.ends[d.end]; put($('.tb-end'), list[Math.floor(d.luck * list.length)]);
+    const list = words.ends[d.end], close = list[Math.floor(d.luck * list.length)]; put($('.tb-end'), close);
     // 마지막 말이 들어갈 만큼 말풍선 자리를 미리 비워 두면 카드가 밀리지 않는다
-    const bye = again ? words.lines.told[Math.min(count, words.lines.told.length) - 1] : words.lines.bye, room = box.parentElement;
+    const bye = more ? again(words.lines.told) : words.lines.bye, room = box.parentElement;
+    const flat = ([o, k]) => [o.replace(/\{([AB])\}/g, (m, n) => d[n].replace(/ /g, '\u00a0')), kor(k)]; shot = { who: $('.tb-n').textContent, say: flat(bye), spots: SPOTS.map(([id, en, k], i) => ({ en, ko: k, card: cards[i], say: flat(words.cards[cards[i]][id]) })), end: flat(close), art: { PIP, PLACE, face1 } }; import('./sheet.js').catch(() => {}); // 사진에 그릴 것
     step('read'); box.classList.remove('dots'); put(box, bye); hug(); room.style.minHeight = ''; room.style.minHeight = `${room.offsetHeight}px`; up(); say(words.lines.look);
     if (!calm.matches) el.forEach((c, i) => { const [x, y, w] = at(c), [a, b, v] = was[i]; c.animate([{ translate: `${a - x}px ${b - y}px`, scale: v / w, rotate: `${lean[i]}rad` }, { translate: '0 0', scale: 1, rotate: '0rad' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.15,1)' }); });
     const open = (i) => { el[i].classList.add('up'); notes[i].classList.add('on'); };
     const end = () => { if (!skip) return; skip = null; timers.forEach(clearTimeout); timers = []; [0, 1, 2].forEach(open); say(bye); tb.classList.add('done'); };
     skip = end; if (calm.matches) { end(); return; }
-    const gap = again ? 260 : 1100; [0, 1, 2].forEach((i) => later(() => open(i), 760 + i * gap)); later(end, 760 + 3 * gap + (again ? 350 : 0));
+    const gap = more ? 260 : 1100; [0, 1, 2].forEach((i) => later(() => open(i), 760 + i * gap)); later(end, 760 + 3 * gap + (more ? 350 : 0));
   }
   tb.addEventListener('click', (e) => { if (skip && !e.target.closest('button, a, input')) skip(); });
+  $('.tb-p').addEventListener('click', async (e) => { const b = e.currentTarget; if (!shot || b.disabled) return; b.disabled = true; try { const m = await import('./sheet.js'), s = shot, p = await m.sheet(s); await m.hand(new File([p], `${s.who.replace(/\s*×\s*/g, '_').replace(/[\\/:*?"<>|]/g, '').trim() || 'cards'}.png`, { type: 'image/png' })); } finally { b.disabled = false; } });
   $('.tb-x').addEventListener('click', () => { start(); up(); form.a.focus({ preventScroll: true }); });
 
   step('name'); spread(); gate(false);
