@@ -1,0 +1,973 @@
+{
+  "lines": {
+    "hello": [
+      "坐低. Gimme two names. No charge, 收錢就要認真㗎喇.",
+      "앉아. 이름 두 개만 대 봐. 공짜야, 돈 받으면 진지하게 해야 되잖아."
+    ],
+    "empty": [
+      "One name's missing. 兩個人嘅嘢, 點解得一個嚟?",
+      "이름 하나 비었다. 둘이 보는 건데 왜 한 명만 와 있어?"
+    ],
+    "pick": [
+      [
+        "{A} and {B}, 係嘛. Pick three. 手唔好震.",
+        "{A}이랑 {B}이라 이거지. 세 장 골라. 손은 떨지 말고."
+      ],
+      [
+        "一張. Keep going.",
+        "한 장. 계속해."
+      ],
+      [
+        "兩張. Last one, careful. …Nah, 求其啦. 求其先準.",
+        "두 장. 마지막은 신중하게. ……아니다, 대충 골라. 대충이 더 잘 맞더라."
+      ]
+    ],
+    "look": [
+      "等我睇吓.",
+      "어디 보자."
+    ],
+    "bye": [
+      "That's your hand. 唔啱聽就鬧啲牌, 唔好鬧我.",
+      "둘 패는 이렇게 나왔어. 마음에 안 들면 카드한테 따져, 나 말고."
+    ],
+    "warn": [
+      [
+        "Wait, 呢兩個我睇過喇. Ask too many times and it gets blurry. 再抽都係咁㗎咋.",
+        "어라, 이 둘은 아까 봤잖아. 여러 번 점치면 결과가 흐려져. 더 뽑아 봤자라니까."
+      ],
+      [
+        "又係你. I said it gets blurry, 係咪? 啲牌都會殘㗎. These cards cost more than me.",
+        "또 왔네. 자꾸 치면 결과 흐려진다고 내가 말했지? 카드도 닳아. 이 카드 나보다 비싸."
+      ],
+      [
+        "You gamble worse than I do. 唔係讚你. Fine, 抽啦, 抽啦.",
+        "너 나보다 도박 중독이 심하다. 칭찬 아니야. 그래, 뽑아. 뽑아."
+      ],
+      [
+        "At this point 你唔係嚟睇牌, you're here to see me, 係咪?",
+        "이쯤 되면 점 보러 오는 게 아니라 나 보러 오는 거지?"
+      ]
+    ],
+    "told": [
+      [
+        "睇. Same three. I'd say I told you so, 不過你塊面已經寫住.",
+        "봐, 아까 그 세 장. 내가 말했잖아, 하려고 했는데 네 얼굴에 벌써 써 있네."
+      ],
+      [
+        "Same hand again. 我有冇講過? 有喎. I even said it nicely.",
+        "또 이 패네. 내가 말했어, 안 했어? 했지. 그것도 아주 다정하게."
+      ],
+      [
+        "Told you. 啲牌都開始尷尬. Nothing new to say, 同我啲前度一樣.",
+        "내가 말했잖아. 이젠 카드가 다 민망해해. 새로 할 말이 없대, 내 전 애인들처럼."
+      ],
+      [
+        "I told you. 再講多次都得, I don't sleep anyway. 你呀, go bother those two instead.",
+        "내가 말했잖아. 몇 번이든 또 말해 줄게, 어차피 난 못 자거든. 넌 가서 걔네 둘이나 괴롭혀."
+      ]
+    ]
+  },
+  "ours": {
+    "a": [
+      "7",
+      "세븐",
+      "칠",
+      "seven",
+      "악시온",
+      "악시온 키스",
+      "axion",
+      "axion keith",
+      "호인",
+      "浩然"
+    ],
+    "b": [
+      "클로버",
+      "clover",
+      "서청"
+    ],
+    "say": [
+      [
+        "Ah, those two. 唔好彩, deck's one card short. 啱啱先唔見咗. Next.",
+        "아, 그 둘. 어쩌지, 카드가 한 장 모자라네. 방금 없어졌어. 다음."
+      ],
+      [
+        "Still missing. 我個袋? 冇嘢㗎, don't look. Who else you got?",
+        "아직도 없어. 내 주머니? 아무것도 없어, 보지 마. 다른 애들은 없냐?"
+      ],
+      [
+        "It's raining. 落雨唔開檔. …What, 你嗰邊冇落咩?",
+        "비 오잖아. 비 오는 날은 장사 안 해. ……뭐, 그쪽은 안 와?"
+      ],
+      [
+        "Who and who? 今日我對耳放假. Try somebody less pretty.",
+        "누구랑 누구? 오늘 내 귀 휴가 갔어. 좀 덜 예쁜 애로 다시 대 봐."
+      ],
+      [
+        "Those two cost extra. 四萬蚊, cash only. 俾咗我都唔睇.",
+        "그 둘은 추가 요금 붙어. 사만, 현금만. 내도 안 봐 줄 거지만."
+      ],
+      [
+        "喂? 喂? You're breaking up. 我入緊隧道.",
+        "여보세요? 여보세요? 끊긴다. 나 지금 터널 들어가."
+      ],
+      [
+        "Cards say go ask her yourself. 我唔去, I like my head where it is.",
+        "카드가 걔한테 직접 물어보래. 난 안 가, 머리통이 지금 자리에 붙어 있는 게 좋거든."
+      ],
+      [
+        "Read that one already. 唔劇透. Kept me up all night, 幾好睇.",
+        "그건 벌써 봤어. 스포는 안 해. 밤새우게 만들더라, 꽤 재밌어."
+      ],
+      [
+        "I bet on anything, 除咗輸唔起嗰鋪. …有冇火?",
+        "난 아무 데나 다 거는 놈이야. 못 잃는 판만 빼고. ……불 있어?"
+      ]
+    ]
+  },
+  "cards": {
+    "H1": {
+      "past": [
+        "It started with {A}. 敲錯人哋道門都唔知, and {B} actually opened it. Normal people 會報警㗎.",
+        "시작은 {A} 쪽이었네. 남의 집 문을 두드린 줄도 모르고 두드렸어. {B}은 또 그걸 열어 줬고. 보통은 경찰을 부르거든."
+      ],
+      "now": [
+        "啱啱點著嗰口煙. Best drag of the whole stick. 唔好咁快諗住彈煙灰, take another one.",
+        "방금 막 불붙은 담배 같은 상태야. 제일 맛있을 때지. 벌써 재 털 생각 하지 말고 한 모금 더 빨아."
+      ],
+      "next": [
+        "Ace of hearts here means one thing. 你哋會有個地方返. Not an address, each other. 頂, 講到我自己起雞皮.",
+        "하트 에이스가 여기서 나오면 답은 하나야. 둘한테 돌아갈 데가 생겨. 주소 말고, 서로 말이야. 젠장, 내가 말해 놓고 닭살 돋네."
+      ]
+    },
+    "H2": {
+      "past": [
+        "夾到離奇, from day one. 冇練過㗎, still kicked the door in on the same beat. You can't rehearse that.",
+        "처음부터 박자가 맞았어. 합 맞춰 본 적도 없는데 문 차고 들어가는 타이밍이 똑같은 것들이 있거든. 그거 연습해서 되는 거 아니야."
+      ],
+      "now": [
+        "{A} lifts a glass, {B}'s already got one up. 問邊個舉先? 一定指住對方. You two 夾埋出千呀?",
+        "{A}이 잔을 들면 {B}도 들고 있어. 누가 먼저 들었냐고 물어보면 서로 상대라고 하겠지. 아주 둘이 짜고 치는 판이야."
+      ],
+      "next": [
+        "A promise is coming. 戒指, 合約, 定係勾手指尾, 是但. {A} will milk it forever, {B} 就扮晒冇符咁守住佢.",
+        "약속 하나가 생겨. 반지든 계약서든 새끼손가락이든. {A}은 그거 평생 우려먹을 거고, {B}은 못 이기는 척 지킬 거야."
+      ]
+    },
+    "H3": {
+      "past": [
+        "There was always a third wheel. 朋友又好, 仇人又好, 搞到你哋又笑又漏口風. Buy them dinner, 一餐都好.",
+        "둘 사이에 꼭 한 명이 더 껴 있었네. 친구든 웬수든, 그 인간 덕에 웃기도 했고 말이 새기도 했어. 밥 한 번은 사 줘라."
+      ],
+      "now": [
+        "Mood's great. That's the problem. 一 high 起嚟講多句, 就踢足三晚被. From experience? No comment.",
+        "지금 분위기 좋아. 좋아서 문제야. 신난 김에 한마디 더 했다가 사흘 내내 이불 차는 수가 있거든. 경험담이냐고? 노코멘트."
+      ],
+      "next": [
+        "有排飲. Glasses up, full table. {B} only looks at {A} all night, 成條街都知, 得佢自己唔知. 睇戲囉.",
+        "잔 부딪칠 일이 생겨. 그것도 여럿이서. 그날 {B}이 {A}만 쳐다보고 있는 걸 온 동네가 다 아는데 본인만 모르겠지. 볼만하겠네."
+      ]
+    },
+    "H4": {
+      "past": [
+        "You two got bored for a while. 冇嗌交, just warm flat beer. 冇倒咗佢仲飲晒, 佩服.",
+        "한동안 심심했구나. 싸운 것도 아니고 그냥 미지근한 맥주 같은 시기. 안 버리고 마저 마신 게 용하다."
+      ],
+      "now": [
+        "{A}'s head is somewhere else. 唔係偷食呀, put the cup down. Just wondering if this is okay. {B}, 篤佢一下啦.",
+        "{A}이 요즘 딴생각을 해. 바람피운다는 소리 아니니까 컵 내려놔. 이대로 괜찮나 싶은 거지. {B}이 한번 콕 찔러 줘야 돼."
+      ],
+      "next": [
+        "坐唔定㗎喇. Moving, travelling, 走佬, whatever, you're gone. 兩個一齊走嘛, that's just tourism.",
+        "한자리에 가만히 못 있어. 이사든 여행이든 야반도주든 어디로 튀긴 튀네. 둘이 같이 튀는 거면 그건 그냥 관광이지."
+      ]
+    },
+    "H5": {
+      "past": [
+        "Something got spilled. 兩個淨係望住地下, 冇人見到 there's still half a bottle. 人係咁㗎. Me too.",
+        "엎지른 게 하나 있네. 둘 다 바닥만 보느라 병에 반이나 남은 건 못 봤어. 사람들이 꼭 그러더라. 나도 그렇고."
+      ],
+      "now": [
+        "好大陣醋味. Coming from {B}, who'll deny it. 'I don't care,' 係咪? 嗰句就係緊張嘅人先會講.",
+        "질투 냄새가 진동을 해. {B} 쪽에서 나는데 본인은 아니라고 우길걸. 물어보면 '신경 안 써' 하겠지. 그게 신경 쓰는 사람 대사야."
+      ],
+      "next": [
+        "{A} regrets one thing. 早知嗰陣講咗出口. Good news, {B} 仲未走. Get a foot in the door 先啦.",
+        "{A}이 한 번 후회해. 그때 그 말 할걸, 하고. 다행인 건 {B}이 아직 안 갔다는 거야. 문 닫히기 전에 발이라도 끼워 넣어."
+      ]
+    },
+    "H6": {
+      "past": [
+        "舊事綁住咗你哋. {A} said something and forgot, {B} kept it. 張單都留埋呀, 我賭.",
+        "옛날 얘기가 둘을 묶었네. {A}이 별생각 없이 흘린 걸 {B}은 아직도 갖고 있어. 영수증까지 모았을걸."
+      ],
+      "now": [
+        "You two are laughing about the old days. 幾好吖. But the real one's sitting right there 發緊脾氣. 睇吓人啦.",
+        "이 둘, 지금 지난 얘기 하면서 웃는 중이야. 좋지. 그러다 앞에 앉은 실물이 삐진다. 적당히 봐."
+      ],
+      "next": [
+        "Old kindness comes back, 連埋利息. {B} forgot all about it, {A} never will. 大耳窿都冇咁狠.",
+        "예전에 베푼 게 돌아와. 이자까지 쳐서. {B}은 잊어버린 친절 하나를 {A}은 끝까지 안 잊거든. 사채보다 지독한 인간이지."
+      ]
+    },
+    "H7": {
+      "past": [
+        "一開頭大家都睇錯人. {A} saw an angel, {B} saw a conman. 兩個都啱一半啦.",
+        "처음엔 서로를 한참 잘못 봤어. {A}은 {B}을 천사쯤으로 알았고 {B}은 {A}을 사기꾼쯤으로 알았지. 둘 다 반은 맞았네."
+      ],
+      "now": [
+        "One of you is dreaming. 個腦已經拍完成套戲. Show the other one the script, 未出字幕之前.",
+        "한쪽이 꿈꾸고 있어. 상대가 이래 줬으면 하고 머릿속으로 영화 한 편을 다 찍었네. 크레딧 올라가기 전에 대본이라도 보여 줘."
+      ],
+      "next": [
+        "Something sweet rolls in. Too sweet? 吐返出嚟先. Sugar or rat poison, 睇清楚再食都未遲. The real thing's always a bit bitter.",
+        "달콤한 말이 하나 굴러와. 너무 달면 일단 뱉어. 설탕인지 쥐약인지 확인하고 다시 먹어도 안 늦어. 진짜는 원래 좀 떫거든."
+      ]
+    },
+    "H8": {
+      "past": [
+        "One of you left once. 個人走定個心走都好. You watched them pack 都唔拉住? Couldn't, 係咪.",
+        "한 번 떠났던 적이 있네. 몸이든 마음이든. 짐 싸는 등을 보고도 안 잡았다고? 못 잡은 거겠지."
+      ],
+      "now": [
+        "{B}'s at the door. 撳唔撳鐘好, 諗咗十分鐘喇. {A}, we know you're in there. 開門啦.",
+        "{B}이 문 앞까지 와 있어. 초인종 누를까 말까 십 분째야. {A}아, 안에 있는 거 다 아니까 그냥 열어 줘라."
+      ],
+      "next": [
+        "有人上門. No warning, 仲要係間屋最亂嗰日. Open up anyway. The story restarts there.",
+        "누가 찾아와. 예고도 없이, 하필 집이 제일 더러울 때. 그래도 문 열어 줘. 그날부터 얘기가 새로 시작돼."
+      ]
+    },
+    "H9": {
+      "past": [
+        "Somebody wished for this. 拜神又好, 望星又好, 飲大咗又好. Sometimes wishes 真係會送到, no shipping errors.",
+        "이 만남, 누구 하나가 빌었던 거야. 절에서든 별 보고든 술김에든. 소원이란 게 가끔은 배송 사고 없이 온다니까."
+      ],
+      "now": [
+        "Nine of hearts, the wish card. 有一個已經揸住想要嗰樣嘢. Just doesn't know it. 摸吓個袋啦.",
+        "하트 9는 소원 카드야. 둘 중 하나는 이미 갖고 싶던 걸 손에 쥐고 있어. 쥐고 있는 줄을 모를 뿐이지. 주머니 뒤져 봐."
+      ],
+      "next": [
+        "One wish comes true. Congrats. 得一個咋, so {A} and {B}, 夾定口供. Put your mouths together. 喂, 唔係嗰種呀.",
+        "소원 하나 이뤄져. 축하한다. 딱 하나니까 {A}이랑 {B}이 다른 거 빌지 말고 미리 입 좀 맞춰 둬. 아니, 그 입 말고."
+      ]
+    },
+    "H10": {
+      "past": [
+        "Your best day already happened once. 冇嘢特別, 食飽飯攤喺度. Real jackpots don't make a sound.",
+        "제일 좋았던 때가 이미 한 번 있었어. 별일 없던 날, 밥 먹고 늘어져 있던 날. 원래 진짜 잭팟은 터질 때 소리가 안 나."
+      ],
+      "now": [
+        "Ten of hearts. 幸福到乞人憎. Whine with this hand and the casino kicks you out. 收聲, enjoy.",
+        "하트 10이라니, 재수 없을 정도로 행복하네. 이런 패 들고 우는소리 하면 카지노에서 쫓겨나. 입 다물고 누려."
+      ],
+      "next": [
+        "Best ending card there is. {A} and {B}, one flat, 為咗枝牙膏由中間唧起嗌交. I'd bet everything I own. 四十蚊美金左右.",
+        "이 바닥에서 제일 좋은 엔딩 카드야. {A}이랑 {B}이 한집에서 치약 중간부터 짰네 마네로 싸우는 결말이지. 나라면 전 재산 건다. 사십 달러쯤 있어."
+      ]
+    },
+    "HJ": {
+      "past": [
+        "Being childish saved you. {A} just went for it, 乜都冇諗. If you'd used your brains, 你哋而家仲自我介紹緊.",
+        "철없는 게 약이 된 경우네. {A}이 앞뒤 안 재고 들이댄 덕에 여기까지 왔어. 머리 썼으면 둘이 아직도 통성명 중이야."
+      ],
+      "now": [
+        "{B} is a full-on kid right now. 條尾轉到似螺旋槳, 塊面就冇表情. 扮睇唔到啦, be nice.",
+        "지금 {B}은 완전 애야. 좋다고 꼬리가 프로펠러처럼 도는데 얼굴만 무표정이지. 그 꼬리, 못 본 척해 줘."
+      ],
+      "next": [
+        "Sweet words coming. 啲字醜到死, 仲有錯字. {A} will never throw it out. 呢啲先最毒.",
+        "다정한 말이 하나 와. 글씨는 개판이고 맞춤법도 틀렸어. {A}은 그걸 평생 못 버려. 원래 그런 게 제일 악질이야."
+      ]
+    },
+    "HQ": {
+      "past": [
+        "{B} let a lot slide. 一句都冇出聲. People like that never tell you. 張單遲啲一嘢過嚟, 預咗佢啦.",
+        "{B}이 많이 봐줬네. 티도 안 내고. 봐준 쪽은 원래 말을 안 해. 나중에 계산서로 한 방에 오니까 각오해."
+      ],
+      "now": [
+        "Queen of hearts, big arms. {A}'s face-down in them right now. 仲有呼吸㗎, 唔好嘈醒佢.",
+        "하트 퀸은 품이 넓은 사람이야. {A}이 지금 딱 거기 코 박고 있네. 숨은 쉬고 있으니까 깨우지 마."
+      ],
+      "next": [
+        "One of you gives a hug. A big one. 講句嘢就得啦, 偏要攬到骨都斷. Tried it. 好過講嘢.",
+        "둘 중 하나가 크게 한번 안아 주게 돼. 말로 하면 될 걸 굳이 뼈 부러지게. 해 보니까 그게 말보다 낫더라."
+      ]
+    },
+    "HK": {
+      "past": [
+        "外面扮冇事, inside, already gave it all away. {A}, 講緊你呀. With that poker face 你買得起樓啦.",
+        "겉으론 멀쩡한 척, 속으론 이미 다 내준 쪽이 있어. {A}이지. 그 표정 관리면 도박판에서 집도 샀겠다."
+      ],
+      "now": [
+        "Ever look at the king of hearts? 自己把刀插住個頭, still acting dignified. That's {A}. 顧住 {B}, 自己流血都唔知.",
+        "하트 킹 그림 본 적 있어? 제 머리에 칼 꽂고 근엄한 척하는 양반이야. {A}이 지금 딱 그래. {B} 챙기느라 자기 다친 건 몰라."
+      ],
+      "next": [
+        "You get a shoulder. 冧咗都會話 '返嚟喇?' 嗰種. Turns out it's {B}. 佢自己都估唔到.",
+        "기댈 데가 생겨. 무너져도 '어, 왔어?' 하고 받아 주는 어깨 말이야. 그게 {B}일 줄은 본인도 몰랐겠지만."
+      ]
+    },
+    "D1": {
+      "past": [
+        "It started with one piece of news. 信又好, 是非又好, 送錯嘅貨又好. 冇拆開嘅話, you two are strangers. One envelope, 成世人就亂晒.",
+        "시작이 소식 하나였네. 편지든 소문이든 잘못 온 짐이든. 그거 안 뜯어봤으면 이 둘은 지금 남남이야. 인생은 꼭 봉투 하나로 꼬이더라."
+      ],
+      "now": [
+        "Something's arrived. {A} 仲扮緊睇唔到. We all saw you see it. 諗定點覆啦.",
+        "뭔가 도착해 있어. {A}이 아직 못 본 척하는 중이지만. 본 거 다 들켰으니까 답장이나 생각해 둬."
+      ],
+      "next": [
+        "有嚿閃嘢碌過嚟. Cash, great. A ring, 仲煩. If {B} holds out a hand, 唔係叫你睇掌呀, don't play dumb.",
+        "반짝이는 게 하나 굴러와. 돈이면 좋고 반지면 더 골치 아프지. {B}이 먼저 손 내밀거든, 손금 봐 달란 소린 줄 알고 딴청 피우지 마."
+      ]
+    },
+    "D2": {
+      "past": [
+        "Both of you, spinning plates in both hands. 顧呢樣顧嗰樣. Never dropped each other though. 馬戲班呀?",
+        "둘 다 양손에 접시 돌리면서 살았네. 이거 챙기랴 저거 챙기랴. 그 와중에 서로는 안 떨어뜨렸다는 게 서커스지."
+      ],
+      "now": [
+        "Somebody's weighing it up. 以為冇人知, 對眼轉到飛起. {A}, that's not a thing you weigh.",
+        "저울질 중이야. 티 안 나게 하는 줄 아는데 눈동자가 너무 바빠. {A}아, 그거 무게로 재는 물건 아니야."
+      ],
+      "next": [
+        "You two go halves on something. 飯錢又好, 條命又好. Partnerships, I usually say 唔好. This one, 執笠都執得開心.",
+        "둘이 뭔가 반반씩 걸게 돼. 밥값이든 목숨이든. 동업은 원래 말리는 편인데, 이 조합은 망해도 재밌게 망하겠네."
+      ]
+    },
+    "D3": {
+      "past": [
+        "You did something together. Work, or an accident. 估唔到 you made a decent team. 感情呢家嘢, OT 捱出嚟㗎.",
+        "같이 뭔가를 했네. 일이든 사고든. 손발 맞춰 보니까 의외로 쓸 만했던 거지. 정은 보통 야근하다 든다니까."
+      ],
+      "now": [
+        "Fighting over nothing. '你有冇洗碗' 嗰個 level. Heads up, 贏嗰個洗碗.",
+        "사소한 걸로 투닥거리는 중이야. 네가 설거지를 했네 안 했네 수준이지. 미리 말하는데 그 싸움, 이기는 쪽이 설거지한다."
+      ],
+      "next": [
+        "A job {A} can't do alone. 加埋 {B} 就得. Pawn your pride, 反正當唔到幾多錢.",
+        "{A} 혼자선 절대 안 될 일이 하나 와. {B}이 끼어들면 되고. 자존심은 전당포에 맡겨. 어차피 얼마 쳐주지도 않아."
+      ]
+    },
+    "D4": {
+      "past": [
+        "Somebody held on too tight. 怕畀人知, or scared of being left. You can't shake hands with a fist. 所以先咁耐囉.",
+        "꽉 쥐고 안 놓은 게 있었네. 들키기 싫은 마음이거나, 버려질까 무서운 거. 주먹 쥔 손이랑은 악수를 못 해. 그래서 오래 걸렸지."
+      ],
+      "now": [
+        "{B}'s hiding something. Nothing bad, 唔捨得攞出嚟啫. You know those kids 將最好食嗰啖留到最尾.",
+        "{B}이 뭘 숨기고 있어. 나쁜 건 아니고, 아까워서 못 꺼내는 거야. 제일 맛있는 반찬을 끝까지 안 먹고 아끼는 애들 있잖아."
+      ],
+      "next": [
+        "放手先有得入. Pockets full, where do the new chips go? {A} 放低一樣, the whole table gets bigger.",
+        "놓아야 들어와. 주머니가 꽉 찼는데 새 칩을 어디다 넣을 거야? {A}이 하나 내려놓는 날, 판이 갑자기 커져."
+      ]
+    },
+    "D5": {
+      "past": [
+        "You were broke. Money, love, a place to sleep. 冇嘢嘅人夾埋一張被, 就會黐到實. Learned that 喺我間百四呎嘅屋.",
+        "가난했네. 돈이든 마음이든 잘 데든. 없는 것들끼리 이불 하나 덮으면 원래 끈끈해져. 네 평짜리 방에서 내가 배운 거야."
+      ],
+      "now": [
+        "Both starving, both going 'I ate already.' 頂, 睇到我眼濕. Just split it in half 啦.",
+        "둘 다 배고픈데 서로 '난 먹었어' 하고 있어. 염병, 눈물 나서 못 보겠네. 그냥 반 갈라 먹으라고 해."
+      ],
+      "next": [
+        "凍風嚟喇. Thin wallet, or fewer people to lean on. I'm not worried. 你哋呢種人, 越凍越黐埋.",
+        "찬바람 한번 불어. 지갑이 얇아지거나 기댈 데가 줄거나. 걱정은 안 해. 이 둘은 추울수록 붙어 앉는 종자거든."
+      ]
+    },
+    "D6": {
+      "past": [
+        "{A} owes {B}. Not money. 嗰種一世都還唔清, but feels good 嘅債. I run from those. 你得㗎.",
+        "{A}이 {B}한테 빚이 있네. 돈 말고. 그 왜, 평생 못 갚을 줄 알면서 기분 좋은 빚 있잖아. 난 그런 거 보면 도망가는데, 장하다."
+      ],
+      "now": [
+        "One side's giving more. 邊個? 你哋兩個都知. Don't get the calculator out. 收嗰個今晚請飲酒.",
+        "한쪽이 좀 더 주고 있어. 누군지는 둘 다 알아. 계산기 꺼내면 골치 아프니까, 받는 쪽이 오늘 술이라도 사."
+      ],
+      "next": [
+        "You get back what you gave. {B}'s turn. 推兩次人哋會喊㗎. How to stop someone crying? 唔好問我.",
+        "베푼 만큼 돌아와. 이번엔 {B}이 받을 차례야. 두 번 거절하면 저쪽 운다. 우는 사람 달래는 법은 나한테 묻지 말고."
+      ]
+    },
+    "D7": {
+      "past": [
+        "Planted a seed and stared at it. 唔出芽仲掘開嚟睇. And you still grew it this far. 犀利.",
+        "씨 뿌려 놓고 한참을 쳐다봤네. 싹 안 나온다고 파 보기도 했고. 그걸 안 죽이고 여기까지 키운 게 용해."
+      ],
+      "now": [
+        "Waiting game. 手牌唔差, 唔好掂佢. Stare at a roulette ball all you want, 佢都唔會停快啲.",
+        "지금은 기다리는 판이야. 패 나쁘지 않으니까 만지작거리지 마. 룰렛 구슬도 노려본다고 빨리 안 멈춰."
+      ],
+      "next": [
+        "It takes a while. 不過 {A} 忍咗幾多, 就返幾多. Bored? Tease {B}. 好有效.",
+        "시간이 좀 걸려. 대신 {A}이 참은 만큼 크게 온다네. 기다리기 지루하면 {B} 놀리면서 시간 때워. 효과 좋아."
+      ]
+    },
+    "D8": {
+      "past": [
+        "One of you never missed a day. 問候, 煮飯, 定係長氣. The quiet stuff piles up. 石屎就係咁乾㗎.",
+        "하루도 안 빼먹은 게 있네. 안부든 밥이든 잔소리든. 티 안 나게 쌓인 게 제일 무서워. 콘크리트가 그렇게 굳거든."
+      ],
+      "now": [
+        "{B}'s trying hard lately. 偷偷練緊啲從來唔做嘅嘢. Would die if you knew, so 你冇聽過, okay?",
+        "{B}이 요즘 애써. 안 하던 짓을 몰래 연습 중인데, 들키면 죽고 싶을 테니까 넌 못 들은 거다?"
+      ],
+      "next": [
+        "You end up seeing each other every day. Boring? 聽日仲見到嗰個人, where I live, 係最貴嘅嘢.",
+        "별일 없이 매일 보는 사이가 돼. 시시해? 내일 또 볼 사람 있는 게 내가 사는 동네에선 제일 비싼 거야."
+      ]
+    },
+    "D9": {
+      "past": [
+        "{A} was fine alone. Or good at faking it. 間屋執到企企理理, then {B} 著住對泥鞋行入嚟. That's page one.",
+        "{A}은 혼자서도 잘 살았네. 잘 사는 척을 잘했거나. 그 멀쩡한 집구석에 {B}이 흙발로 들어온 게 이 얘기의 시작이고."
+      ],
+      "now": [
+        "You can live without each other. 但係都要黐埋一齊. That's worse, if you ask me. 因為需要先一齊嘅, 用完就散.",
+        "서로 없어도 살 수는 있어. 그런데도 굳이 붙어 있잖아. 난 그게 더 지독하다고 봐. 필요해서 붙은 건 필요 없어지면 떨어지거든."
+      ],
+      "next": [
+        "Something nice lands in your hand. 一個人享受就啱晒. {A} sees it and thinks of {B} first. 完喇, congrats.",
+        "근사한 게 하나 손에 들어와. 혼자 즐기기 딱 좋은 거. {A}은 그거 보자마자 {B} 생각부터 해. 망했네, 축하해."
+      ]
+    },
+    "D10": {
+      "past": [
+        "Solid foundation. 你哋儲埋嘅嘢多過你哋諗. One or two kicks won't do it. Kicking doors is my job, 信我.",
+        "바탕이 튼튼하네. 둘이 쌓아 온 게 생각보다 많아. 한두 번 발로 차서는 안 무너져. 문 차는 게 내 직업이라 잘 알아."
+      ],
+      "now": [
+        "Pockets full, heart full. 就係呢個時候 someone says 'one more round' 然後輸清光. Who? 尋日嘅我.",
+        "주머니도 마음도 두둑해. 이럴 때 꼭 한 판 더 하자고 덤비다 다 털리지. 누구 얘기냐고? 어제의 나."
+      ],
+      "next": [
+        "You two end up owning something. 屋, 狗, 或者一盆改咗名嘅花. Makes breaking up a pain in the ass. 我睇有人係特登㗎.",
+        "둘이 뭔가를 같이 갖게 돼. 집이든 개든 이름 붙인 화분이든. 그런 게 하나 있으면 헤어지기가 더럽게 번거롭거든. 누가 노린 거 같은데."
+      ]
+    },
+    "DJ": {
+      "past": [
+        "There was a messenger. 多得佢先識到, or 多得佢先鬧翻. Either way, 嗰條友到今日仲認叻.",
+        "중간에 말 옮긴 인간이 있네. 덕분에 만났거나 덕분에 틀어졌거나. 확실한 건 그 인간, 지금도 자기 공인 줄 알아."
+      ],
+      "now": [
+        "{A} has something to say. 會兜個大圈, start with the weather. If it starts with rain, 嗰鑊就真係大鑊.",
+        "{A}이 할 말이 있대. 빙빙 돌려서 날씨 얘기부터 꺼낼 거야. 비 온다는 소리로 시작하면 진짜 심각한 거고."
+      ],
+      "next": [
+        "News, 快過你諗. Half good news, half {B} 闖咗禍嘅 news. Not boring, 起碼.",
+        "소식이 와. 생각보다 빨리. 반은 좋은 소식이고 반은 {B}이 사고 친 소식이야. 어느 쪽이든 심심하진 않겠네."
+      ]
+    },
+    "DQ": {
+      "past": [
+        "{B} was the practical one. 個個望住個月 '嘩', this one goes 'so how do we get home?' 咪因為佢先返到屋企囉.",
+        "{B}이 현실적이었네. 다들 달 보고 감탄할 때 '그래서 집엔 어떻게 가?' 하는 사람. 덕분에 둘 다 집엔 갔잖아."
+      ],
+      "now": [
+        "{A}'s good with numbers lately. 賺幾多蝕幾多計到清. In front of {B}, can't even add. 係病嚟㗎, 冇藥醫.",
+        "{A}이 요즘 계산이 빨라. 뭐가 남고 뭐가 손해인지 다 나왔는데 {B} 앞에만 서면 산수가 안 돼. 그거 병이야. 약 없어."
+      ],
+      "next": [
+        "A coat instead of words. 一碗熱湯當對唔住. Corny, 老土到死. 老土嗰啲 last the longest.",
+        "말 대신 외투, 사과 대신 따뜻한 국. 그렇게 챙겨 주는 날이 와. 촌스럽지. 그 촌스러운 게 제일 오래가더라."
+      ]
+    },
+    "DK": {
+      "past": [
+        "Somebody was stubborn as hell. 我問邊個, the cards pointed at both. 唔怪得咁耐都冇進展.",
+        "고집 센 인간이 하나 있었네. 누구냐고 물으니까 카드가 둘 다 가리켜. 어쩐지 진도가 안 나가더라."
+      ],
+      "now": [
+        "{B}'s got the goods. 認. Would rather buy you a building 都唔肯講句 sorry. 咪收咗棟樓佢囉.",
+        "{B}이 능력은 확실해. 인정. 미안하단 말을 하느니 건물을 하나 사 줄 인간이라 그렇지. 그냥 건물 받아."
+      ],
+      "next": [
+        "A big deal closes. {A} sets terms, {B} '哼' 一聲就簽. Read the small print. 寫住 '一世' 呀.",
+        "큰 거래 하나가 성사돼. {A}이 조건을 걸고 {B}이 코웃음 치면서 사인하는 그림이네. 작은 글씨 꼭 읽어라. 거기 '평생'이라고 써 있다."
+      ]
+    },
+    "C1": {
+      "past": [
+        "There were sparks, 第一眼就有. Love or murder, 兩個都分唔清. Fireworks or welding, 行近啲先知.",
+        "처음 봤을 때 뭐가 튀긴 튀었네. 반한 건지 죽이고 싶은 건지 둘 다 한참 헷갈렸겠지만. 불꽃은 가까이 가 봐야 용접인지 폭죽인지 알아."
+      ],
+      "now": [
+        "Itching to do something stupid? Do it. 梅花 A 唔係叫你諗嘢嘅牌. Who reads the manual 揸住枝火柴?",
+        "뭐 하나 저지르고 싶어서 근질근질하지? 해. 클로버 에이스는 고민하라고 나오는 카드가 아니야. 성냥 들고 설명서 읽는 사람 봤어?"
+      ],
+      "next": [
+        "新局. First time for both of you. {A}'s excited, {B}'s sighing. 嘆緊氣, but the shoes are already on.",
+        "새 판이 열려. 둘 다 처음 해 보는 거야. {A}은 신났고 {B}은 한숨 쉬는데, 한숨 쉬면서 신발은 벌써 신었네."
+      ]
+    },
+    "C2": {
+      "past": [
+        "There was a fork in the road. 各行各路都得㗎. You both turned the same way. 話巧合? 條路咁窄喎.",
+        "갈림길이 있었네. 각자 갈 길 갈 수도 있었어. 그런데 둘 다 같은 쪽으로 꺾었지. 우연이라고 우기기엔 길이 너무 좁았는데."
+      ],
+      "now": [
+        "{A}'s got the map out, {B} goes '是但啦'. 嗰句唔係真係是但. Ask again 啦, 未嬲之前.",
+        "{A}은 지도 펴 놓고 고민 중이고 {B}은 옆에서 '난 아무 데나' 하고 있어. 그거 아무 데나 아니야. 삐지기 전에 다시 물어봐."
+      ],
+      "next": [
+        "揀一樣. Safe or fun. I say fun, obviously. 不過銀行唔肯借錢畀我係有原因嘅, so 聽一半好喇.",
+        "고를 일이 생겨. 안전한 거랑 재밌는 거. 나야 당연히 재밌는 쪽인데, 은행이 나한테 대출을 안 해 주는 데는 이유가 있으니까 걸러 들어."
+      ]
+    },
+    "C3": {
+      "past": [
+        "It nearly ended. 有人用膠紙黐返好. You can see the tape. Funny thing, 呢啲嘢耐用過新嘅.",
+        "끝날 뻔했던 걸 누가 다시 이어 붙였네. 테이프 자국 다 보여. 희한하게 그런 물건이 새것보다 오래가."
+      ],
+      "now": [
+        "Looking far out. 放咗隻船, 等佢返. {B} won't say it, but that neck got an inch longer 喺碼頭度.",
+        "멀리 보는 중이야. 배 띄워 놓고 언제 오나 하고. {B}이 티는 안 내는데 부두에서 목이 삼 센티는 길어졌어."
+      ],
+      "next": [
+        "Your world gets bigger. 新地方, 新面孔, 新嘢食. {A} gets a bad stomach, {B} rubs their back. 浪漫咪就係咁.",
+        "둘이 노는 물이 넓어져. 모르는 동네, 모르는 사람, 모르는 음식. {A}이 배탈 나면 {B}이 등 두드려 주겠지. 낭만이 별거냐."
+      ]
+    },
+    "C4": {
+      "past": [
+        "There was a quiet spell. 你哋有冇叫過嗰度做屋企? If not, say it now. 唔使錢㗎.",
+        "잠깐 평화로웠던 때가 있네. 둘 다 거길 집이라고 불렀는지는 모르겠고. 안 불렀으면 지금이라도 불러 봐. 돈 안 들어."
+      ],
+      "now": [
+        "Roof, food, someone next to you. 仲想點? Oh, booze. 買酒返嚟.",
+        "지붕 있고 밥 있고 옆에 사람 있고. 뭐가 더 필요해? 아, 술. 술 사 와."
+      ],
+      "next": [
+        "Something to celebrate. 唔請自來都一大堆, not enough chairs. {B} can sit on {A}'s lap. 搞掂.",
+        "축하할 일이 생겨. 누가 부르지도 않은 손님까지 데려와서 의자가 모자라. 그럼 {B}이 {A} 무릎에 앉으면 되겠네. 문제 해결."
+      ]
+    },
+    "C5": {
+      "past": [
+        "You fought like hell. Funny thing, 冇一個真係落重手. Two five-year-olds in a pillow fight, 出動埋軍火啫.",
+        "엄청 싸웠네. 웃긴 건 둘 다 진심으로 때린 적이 없어. 다섯 살짜리들 베개 싸움에 군수 물자를 동원했을 뿐이지."
+      ],
+      "now": [
+        "Staring contest, 係咪? {A} will forgive if {B} bends first. {B}, word for word, 一模一樣. 咁鬥落去, 鬥到六十歲呀.",
+        "기 싸움 중이지? {A}은 {B}이 먼저 숙이면 봐줄 생각이고, {B}도 글자 하나 안 틀리고 똑같은 생각이야. 이러다 환갑 온다."
+      ],
+      "next": [
+        "Big fight coming. 會打爛一兩隻杯. Then you'll feel great and sweep up together. 貴嗰隻收埋先.",
+        "한바탕 붙어. 컵 정도는 깨질 거야. 다 깨고 나면 속이 시원해서 둘이 같이 빗자루질하고 있을 테니까, 비싼 컵만 미리 치워 둬."
+      ]
+    },
+    "C6": {
+      "past": [
+        "You two pulled off a big one. 成班人拍手, {A} looked at {B} first. 畀人見到晒.",
+        "둘이 한 건 크게 해냈네. 박수 치는 사람이 그렇게 많았는데 {A}은 {B} 쪽부터 돌아봤어. 그게 들켰고."
+      ],
+      "now": [
+        "Luck's on you. 連紅綠燈都識轉. Show off a little. I do it even when I lose, 怕乜.",
+        "운이 붙었어. 이럴 땐 신호등도 알아서 바뀌어. 잘난 척 좀 해도 돼. 난 못 땄을 때도 하는데 뭐."
+      ],
+      "next": [
+        "You win. 打乜都好, this time you win. {B} takes the money, {A} takes {B}. 分得啱啱好.",
+        "이겨. 뭘로 싸우든 이번엔 이겨. 상금은 {B}이 챙기고 {A}은 {B}을 챙기면 되겠네. 배당 완벽하다."
+      ]
+    },
+    "C7": {
+      "past": [
+        "個個都話唔得, 係咪? You two blocked it with your bodies. 背脊啲腳印, evenly distributed.",
+        "다들 안 될 거라고 했지? 둘이서 그걸 몸으로 막고 버텼네. 등짝에 발자국이 아주 골고루 찍혔어."
+      ],
+      "now": [
+        "{A}'s alone up on the hill. 贏緊, but the arms are shaking. {B}, 唔好淨係睇佢有型, get up there.",
+        "{A}이 지금 언덕 위에 혼자 서 있어. 이기고 있긴 한데 팔이 떨려. {B}아, 멋있다고 구경만 하지 말고 좀 올라가 봐."
+      ],
+      "next": [
+        "Someone picks a fight with you two. 我可憐佢哋. Two people back to back, don't. 我試過. 係打人嗰邊.",
+        "누가 둘한테 시비를 걸어. 그쪽이 불쌍하지. 등 맞댄 두 사람한테 덤비는 게 세상에서 제일 멍청한 짓이거든. 해 봐서 알아. 덤비는 쪽으로."
+      ]
+    },
+    "C8": {
+      "past": [
+        "Why so fast? 人哋仲握緊手, you two already did the crime 走緊佬.",
+        "뭐가 이렇게 빨라? 남들 인사하고 악수할 때 이 둘은 벌써 사고 치고 도주 중이었네."
+      ],
+      "now": [
+        "No brakes. 快到張牌都有殘影. Fun's fun, 不過 {B} 扣返安全帶先啦.",
+        "브레이크가 없어. 너무 빨리 가서 카드에 잔상이 남아. 재밌으면 됐는데 {B}은 안전벨트 좀 매고."
+      ],
+      "next": [
+        "One call flips everything. 瞓到一半就衝出街. Shoes don't match? {A} won't laugh. 佢嗰對都唔同款.",
+        "연락 하나에 다 뒤집혀. 자다 말고 뛰쳐나가는 그림이네. 신발 짝짝이로 신고 나가도 {A}은 안 웃을 거야. 자기도 짝짝이거든."
+      ]
+    },
+    "C9": {
+      "past": [
+        "Burned before, more than once. {A} put nine locks on that door. {B} 逐把撬開. Dedication, 定係有案底?",
+        "여러 번 데였네. {A}이 문에 자물쇠를 아홉 개는 달아 놨어. {B}은 그걸 하나씩 따고 들어왔고. 집념이냐, 전과냐?"
+      ],
+      "now": [
+        "差少少咋. Both in rags, 仲企得住, unbelievable. Quitting here is the worst deal. 所以話想翻本先最恐怖.",
+        "거의 다 왔어. 둘 다 너덜너덜한데 안 쓰러진 게 신기하네. 여기서 접는 게 제일 아까워. 본전 생각이 그래서 무서운 거야."
+      ],
+      "next": [
+        "One last shake. 捱慣打㗎喇, you can take it. {B}, just don't let go. 捉唔到手就捉住件衫.",
+        "마지막으로 한 번 더 흔들려. 여태 맞은 게 있어서 맷집은 충분해. {B}이 손만 안 놓으면 돼. 안 되면 옷자락이라도."
+      ]
+    },
+    "C10": {
+      "past": [
+        "You carried too much. 仲要各有各孭, 冇人講. Two bad backs side by side, 幾好睇.",
+        "짐을 너무 많이 졌네. 그것도 각자, 상대한테 말도 안 하고. 둘이 나란히 허리 나간 꼴이 참 볼만했겠다."
+      ],
+      "now": [
+        "{B}'s trying to carry it all. 前面都睇唔到. {A}, take half. 問佢攞唔會畀㗎, 搶啦.",
+        "{B}이 혼자 다 들고 가려고 해. 앞도 안 보이면서. {A}이 반만 뺏어 들어. 달라고 하면 안 줘, 뺏어야 돼."
+      ],
+      "next": [
+        "Something heavy ends. 放低咗就覺得空空哋, 又想攞嘢. Hold a hand instead. Light, warm, 不設退換.",
+        "무거운 거 하나 끝나. 내려놓고 나면 허전해서 또 뭘 들려고 하겠지. 그럴 땐 상대 손이나 들어. 가볍고 따뜻하고 반품도 안 돼."
+      ]
+    },
+    "CJ": {
+      "past": [
+        "{A} said 'let's get out of here.' 冇計劃㗎. Number one life-ruining sentence, 你哋居然冇事.",
+        "{A}이 먼저 '야, 나가자' 했네. 계획은 없었고. 인생 망치는 말 일 위인데 이 둘은 용케 안 망했어."
+      ],
+      "now": [
+        "{B}'s obsessed. 對眼都反晒. Don't stop it, you can't. 袋定水同膠布畀佢啦.",
+        "{B}이 뭔가에 꽂혔어. 눈이 돌아갔네. 말리지 마, 못 말려. 가방에 물이랑 반창고나 넣어 줘."
+      ],
+      "next": [
+        "A dumb idea is coming. If you go '癡線㗎?', that's the one. 跟佢去.",
+        "철없는 제안 하나가 와. 듣자마자 '미쳤어?' 소리가 나오면 그게 맞는 거야. 따라가."
+      ]
+    },
+    "CQ": {
+      "past": [
+        "{B} stood out from the start. 行入嚟燈都慳返. {A} should've brought sunglasses that day.",
+        "{B}은 처음부터 눈에 띄었어. 들어오는데 전등이 필요 없더래. {A}이 그날 선글라스를 챙겼어야 했는데."
+      ],
+      "now": [
+        "One of you is glowing. 自己都知自己靚. The other one's dying. My favourite show, 呢啲.",
+        "둘 중 하나가 아주 물이 올랐네. 예쁜 거 본인도 알아. 상대는 죽을 맛이고. 난 이런 구경이 제일 좋더라."
+      ],
+      "next": [
+        "{A} takes the wheel. Smiling. 笑住嚟先最恐怖呀. {B} resists for three seconds, 跟住乖乖哋跟人走.",
+        "{A}이 주도권을 잡아. 웃으면서. 그게 제일 무서운 거 알지? {B}은 한 삼 초 저항하는 척하다 얌전히 끌려가."
+      ]
+    },
+    "CK": {
+      "past": [
+        "{A} led the way. 路都唔識, full confidence. {B} knew it was wrong 都照跟. 話好玩喎.",
+        "{A}이 앞장섰네. 길도 모르면서 아주 당당하게. {B}은 잘못 든 거 알면서도 그냥 따라갔더라. 재밌었대."
+      ],
+      "now": [
+        "{B}'s running this table. 落注大, 笑得仲大聲. I like that. 問佢借錢好唔好呢.",
+        "지금 판은 {B}이 쥐고 있어. 크게 지르고 크게 웃는 스타일이네. 마음에 들어. 돈 좀 빌려 달라고 해 볼까."
+      ],
+      "next": [
+        "Big talk, and it comes true. {A}'s 'told you so' face 已經令人火滾, but fine, 係有型嘅. Clap once 啦.",
+        "큰소리친 걸 진짜로 해내. {A}이 '거봐' 하는 표정이 벌써 짜증 나는데, 멋있긴 하겠지. 박수 한 번은 쳐 줘."
+      ]
+    },
+    "S1": {
+      "past": [
+        "Something ended, completely. 好似辦喪事咁. If it hadn't, you'd never have met. The reaper 做咗媒人.",
+        "뭔가 하나가 완전히 끝났었네. 장례식 치르듯이. 그게 안 끝났으면 둘은 못 만났어. 저승사자가 중매를 선 셈이지."
+      ],
+      "now": [
+        "Ace of spades. 唔使驚, 唔係死人牌. You two are standing in the doorway. 冇得返轉頭, and honestly, 你哋都冇諗住返.",
+        "스페이드 에이스. 쫄지 마, 죽는 카드 아니야. 지금 이 둘이 문턱에 서 있다는 거야. 돌아가는 길은 없는데, 솔직히 돌아갈 생각도 없잖아."
+      ],
+      "next": [
+        "It all flips. Old ways won't work. 驚? I bet more when this shows up. 有啲牌, 輸清光先摸到㗎.",
+        "크게 한 번 뒤집혀. 예전 방식은 이제 안 통해. 무서워? 난 이 카드 나오면 돈을 더 걸어. 다 잃은 판에서만 나오는 패가 있거든."
+      ]
+    },
+    "S2": {
+      "past": [
+        "Both of you, mouths shut. 好似講先嗰個會死咁. Expensive silence, 嗰次.",
+        "둘 다 입 꾹 다물고 버텼네. 먼저 말하면 죽는 병이라도 걸린 줄 알았어. 그 침묵, 값이 꽤 비쌌을 거야."
+      ],
+      "now": [
+        "{A}'s got eyes shut, ears covered, '唔知呀'. Yeah right. 答案一早有咗, you just don't like it.",
+        "{A}이 눈 가리고 귀 막고 '몰라' 하고 있어. 모르긴. 답은 벌써 나왔고 그게 마음에 안 드는 것뿐이지."
+      ],
+      "next": [
+        "Pick one. 兩樣都要得唔得? I tried that, 你睇我而家咩樣. Pick. 揀完就冇嘢㗎喇.",
+        "하나를 골라야 돼. 둘 다 갖는 법은 없냐고? 나도 그거 찾다가 이 꼴 났어. 골라. 고르고 나면 별거 아니야."
+      ]
+    },
+    "S3": {
+      "past": [
+        "A hole in the chest. 邊個整嘅我唔問. But {B} came in through it. 呢句我要講.",
+        "가슴에 구멍 하나 났었네. 누가 냈는지는 안 물을게. 다만 그 구멍으로 {B}이 들어왔다는 건 말해 줘야겠다."
+      ],
+      "now": [
+        "It hurts. Don't say you're fine, 啲牌講晒喇. When it hurts, yell 'fuck' once, loud. 醫生唔講你知, 怕冇生意.",
+        "좀 아프지. 괜찮다고 하지 마, 카드에 다 나와. 아플 땐 씨발, 하고 크게 한 번 질러. 의사들이 돈 받으려고 안 알려 주는 거야."
+      ],
+      "next": [
+        "You get rained on. I hate rain, 我實搵遮先. {A} and {B}, one umbrella, both soaked. 咁又唔差喎.",
+        "비 한 번 맞아. 난 비라면 질색이라 우산부터 찾는데, {A}이랑 {B}은 하나 갖고 같이 쓰다가 둘 다 젖겠네. 뭐, 그것도 나쁘진 않겠다."
+      ]
+    },
+    "S4": {
+      "past": [
+        "You both crashed for a while. 做得好. Keep firing and the barrel melts. 唔識抖嗰啲壞得最快.",
+        "한동안 둘 다 뻗어 있었네. 잘했어. 총도 계속 쏘면 총열이 녹아. 쉴 줄 모르는 것들이 제일 먼저 고장 나더라."
+      ],
+      "now": [
+        "去瞓啦. Both of you, panda eyes. 失眠嗰個講嘅, so listen. Sleep while you can, 有賺冇蝕.",
+        "지금은 좀 자. 둘 다 눈 밑이 팬더야. 못 자는 사람이 하는 말이니까 새겨들어. 잘 수 있을 때 자는 게 남는 장사야."
+      ],
+      "next": [
+        "靜落嚟喇. The kind of peace where {A} drools on {B}'s shoulder. 影低佢. For blackmail.",
+        "조용한 시간이 와. {A}이 {B} 어깨에 기대서 침 흘리고 자는 정도의 평화야. 사진 찍어 둬. 협박용으로."
+      ]
+    },
+    "S5": {
+      "past": [
+        "You won one. 做乜苦瓜乾咁嘅樣? Oh. It was against each other. 贏咗都食唔落飯嗰種.",
+        "이긴 싸움이 하나 있는데 표정이 왜 그래? 아, 상대가 서로였구나. 이기고도 밥맛 없는 게 그런 싸움이지."
+      ],
+      "now": [
+        "{B} landed one, with words. 啱㗎, so it hurts more. 真話係兇器嚟㗎. Swing it, then bring the ointment.",
+        "{B}이 말로 한 대 쳤네. 맞는 말이라 더 아파. 맞는 말은 원래 흉기니까, 휘둘렀으면 약도 같이 발라 줘."
+      ],
+      "next": [
+        "A hand you win by losing. {A} takes every chip, 對面張櫈吉咗, 有乜癮? Throw one. 輸一鋪啦.",
+        "져 주는 게 이기는 판이 와. {A}이 칩 쓸어 담고 일어나 봤자 앞자리가 비어 있으면 무슨 재미야. 한 판은 그냥 던져."
+      ]
+    },
+    "S6": {
+      "past": [
+        "You crossed a river together. 後面留低咗乜, 唔問喇. Small boat, knees touching. 就係咁出事㗎.",
+        "같이 강 건넌 사이네. 뒤에 뭘 두고 왔는지는 안 물을게. 배가 좁아서 무릎이 닿았을 거고, 그게 화근이었겠지."
+      ],
+      "now": [
+        "Getting out of the bad part. 仲喺水上面, so it rocks. {A}, 唔好再擰轉頭. 嗰邊啲火熄晒喇.",
+        "힘든 데서 빠져나오는 중이야. 아직 물 위라 좀 흔들려. {A}은 뒤 좀 그만 돌아봐. 거기 불 다 꺼졌어."
+      ],
+      "next": [
+        "You leave. Together. 去啲平靜嘅地方. {A} packs, {B} brings 佢漏低嗰啲. Works out fine.",
+        "떠나. 둘이 같이. 잔잔한 데로 간다네. 짐은 {A}이 싸고, {A}이 빠뜨린 건 {B}이 들고 오지. 잘 굴러가네."
+      ]
+    },
+    "S7": {
+      "past": [
+        "Somebody stole something. 偷嘢就話可愛啫, it was a heart. {A} never reported it. 咁即係同黨啦.",
+        "누가 뭘 슬쩍했네. 물건이면 귀여운데 이건 마음이야. {A}은 도둑맞고 신고도 안 했어. 그럼 공범이지."
+      ],
+      "now": [
+        "One of you has a full pocket. Not betrayal, 放鬆塊面. Surprise gift, or a broken cup. 一半一半.",
+        "둘 중 하나 주머니가 불룩하네. 배신 아니니까 표정 풀어. 깜짝 선물 아니면 깨 먹은 컵이야. 확률은 반반."
+      ],
+      "next": [
+        "Time for a cheap trick. 老老實實行要行一百年. Caught? Smile. 我靠呢招捱咗三十二年.",
+        "얕은수 하나 쓰게 돼. 정직하게 가면 백 년 걸릴 일이거든. 들키면? 웃어. 난 그걸로 서른두 해를 버텼어."
+      ]
+    },
+    "S8": {
+      "past": [
+        "Tied up tight. 個結好怪, tied from the inside. {A}, 自己綁嘅. {B} stood there with scissors, 望咗好耐.",
+        "꽁꽁 묶여 있었네. 매듭이 이상해. 안쪽에서 묶은 거야. {A}이 제 손으로. {B}은 가위 들고 그걸 한참 쳐다봤고."
+      ],
+      "now": [
+        "Feel trapped? 你有冇拉過道門? No, pull. 你由頭到尾都推緊呀.",
+        "갇힌 기분이지? 문 당겨 봤어? 아니, 당기라고. 여태 밀고 있었잖아."
+      ],
+      "next": [
+        "You'll get stuck once. Then {B} comes, 有門唔行, through the wall. Love the style. 維修費唔好搵我.",
+        "옴짝달싹 못 할 때가 한 번 와. 그때 {B}이 오는데, 문을 두고 벽을 부수고 들어와. 스타일은 마음에 드네. 수리비는 나한테 청구하지 말고."
+      ]
+    },
+    "S9": {
+      "past": [
+        "Lots of nights awake. Thinking about {B}, 定係畀 {B} 激到瞓唔著. Same thing, 對塊天花板嚟講.",
+        "밤새운 날이 많네. 천장 보면서 {B} 생각을 한 건지 {B} 때문에 열받은 건지. 뭐, 천장 입장에선 똑같아."
+      ],
+      "now": [
+        "{A}, not sleeping, huh. 我都係. 4 a.m., everything looks three times bigger. 天光先再睇, 多數係老鼠個影.",
+        "{A} 요즘 못 자지? 나도 그래. 새벽 네 시엔 뭐든 실제보다 세 배는 커 보여. 해 뜨고 다시 봐. 보통은 쥐 그림자야."
+      ],
+      "next": [
+        "It's smaller than you think. 蝕咗幾晚瞓啫. Next time, wake {B} up. 一個人失眠最蝕底.",
+        "걱정하던 일은 생각만큼 안 커. 잠 설친 값만 날리는 거지. 다음에 또 못 자겠으면 {B}을 깨워. 혼자 못 자는 게 제일 손해야."
+      ]
+    },
+    "S10": {
+      "past": [
+        "Rock bottom. Congrats, 係嗰度喇. Nowhere lower to go, so that's where you met. 景就麻麻哋嘞.",
+        "바닥 찍었네. 축하해, 거기 바닥 맞아. 더 내려갈 데가 없어서 둘이 거기서 만난 거야. 전망은 별로였겠다."
+      ],
+      "now": [
+        "Feels like shit? 葵扇十, 張牌做得太落力喇. Next card can only be better. 唔係占卜, 係數學.",
+        "최악이지? 스페이드 10이면 카드가 일을 너무 열심히 했네. 그래도 다음 장은 무조건 이것보다 나아. 이건 점 말고 산수야."
+      ],
+      "next": [
+        "One big fall. 我唔呃你. But when {A} wakes up, the first face is {B}'s. 鬧緊粗口. Crying.",
+        "한 번 크게 엎어져. 숨길 생각은 없어. 대신 {A}이 눈 뜨면 제일 먼저 {B} 얼굴이 보일 거야. 욕하고 있겠지. 울면서."
+      ]
+    },
+    "SJ": {
+      "past": [
+        "You checked each other out. 查到好似私家偵探咁. {A} knows how many sugars {B} takes. 仲話係監視? 少嚟啦.",
+        "서로를 엄청 살폈네. 뒷조사 수준으로. {A}은 {B}이 커피에 설탕 몇 개 넣는지까지 알아. 그걸 감시라고 우기면 안 되지."
+      ],
+      "now": [
+        "{B}'s tongue is sharp. 但係拮落嚟之前, always stops for a second. That second is the truth. 睇嗰度.",
+        "{B} 혀에 날이 서 있어. 그런데 찌르기 전에 꼭 한 번 멈칫하네. 그 멈칫한 데가 진심이야. 거길 봐."
+      ],
+      "next": [
+        "Someone's fishing. 唔好上釣. Got a question, ask each other, 唔好問人. Rumours charge interest.",
+        "누가 둘을 떠봐. 말려들지 마. 궁금한 건 남한테 듣지 말고 본인한테 물어. 소문에는 이자가 붙는다."
+      ]
+    },
+    "SQ": {
+      "past": [
+        "{A} was alone a long time. 將寂寞當時裝著. Until {B} said '喂, 你扣錯鈕'.",
+        "{A}은 오래 혼자였네. 외로운 걸 멋으로 입고 다녔어. {B}이 단추 하나 잘못 채웠다고 말해 주기 전까진."
+      ],
+      "now": [
+        "{B} knows everything. 扮唔知啫, for you. If you noticed, say thanks. If not, 而家知喇.",
+        "{B}이 다 알고 있어. 알면서 모르는 척해 주는 거야. 눈치챘으면 고맙다고 해. 못 챘으면, 뭐, 지금 챘네."
+      ],
+      "next": [
+        "You'll hear something harsh. 唔中聽, but it's right. {B} rehearsed it in the mirror. 畀次面佢啦.",
+        "쓴소리를 하나 들어. 듣기 싫은데 맞아. 그 말 하려고 {B}이 거울 보고 연습까지 했으니까 한 번만 봐줘라."
+      ]
+    },
+    "SK": {
+      "past": [
+        "Your head said no, 係咪? {A} filed it all neatly. Then {B} laughed once, 成疊文件燒晒.",
+        "머리로는 안 된다고 결론 냈었지? {A}이 아주 깔끔하게 정리했었네. 그리고 {B}이 웃은 날 그 서류 다 태웠고."
+      ],
+      "now": [
+        "You need cold water. 兩個都醉咗, on each other. Sign the important stuff tomorrow. 我就從來冇做到過.",
+        "찬물이 좀 필요해. 지금 둘 다 취했거든, 서로한테. 중요한 사인은 내일 해. 물론 난 그 말 한 번도 지킨 적 없어."
+      ],
+      "next": [
+        "It gets settled. 拖咗咁耐, clean. {B} says one sentence, 就係 {A} 想聽嗰句. The rest, 唔使睇都知.",
+        "결론이 나. 질질 끌던 거 하나가 깨끗하게. {B}이 딱 한마디 하는데, 그게 {A}이 듣고 싶던 말이야. 나머진 안 봐도 뻔하지."
+      ]
+    }
+  },
+  "ends": {
+    "straightflush": [
+      [
+        "喂, 等陣. That's a straight flush. 我為咗摸一次呢手牌輸咗幾多錢呀, and {A} and {B} just walk off with it. 唔好再去第二度算. This is it.",
+        "야, 잠깐. 이거 스트레이트 플러시야. 내가 이 패 한 번 잡아 보겠다고 날린 돈이 얼만데 이걸 {A}이랑 {B}이 가져가네. 딴 데 가서 점 보지 마. 이게 끝이야."
+      ]
+    ],
+    "triple": [
+      [
+        "Three of a kind. 三張一樣. I've barely ever seen the cards agree like this. 仲猶豫乜? All in.",
+        "트리플이네. 같은 숫자 셋. 카드가 이렇게 한목소리로 떠드는 건 나도 몇 번 못 봤어. 뭘 망설이는지 몰라도, 올인해."
+      ]
+    ],
+    "straight": [
+      [
+        "Straight. 順子, one after another. 即係你哋行咗咁耐冇白行. Keep going.",
+        "스트레이트. 순서대로 딱딱 이어지네. 여태 걸어온 게 삽질은 아니었단 소리야. 계속 가."
+      ],
+      [
+        "Straight. 呢手牌, 中間爭一張都冇用. So let's say the hard parts 都係需要嘅.",
+        "스트레이트네. 이런 패는 중간에 한 장만 빠져도 꽝이야. 그러니까 힘들었던 것도 필요했다고 치자고."
+      ]
+    ],
+    "flushH": [
+      [
+        "All hearts. 睇到我眼都痛. This isn't a reading, 係告票嚟㗎. You two sort it out.",
+        "하트로 도배를 했네. 눈 아파서 못 봐 주겠다. 이 정도면 점괘 말고 고발장이야. 둘이 알아서 해."
+      ]
+    ],
+    "flushD": [
+      [
+        "Three diamonds. 餓唔死你哋兩個. Not romantic? 遲交租你就知, that's the most romantic thing there is.",
+        "다이아만 셋. 이 둘은 굶어 죽진 않겠어. 낭만이 없다고? 방세 밀려 봐, 그게 제일 낭만이야."
+      ]
+    ],
+    "flushC": [
+      [
+        "三張梅花. I'm weak for this suit, 冇得公平. It'll all work out. Don't ask me why.",
+        "클로버가 셋이나 나왔네. 난 이 무늬한테 약해서 점수를 공정하게 못 줘. 그냥 다 잘될 거야. 이유는 묻지 마."
+      ]
+    ],
+    "flushS": [
+      [
+        "All spades. 條路唔易行. But some people see this and still don't leave the table. 我買佢哋. Always have.",
+        "스페이드만 셋이라. 길이 좀 험해. 그런데 이 패 들고도 안 일어나는 것들이 있어. 난 그런 쪽에 걸어. 늘 그래 왔고."
+      ]
+    ],
+    "pair": [
+      [
+        "One pair. 兩張夾到. The third card? 閒角嚟嘅. Like the whole world minus {A} and {B}.",
+        "원 페어. 짝 맞는 게 두 장 있네. 셋째 장은 뭐냐고? 들러리지. {A}이랑 {B} 빼고 세상 나머지 같은 거."
+      ],
+      [
+        "One pair. 睇落好普通? I won forty grand on this once. 下一鋪輸返晒. Still, 有個伴就捱得住.",
+        "원 페어야. 별거 아닌 패 같지? 나 이걸로 사만 달러 딴 적 있어. 바로 다음 판에 날렸지만. 아무튼 짝이 있으면 버틸 만해."
+      ],
+      [
+        "One pair. 淨係得兩張認得對方. You don't need more. 一個就夠, one's enough.",
+        "원 페어. 딱 두 장만 서로를 알아보네. 많이 필요 없어. 하나면 돼, 하나면."
+      ]
+    ],
+    "moreH": [
+      [
+        "Two hearts. 仲使講? Deny it all you want. Cards don't lie. 唔似我.",
+        "하트가 둘이면 말 다 했지. 아니라고 해도 소용없어. 카드는 거짓말을 못 하거든. 나랑 다르게."
+      ],
+      [
+        "Heart runs ahead, brain chases behind 拎住對鞋. 唔好跌就得喇.",
+        "마음이 먼저 뛰어가고 머리가 뒤에서 신발 들고 쫓아가는 사이네. 넘어지지만 마."
+      ]
+    ],
+    "moreD": [
+      [
+        "Two diamonds. Don't listen, watch. 留低啲乜, 幫邊個攞先. It's all there.",
+        "다이아가 둘. 말보다 하는 짓을 봐야 되는 사이야. 뭘 남겨 두나, 누구 몫부터 챙기나. 그거 보면 다 나와."
+      ],
+      [
+        "You two get rich slowly. 唔係講錢. Okay, 有錢都好吖.",
+        "이 둘은 천천히 부자가 될 팔자네. 돈 얘기는 아니고. 아니, 돈도 좀 있으면 좋고."
+      ]
+    ],
+    "moreC": [
+      [
+        "Two clubs. 坐定定會病㗎. Go make trouble. 手尾留畀聽日嘅佢哋執.",
+        "클로버가 둘이네. 가만히 있으면 병나는 조합이야. 나가서 사고 쳐. 수습은 내일의 걔네가 하겠지."
+      ],
+      [
+        "This suit puts me in a good mood. 私人理由. Anyway, 呢兩個實過得好開心.",
+        "이 무늬가 나오면 난 일단 기분이 좋아. 사적인 이유야. 아무튼 이 둘, 재밌게 살겠네."
+      ]
+    ],
+    "moreS": [
+      [
+        "Two spades. 唔易行㗎. People who only took the easy road fall once and stay down. 呢兩個會起身.",
+        "스페이드가 둘. 쉬운 길은 아니야. 쉬운 길로만 온 것들은 한 번 넘어지면 못 일어나더라. 이 둘은 일어나."
+      ],
+      [
+        "Kind of a painful hand. 不過冇一張話 {A} 同 {B} 會放手. Checked three times.",
+        "좀 아픈 패네. 그래도 {A}이랑 {B}이 서로 놓는다는 카드는 한 장도 없어. 세 번 확인했어."
+      ]
+    ],
+    "mixed": [
+      [
+        "Three different suits. 估唔到. Honestly, my favourite kind. 知道結局嘅戲, who pays for that?",
+        "무늬가 다 다르네. 예측이 안 돼. 솔직히 난 이런 패가 제일 좋아. 결말 아는 영화를 누가 돈 내고 봐."
+      ],
+      [
+        "A total mess. Laugh, fight, 贏錢. 唔會悶. Boredom kills fastest.",
+        "뒤죽박죽이야. 웃었다가 싸웠다가 돈도 벌었다가. 심심할 틈은 없겠네. 심심한 게 제일 빨리 죽는 길이거든."
+      ],
+      [
+        "All different, 好似 {A} 同 {B} 咁. Nothing alike and still lying in one row. 咁咪得囉.",
+        "제각각인 게 {A}이랑 {B} 같네. 하나도 안 닮은 것들이 한 줄로 누워 있잖아. 그럼 된 거지."
+      ]
+    ]
+  }
+}

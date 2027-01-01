@@ -1,6 +1,6 @@
 // 인포 & 링크 허브 = LP 가게. 네 홈이 LP 네 장이고, 끌면 재킷이 돌아간다(lp.js).
 // 첫 화면은 상품 네 칸, 누르면 상품 화면(#/item/이름). 거기서 장바구니에 담거나(cart.js) BUY NOW로 그 홈에 간다.
-// 테스트를 끝내면 왼쪽에 지나온 길 영수증, 오른쪽에 그 상품이 나온다. 글과 링크는 모두 content/hub.json에서 읽는다.
+// 칠복 앨범의 스티커를 누르면 카드점(#/cards, table.js). 테스트를 끝내면 왼쪽에 지나온 길 영수증, 오른쪽에 그 상품이 나온다. 글과 링크는 모두 content/hub.json에서 읽는다.
 import { mountTest } from './test.js';
 import { mountBgm } from './bgm.js';
 import { lpHtml, mountLps, sides, tint } from './lp.js';
@@ -8,6 +8,7 @@ import { mountPosters } from './poster.js';
 import { kitHtml, mountKit } from './kit.js?v=2';
 import { mountCart, roll } from './cart.js';
 import { mountTalk } from './talk.js?v=2';
+import { ALBUM, mountTable, sticker } from './table.js';
 import { esc, rich, pairRow, unlock } from './text.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -27,12 +28,12 @@ const langOf = (s) => (/[\uac00-\ud7a3]/.test(s) ? 'ko' : /[\u4e00-\u9fff]/.test
 const SOON = 'Coming soon <span lang="ko">(링크 준비 중)</span>';
 const turn = (p, big) => lpHtml(p, { big, line: p.end.short ? `<i lang="${langOf(p.end.short)}">${esc(p.end.short)}</i>` : '', at: p.end.url ? host(p.end.url) : '' });
 const buy = (p, cls = 'ln') => (p.end.url ? `<a class="${cls}" href="${esc(p.end.url)}" target="_blank" rel="noopener" data-buy="${esc(p.id)}">Buy now ${ARROW}</a>` : `<span class="${cls} off">${SOON}</span>`);
-const card = (p) => `<article class="card" style="${tint(p)}"><a class="pic" href="#/item/${esc(p.id)}" draggable="false" aria-label="${esc(p.end.name)}">${turn(p)}</a>
+const card = (p) => `<article class="card" style="${tint(p)}"><a class="pic" href="#/item/${esc(p.id)}" draggable="false" aria-label="${esc(p.end.name)}">${turn(p)}</a>${sticker(p)}
     <button type="button" class="add" data-add="${esc(p.id)}" aria-label="${esc(p.end.name)} 장바구니에 담기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/><path d="m2.5 8.6 3.7 3.7 7.3-8" pathLength="1"/></svg></button>
     <p class="cap"><a href="#/item/${esc(p.id)}">${esc(p.end.name)}</a><span>${esc(p.price)}</span><small>${p.end.url ? esc(host(p.end.url)) : SOON}</small></p></article>`;
 // 상품 화면(테스트 결과에서도 같은 것을 쓴다)
 const item = (p, h = 'h1') => `<article class="item" style="${tint(p)}">
-    <div class="pic">${turn(p, true)}</div>
+    <div class="pic">${turn(p, true)}${sticker(p)}</div>
     <div class="info">
       <${h} class="i-name" tabindex="-1">${esc(p.end.name)}</${h}>
       <p class="i-price">${esc(p.price)}</p>
@@ -181,6 +182,7 @@ function route() {
   else if (id === 'pairs') main.innerHTML = pairsHtml();
   else if (id === 'prompt') { main.innerHTML = promptHtml(); if (!secret) reopen(); }
   else if (id === 'banner') main.innerHTML = bannerHtml();
+  else if (id === 'cards') view = mountTable(main, good(ALBUM)); // 칠복 앨범 스티커를 누르면 오는 카드점
   else if (id === 'test') {
     main.innerHTML = '<div class="t-host"></div>';
     view = mountTest($('.t-host'), data.test, { endHtml, pic: (id) => turn(good(id)), onDraw: () => { mountLps(main); kitOn(); } });
