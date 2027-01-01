@@ -58,7 +58,7 @@ function carry(el, { mat, onTap, onMove, onDrop }) {
 }
 
 export function mountKit(root, { openPoster }) {
-  const mat = root.querySelector('.mat'); if (!mat) return; const id = mat.dataset.kitId, p = cards.get(id);
+  const mat = root.querySelector('.mat'); if (!mat || mat._on) return; mat._on = true; const id = mat.dataset.kitId, p = cards.get(id);
   [...mat.children].forEach((el, i) => { el.style.zIndex = i + 1; });
   for (const el of mat.querySelectorAll('.pol')) {
     // 현상: 0(뿌연 판) → 1(다 나옴). 화면에 들어오면 저절로, 흔들면 더 빨리

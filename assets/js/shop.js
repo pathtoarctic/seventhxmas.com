@@ -38,16 +38,17 @@ const card = (p) => `<article class="card" style="${tint(p)}"><a class="pic" hre
     <button type="button" class="add" data-add="${esc(p.id)}" aria-label="${esc(p.end.name)} 장바구니에 담기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12"/><path d="m2.5 8.6 3.7 3.7 7.3-8" pathLength="1"/></svg></button>
     <p class="cap"><a href="#/item/${esc(p.id)}">${esc(p.end.name)}</a><span>${esc(p.price)}</span><small>${p.end.url ? esc(host(p.end.url)) : SOON}</small></p></article>`;
 // 상품 화면(테스트 결과에서도 같은 것을 쓴다)
-const item = (p, h = 'h1', kit = true) => `<article class="item" style="${tint(p)}">
+const item = (p, h = 'h1') => `<article class="item" style="${tint(p)}">
     <div class="pic">${turn(p, true)}</div>
     <div class="info">
       <${h} class="i-name" tabindex="-1">${esc(p.end.name)}</${h}>
       <p class="i-price">${esc(p.price)}</p>
-      <ol class="i-tr">${sides(p.tracks).map((t) => `<li><span>${t.side}</span><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></li>`).join('')}${p.poster ? `<li><button type="button" data-poster="${esc(p.id)}"><span aria-hidden="true">+</span><b>Folded poster</b><small lang="ko">(접힌 포스터)</small></button></li>` : ''}${kit && p.polaroids?.length ? `<li><button type="button" data-kit><span aria-hidden="true">+</span><b>Polaroids, ticket, bands, stickers</b><small lang="ko">(구성품)</small></button></li>` : ''}</ol>
+      <ol class="i-tr">${sides(p.tracks).map((t) => `<li><span>${t.side}</span><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></li>`).join('')}${p.poster ? `<li><button type="button" data-poster="${esc(p.id)}"><span aria-hidden="true">+</span><b>Folded poster</b><small lang="ko">(접힌 포스터)</small></button></li>` : ''}${p.polaroids?.length ? `<li><button type="button" data-kit><span aria-hidden="true">+</span><b>Polaroids, ticket, bands, stickers</b><small lang="ko">(구성품)</small></button></li>` : ''}</ol>
       <div class="i-low">${p.end.short ? `<p class="i-short"><span aria-hidden="true">—</span><i lang="${langOf(p.end.short)}">${esc(p.end.short)}</i></p>` : ''}${p.end.text ? `<p class="i-text" lang="ko">${esc(p.end.text)}</p>` : ''}
         <div class="i-btn"><button type="button" class="btn" data-add="${esc(p.id)}">Add to cart</button>${buy(p, 'btn line')}</div></div>
     </div>
   </article>`;
+const inside = (p) => `<div style="${tint(p)};--paper:${esc(p.poster?.paper)}">${kitHtml(p, data.title)}</div>`; // 앨범 구성품
 const others = (id) => `<div class="shelf rest">${goods().filter((p) => p.id !== id).map(card).join('')}</div>`;
 
 /* ── 첫 화면: 이름 한 줄 · 상품 네 칸 ── */
@@ -180,24 +181,25 @@ const endHtml = (id, trail) => {
       <ol>${trail.map((t) => `<li><span>${esc(t.text)}</span><span>${esc(t.no)}</span></li>`).join('')}</ol>
       <p class="r-t"><span>TOTAL</span><span>${esc(p.price)}</span></p>
       <button type="button" class="ln" data-again>Again</button>
-    </aside></div>${item(p, 'h1', false)}</div>${others(id)}`;
+    </aside></div>${item(p)}</div>${inside(p)}${others(id)}`;
 };
 
 /* ── 길 ── */
+const kitOn = () => mountKit(main, { openPoster: posters.open });
 function route() {
   const [id, sub] = location.hash.replace(/^#\/?/, '').split('/');
   view?.stop?.(); view = null;
   document.body.dataset.view = id || 'home';
   document.querySelectorAll('.nav a, .logo').forEach((a) => { const on = a.getAttribute('href') === `#/${id}`; on && id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   if (!id) main.innerHTML = homeHtml();
-  else if (id === 'item' && good(sub)) { main.innerHTML = `${item(good(sub))}<div style="${tint(good(sub))};--paper:${esc(good(sub).poster?.paper)}">${kitHtml(good(sub), data.title)}</div>${others(sub)}`; mountKit(main, { openPoster: posters.open }); }
+  else if (id === 'item' && good(sub)) { main.innerHTML = `${item(good(sub))}${inside(good(sub))}${others(sub)}`; kitOn(); }
   else if (id === 'info') main.innerHTML = infoHtml();
   else if (id === 'pairs') main.innerHTML = pairsHtml();
   else if (id === 'prompt') { main.innerHTML = promptHtml(); if (!secret) reopen(); }
   else if (id === 'banner') main.innerHTML = bannerHtml();
   else if (id === 'test') {
     main.innerHTML = '<div class="t-host"></div>';
-    view = mountTest($('.t-host'), data.test, { endHtml, pic: (id) => turn(good(id)), onDraw: () => mountLps(main) });
+    view = mountTest($('.t-host'), data.test, { endHtml, pic: (id) => turn(good(id)), onDraw: () => { mountLps(main); kitOn(); } });
   } else { location.hash = '#/'; return; }
   if (id === 'banner') restartGifs(main);
   mountLps(main);

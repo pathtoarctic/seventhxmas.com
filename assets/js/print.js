@@ -13,12 +13,15 @@ export async function fonts(words) {
 }
 
 const pen = document.createElement('canvas').getContext('2d');
-const size = (text, font) => { pen.font = font; const m = pen.measureText(text); return { l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; };
+const size = (text, font) => { pen.font = font; const m = pen.measureText(text); return { adv: m.width, l: m.actualBoundingBoxLeft, w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, h: m.actualBoundingBoxAscent + m.actualBoundingBoxDescent }; };
+
+// 브라우저마다 글자 폭을 다르게 재도(특히 아이폰) 재 둔 폭을 넘지 않게 묶는다: 그래야 칸 밖으로 잘리지 않는다
+const keep = (m) => `textLength="${m.adv.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`;
 
 // 칸에 꽉 차게 늘여 찍는 제목
-export const wideTitle = (text) => { const m = size(text, TALL); return `<svg viewBox="${-m.l} ${-m.a} ${m.w} ${m.h}" preserveAspectRatio="none" aria-hidden="true"><text fill="currentColor" style='font:${TALL}'>${esc(text)}</text></svg>`; };
+export const wideTitle = (text) => { const m = size(text, TALL); return `<svg viewBox="${-m.l} ${-m.a} ${m.w} ${m.h}" preserveAspectRatio="none" aria-hidden="true"><text fill="currentColor" ${keep(m)} style='font:${TALL}'>${esc(text)}</text></svg>`; };
 // 테두리만 있는 되풀이 글자
-export const outline = (text) => { const one = text.toUpperCase(), n = Math.max(2, Math.round(17 / [...one].reduce((s, c) => s + (c.codePointAt(0) > 0x2e80 ? 1.35 : 0.8), 0))), all = Array(n).fill(one).join(' '), m = size(all, FAT), o = 5; return `<svg viewBox="${-m.l - o} ${-m.a - o} ${m.w + o * 2} ${m.h + o * 2}" aria-hidden="true"><text style='font:${FAT}' fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">${esc(all)}</text></svg>`; };
+export const outline = (text) => { const one = text.toUpperCase(), n = Math.max(2, Math.round(17 / [...one].reduce((s, c) => s + (c.codePointAt(0) > 0x2e80 ? 1.35 : 0.8), 0))), all = Array(n).fill(one).join(' '), m = size(all, FAT), o = 5; return `<svg viewBox="${-m.l - o} ${-m.a - o} ${m.w + o * 2} ${m.h + o * 2}" aria-hidden="true"><text ${keep(m)} style='font:${FAT}' fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round">${esc(all)}</text></svg>`; };
 
 // 스프레이로 뿌린 듯 가장자리가 자글자글한 숫자
 export function spray(c, text, ink) {
@@ -38,7 +41,7 @@ function face(p, kind, W, H) {
   x.strokeStyle = 'rgba(0,0,0,.3)'; x.lineWidth = 1.3; for (let r = 0; r < 6; r++) { x.beginPath(); for (let i = 0; i <= 10; i++) x.lineTo(i % 2 ? 24 + r * 12 : 14 + r * 12, i * 10); x.stroke(); }
   x.fillStyle = '#1a1a1a'; x.save(); x.translate(97, 50); x.rotate(-Math.PI / 2); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = '500 17px "DM Mono", monospace'; x.fillText(String(p.price).replace(/\D/g, '').padStart(6, '0'), 0, 1); x.restore();
   // 토막마다 너비를 재서 남는 자리를 똑같이 나눈다
-  const T = (text, font, px, dy = 0) => { const m = size(text, at(font, px)); return { w: m.w, draw: (X) => { x.font = at(font, px); x.fillText(text, X + m.l, 50 + m.a - m.h / 2 + dy); } }; };
+  const TOP = 82, T = (text, font, px0) => { const px = px0 * Math.min(1, TOP / size(text, at(font, px0)).h), m = size(text, at(font, px)); /* 띠보다 키가 크면 위아래가 잘리니 줄인다 */ return { w: m.w, draw: (X, fat) => { x.font = at(font, px); const Y = 50 + m.a - m.h / 2; x.fillText(text, X + m.l, Y); if (fat) { x.lineWidth = fat; x.strokeText(text, X + m.l, Y); } } }; };
   const two = (a, b, px) => { const A = size(a, at(WIDE, px)), B = size(b, at(WIDE, px)); return { w: Math.max(A.w, B.w), draw: (X) => { x.font = at(WIDE, px); x.fillText(a, X + A.l, 45); x.fillText(b, X + B.l, 55 + B.a); } }; };
   const arrow = { w: 74, draw: (X) => { x.lineWidth = 13; x.strokeStyle = ink; x.beginPath(); x.moveTo(X, 50); x.lineTo(X + 66, 50); x.moveTo(X + 40, 22); x.lineTo(X + 68, 50); x.lineTo(X + 40, 78); x.stroke(); } };
   const check = { w: 60, draw: (X) => { for (let i = 0; i < 6; i++) for (let j = 0; j < 7; j++) if ((i + j) % 2 === 0) x.fillRect(X + i * 10, 15 + j * 10, 10, 10); } };
@@ -46,7 +49,7 @@ function face(p, kind, W, H) {
   const parts = kind ? [T('THE', WIDE, 74), T('Seventh', PEN, 128), T('CHRISTMAS', WIDE, 74)] : [T(name, TALL, 100), arrow, two(names, 'SIDE A', 31), T((tr?.title || '').toUpperCase(), FAT, 62), check];
   const room = L - 112 - 96, sum = parts.reduce((s, q) => s + q.w, 0), pad = 30, gap0 = kind ? 14 : 26, f = Math.min(1, (room - pad * 2 - gap0 * (parts.length - 1)) / sum), gap = Math.min(kind ? 60 : 90, (room - pad * 2 - sum * f) / (parts.length - 1));
   let X = 112 + (room - sum * f - gap * (parts.length - 1)) / 2; x.fillStyle = ink; if (kind) { x.strokeStyle = ink; }
-  parts.forEach((q, i) => { x.save(); x.translate(X, 50 - 50 * f); x.scale(f, f); q.draw(0); if (kind && i === 1) { x.lineWidth = 2.6; x.strokeText('Seventh', size('Seventh', at(PEN, 128)).l, 50 + size('Seventh', at(PEN, 128)).a - size('Seventh', at(PEN, 128)).h / 2); } x.restore(); X += q.w * f + gap; });
+  parts.forEach((q, i) => { x.save(); x.translate(X, 50 - 50 * f); x.scale(f, f); q.draw(0, kind && i === 1 ? 2.2 : 0); x.restore(); X += q.w * f + gap; });
   return c;
 }
 export function band(c, p, kind) {
@@ -66,8 +69,9 @@ export function band(c, p, kind) {
 /* ── 긁는 카드의 은박 ── */
 export function coat(c, word, onClear) {
   const d = dpr(), W = c.width = Math.round(c.offsetWidth * d), H = c.height = Math.round(c.offsetHeight * d), x = c.getContext('2d'); if (!W) return () => {};
-  x.fillStyle = '#b4b5b3'; x.fillRect(0, 0, W, H); const px = H * 0.085; x.font = at(WIDE, px); x.fillStyle = '#a3a4a2'; const s = `${word}   `, sw = x.measureText(s).width;
-  for (let r = 0, y = px * 1.1; y < H + px; y += px * 1.62, r++) for (let X = -((r * sw) / 3) % sw; X < W; X += sw) x.fillText(s, X, y);
+  x.fillStyle = '#b4b5b3'; x.fillRect(0, 0, W, H); const em = size(word, at(WIDE, 100)), px = Math.min(H * 0.085, (W * 0.93) / ((em.w * 2) / 100 + 1.3)), sw = (em.w * px) / 100, cap = (em.a * px) / 100; x.font = at(WIDE, px); x.fillStyle = '#a3a4a2';
+  const n = Math.floor((H * 0.93 - cap) / (px * 1.62)) + 1, y0 = (H - cap - (n - 1) * px * 1.62) / 2 + cap, mx = W * 0.035; // 낱말이 가장자리에서 잘리지 않게, 둘 · 하나 · 둘로 엇갈려 통째로만
+  for (let r = 0; r < n; r++) for (const X of r % 2 ? [(W - sw) / 2] : [mx, W - mx - sw]) x.fillText(word, X, y0 + r * px * 1.62);
   const g = x.getImageData(0, 0, W, H); for (let i = 0; i < g.data.length; i += 4) { const n = (Math.random() - 0.5) * 34 + (Math.random() > 0.985 ? 46 : 0); g.data[i] += n; g.data[i + 1] += n; g.data[i + 2] += n; } x.putImageData(g, 0, 0);
   x.globalCompositeOperation = 'destination-out'; const GX = 24, GY = 12, hit = new Set(), R = H * 0.115; let done = false, lx = 0, ly = 0;
   const clear = () => { if (done) return; done = true; onClear(); };
@@ -94,12 +98,12 @@ const ring = (n, a, b) => Array.from({ length: n * 2 }, (_, i) => { const r = i 
 export const burst = (p) => `<svg viewBox="-60 -60 120 120" aria-hidden="true" style="color:${lit(p)}"><circle r="59" fill="#fff"/><polygon points="${ring(26, 55, 47.5)}" fill="#111"/><g transform="scale(.82)">${MARK[p.id] || MARK.arctic}</g></svg>`;
 export function pill(p) {
   const t = p.polaroids.map((q) => q.name.toUpperCase()).join(' × '), m = size(t, at(WIDE, 30)), w = m.w + 62, bg = p.poster?.paper || p.color.sleeve, ink = p.poster?.ink || '#111';
-  return `<svg viewBox="0 0 ${w + 14} 76" aria-hidden="true"><rect width="${w + 14}" height="76" rx="38" fill="#fff"/><rect x="7" y="7" width="${w}" height="62" rx="31" fill="${bg}"/><rect x="13" y="13" width="${w - 12}" height="50" rx="25" fill="none" stroke="${ink}" stroke-width="2.4"/><text x="${7 + 31 + m.l}" y="${38 + m.a - m.h / 2}" fill="${ink}" style='font:${at(WIDE, 30)}'>${esc(t)}</text></svg>`;
+  return `<svg viewBox="0 0 ${w + 14} 76" aria-hidden="true"><rect width="${w + 14}" height="76" rx="38" fill="#fff"/><rect x="7" y="7" width="${w}" height="62" rx="31" fill="${bg}"/><rect x="13" y="13" width="${w - 12}" height="50" rx="25" fill="none" stroke="${ink}" stroke-width="2.4"/><text x="${7 + 31 + m.l}" y="${38 + m.a - m.h / 2}" fill="${ink}" ${keep(m)} style='font:${at(WIDE, 30)}'>${esc(t)}</text></svg>`;
 }
 // 첫 곡 제목을 두 줄로 쌓아 오려 낸 스티커(한자 넉 자는 두 자씩)
 export function logo(p) {
   const s = (p.tracks?.[0]?.title || p.end.name).toUpperCase(), han = /^[\u2e80-\u9fff]+$/.test(s), ln = han ? (s.length > 2 ? [s.slice(0, Math.ceil(s.length / 2)), s.slice(Math.ceil(s.length / 2))] : [s]) : s.split(' '), bg = p.color.vinyl, ink = lum(bg) > 120 ? '#111' : p.color.label;
-  let y = 0; const W = 300, row = []; for (const w of ln) { const m = size(w, FAT), k = W / m.w; y += m.a * k; row.push([m.l * k, y, k, w]); y += (m.h - m.a) * k + 9; }
-  const layer = (c, sw) => `<g fill="${c}"${sw ? ` stroke="${c}" stroke-linejoin="round"` : ''}>${row.map(([X, Y, k, w]) => `<text transform="translate(${X} ${Y}) scale(${k})"${sw ? ` stroke-width="${sw / k}"` : ''} style='font:${FAT}'>${esc(w)}</text>`).join('')}</g>`, H = y - 9;
+  let y = 0; const W = 300, row = []; for (const w of ln) { const m = size(w, FAT), k = W / m.w; y += m.a * k; row.push([m.l * k, y, k, w, m]); y += (m.h - m.a) * k + 9; }
+  const layer = (c, sw) => `<g fill="${c}"${sw ? ` stroke="${c}" stroke-linejoin="round"` : ''}>${row.map(([X, Y, k, w, m]) => `<text transform="translate(${X} ${Y}) scale(${k})"${sw ? ` stroke-width="${sw / k}"` : ''} ${keep(m)} style='font:${FAT}'>${esc(w)}</text>`).join('')}</g>`, H = y - 9;
   return { ratio: (H + 76) / (W + 76 + H * 0.16), svg: `<svg viewBox="${-38 - H * 0.16} -38 ${W + 76 + H * 0.16} ${H + 76}" aria-hidden="true"><g transform="skewX(-9)">${layer('#fff', 62)}${layer(bg, 38)}${layer(ink)}</g></svg>` };
 }
