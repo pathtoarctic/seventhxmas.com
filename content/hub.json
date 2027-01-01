@@ -516,7 +516,12 @@
         {
           "name": "澪標",
           "url": "https://xn--hg3b29p.com",
-          "image": "https://xn--hg3b29p.com/banner.gif"
+          "image": "https://xn--hg3b29p.com/banner.gif",
+          "except": [
+            "arctic",
+            "chronic",
+            "radio"
+          ]
         },
         {
           "name": "ever.fermata()",
@@ -561,7 +566,10 @@
         {
           "name": "Keep me Near",
           "url": "https://kitneil.tistory.com/",
-          "image": "media/banner/keep-me-near.jpg"
+          "image": "media/banner/keep-me-near.jpg",
+          "except": [
+            "chronic"
+          ]
         },
         {
           "name": "P2U",
@@ -597,6 +605,11 @@
           "name": "ANTIDOTE",
           "url": "https://vespa.naru.pub/",
           "image": "media/banner/myd4yyn1.webp"
+        },
+        {
+          "name": "NOAH",
+          "url": "https://노아.love",
+          "image": "https://club.purewith.me/banner/nxn.gif"
         }
       ]
     }

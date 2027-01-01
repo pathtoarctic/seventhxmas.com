@@ -214,7 +214,7 @@ const VIEW = {
   banner() {
     const B = R.D.banner, pic = (b) => { const s = pend[b.image]?.url || b.preview || b.image; return s ? `<img src="${esc(s)}" alt="" loading="lazy">` : ''; };
     const row = (L, l, mine) => byRow(l, (b, i) => `<li class="bn"><div class="th">${pic(b)}</div><div class="bf">${inp('이름', `${L}/${i}/name`)}${mine ? inp('괄호 이름', `${L}/${i}/ko`) : ''}${inp('주소', `${L}/${i}/url`, { ph: 'https://', mode: 'url' })}<div class="up">${inp('그림', `${L}/${i}/image`, { ph: 'https:// 또는 파일' })}<button type="button" class="btn line" data-up="${L}/${i}">파일</button></div></div>${ops(L, i, l.length, ['up', 'down', 'drop'])}</li>`);
-    return `${head('banner')}<h2 class="h2">내 홈</h2><ol class="rows">${row('D/banner/mine', B.mine, true)}</ol>${more('D/banner/mine', '내 홈 더하기')}<h2 class="h2">이웃 홈 ${B.neighbours.list.length}곳</h2><ol class="rows">${row('D/banner/neighbours/list', B.neighbours.list)}</ol>${more('D/banner/neighbours/list', '이웃 더하기')}
+    return `${head('banner')}<h2 class="h2">내 홈</h2><ol class="rows">${row('D/banner/mine', B.mine, true)}</ol>${more('D/banner/mine', '내 홈 더하기')}<h2 class="h2">이웃 홈 ${B.neighbours.list.length}곳</h2><p class="hint">여기에 올리거나 빼면 칠복, 양지, 쌍린, 디어 홈에도 저절로 똑같이 돼요.</p><ol class="rows">${row('D/banner/neighbours/list', B.neighbours.list)}</ol>${more('D/banner/neighbours/list', '이웃 더하기')}
       <section class="sub"><h2>이웃 칸 이름</h2><div class="two">${inp('영어', 'D/banner/neighbours/label')}${inp('괄호 뜻', 'D/banner/neighbours/ko')}</div></section>${menu('banner')}`;
   },
   music() {

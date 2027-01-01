@@ -22,7 +22,7 @@ https://seventhxmas.com/write.html 에서 인포, 리스트, 프롬프트, 앨�
 "chronic": { "name": "CHRONIC SUICIDE", "url": "https://...", "text": "글", "short": "한 줄" }
 ```
 
-**배너** (`banner`): 이웃 홈은 `neighbours.list` 맨 끝에 이렇게 더하면 돼요(이미지가 없으면 이름 글자만 나와요).
+**배너** (`banner`): 이웃 목록은 칠복(lucky), 양지(arctic), 쌍린(chronic), 디어(radio) 홈이 그대로 읽어 가요. 어떤 홈에만 안 걸려면 그 배너에 `"except": ["chronic"]`처럼 적어요. 이웃 홈은 `neighbours.list` 맨 끝에 이렇게 더하면 돼요(이미지가 없으면 이름 글자만 나와요).
 ```json
 { "name": "홈 이름", "url": "https://...", "image": "https://.../banner.gif" }
 ```
