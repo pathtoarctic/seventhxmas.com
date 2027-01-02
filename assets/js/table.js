@@ -1,8 +1,8 @@
 // 7의 카드점(#/cards): 이름 둘을 적고 깔린 카드에서 세 장을 고르면 지금까지 · 지금 · 앞으로를 7이 읽어 준다.
-// 어느 카드를 골라도 나오는 세 장은 이름으로 정해져 있다(fortune.js). 같은 페어로 또 오면 7이 말리고, 뽑아도 같은 패가 나온다.
+// 어느 카드를 골라도 나오는 세 장은 이름과 보는 사람으로 정해져 있다(fortune.js). 같은 페어로 또 오면 7이 말리고, 뽑아도 같은 패가 나온다.
 // 글은 전부 content/cards.json: [영어와 광둥어, 한국어] 짝. 이미 본 페어는 이 브라우저에만, 이름 대신 숫자로 바꿔서 기억한다.
-import { deal, fill, isOurs, nameOf, rank, suit } from './fortune.js';
-import { hangul } from './hangul.js';
+import { deal, fill, isOurs, nameOf, rank, suit } from './fortune.js?v=2';
+import { hangul } from './hangul.js?v=2';
 import { esc } from './text.js';
 import { hand, pack, unpack } from './save.js';
 
@@ -39,6 +39,8 @@ export function face(c) {
 const small = (c) => `<span class="tg ${red(c)}"><span aria-hidden="true">${face1(c)}</span><svg viewBox="-11 -11 22 22" aria-hidden="true">${PIP[suit(c)]}</svg></span>`;
 /* ── 이미 본 페어 ── */
 const BOX = 'hub-cards';
+// 이 브라우저만의 값. 누구인지는 모르고, 같은 페어라도 사람마다 패가 달라지게만 한다
+const ownId = (s) => { const id = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => n.toString(36)).join(''); let me = ''; try { me = localStorage.getItem(`${BOX}-me`) || ''; if (!me) localStorage.setItem(`${BOX}-me`, (me = s || id())); } catch { /* 저장을 막아 둔 브라우저 */ } return s || me || id(); };
 const seen = (key, add) => { let m = {}; try { m = JSON.parse(localStorage.getItem(BOX)) || {}; } catch { /* 못 읽으면 처음으로 */ } const n = m[key] || 0; if (add) { delete m[key]; m[key] = n + 1; const all = Object.entries(m).slice(-300); try { localStorage.setItem(BOX, JSON.stringify(Object.fromEntries(all))); } catch { /* 저장을 막아 둔 브라우저 */ } } return n; };
 
 // 말풍선: 원문, 아래 괄호로 한국어. 점 세 개는 7이 쓰는 중
@@ -55,7 +57,7 @@ export function mountTable(main) {
     <div class="tb-end"><div class="tb-say"><b>7</b><div class="bb">${BUB}</div></div><div class="tb-b"><button type="button" class="btn tb-p">Save ${ko('사진 저장')}</button><button type="button" class="btn line tb-x">Another pair ${ko('다른 페어')}</button></div></div>
     <div class="fan" role="group" aria-label="엎어 놓은 카드"></div></section>`;
   const $ = (s) => main.querySelector(s), all = (s) => [...main.querySelectorAll(s)], tb = $('.tb'), form = $('.tb-f'), fan = $('.fan'), slots = all('.tb-s'), notes = all('.tb-w'), box = $('.bb'), who = $('.tb-who');
-  let d = null, shot = null, count = 0, got = [], timers = [], skip = null, dead = false;
+  let d = null, me = ownId(), shot = null, count = 0, got = [], timers = [], skip = null, dead = false;
   const later = (f, ms) => { const t = setTimeout(f, ms); timers.push(t); return t; };
 
   /* 7의 말: 원문은 이름을 그대로 넣고(이름 안에서는 줄이 안 바뀐다), 한국어는 조사를 맞춘다 */
@@ -104,7 +106,7 @@ export function mountTable(main) {
     e.preventDefault(); if (!words) return; const a = form.a.value.trim(), b = form.b.value.trim();
     if (!a || !b) { const el = a ? form.b : form.a; if (a || b || document.activeElement?.tagName === 'BUTTON') say(words.lines.empty); el.focus({ preventScroll: true }); return; }
     if (isOurs(a, b, words.ours)) { const s = words.ours.say; document.activeElement?.blur?.(); tb.classList.add('drop'); say(s[seen('ours', true) % s.length], 900); return; } // 자기들 얘기라 카드를 치워 버린다
-    d = deal(a, b, hangul); count = seen(d.key); document.activeElement?.blur?.();
+    d = deal(a, b, hangul, me); if (me) { const old = deal(a, b, hangul); if (seen(old.key)) d = old; } count = seen(d.key); document.activeElement?.blur?.();
     $('.tb-n').textContent = `${a} × ${b}`; step('pick'); spread(); gate(true); up();
     say(count ? again(words.lines.warn) : words.lines.pick[0], 650); $('.tb-n').focus({ preventScroll: true });
   });
@@ -135,12 +137,12 @@ export function mountTable(main) {
     const gap = more ? 260 : 1100; [0, 1, 2].forEach((i) => later(() => open(i), 760 + i * gap)); later(end, 760 + 3 * gap + (more ? 350 : 0));
   }
   tb.addEventListener('click', (e) => { if (skip && !e.target.closest('button, a, input')) skip(); });
-  $('.tb-p').addEventListener('click', async (e) => { const b = e.currentTarget; if (!shot || b.disabled) return; b.disabled = true; try { const m = await import('./sheet.js?v=2'), s = shot, p = await m.sheet(s); await hand(new File([p], `${s.who.replace(/\s*×\s*/g, '_').replace(/[\\/:*?"<>|]/g, '').trim() || 'cards'}.png`, { type: 'image/png' }), `#/cards/${pack([d.A, d.B])}`); } finally { b.disabled = false; } });
+  $('.tb-p').addEventListener('click', async (e) => { const b = e.currentTarget; if (!shot || b.disabled) return; b.disabled = true; try { const m = await import('./sheet.js?v=2'), s = shot, p = await m.sheet(s); await hand(new File([p], `${s.who.replace(/\s*×\s*/g, '_').replace(/[\\/:*?"<>|]/g, '').trim() || 'cards'}.png`, { type: 'image/png' }), `#/cards/${pack([d.A, d.B, d.mine])}`); } finally { b.disabled = false; } });
   $('.tb-x').addEventListener('click', () => { start(); up(); form.a.focus({ preventScroll: true }); });
 
   // 앱 속 브라우저에서 크롬으로 넘어오면 주소에 담긴 이름으로 바로 카드를 깐다
   const sent = unpack(location.hash.split('/')[2] || ''), from = Array.isArray(sent) ? sent : null; if (location.hash.split('/')[2]) history.replaceState(null, '', '#/cards');
-  const carry = ([a, b]) => { form.a.value = String(a || '').slice(0, 16); form.b.value = String(b || '').slice(0, 16); form.requestSubmit(); [5, 2, 8].forEach((n, i) => later(() => fan.children[n]?.click(), 900 + i * 260)); };
+  const carry = ([a, b, m]) => { me = typeof m === 'string' ? m && ownId(m.slice(0, 24)) : me; form.a.value = String(a || '').slice(0, 16); form.b.value = String(b || '').slice(0, 16); form.requestSubmit(); [5, 2, 8].forEach((n, i) => later(() => fan.children[n]?.click(), 900 + i * 260)); };
   step('name'); spread(); gate(false);
   (async () => { try { words ||= await (await fetch('content/cards.json', { cache: 'no-cache' })).json(); } catch { words = null; } if (words) { await han; await Promise.race([document.fonts?.load('500 20px "Noto Sans HK"', words.lines.hello[0]).catch(() => {}), new Promise((ok) => setTimeout(ok, 1200))]); } if (dead || tb.dataset.step !== 'name') return; // 첫마디는 글꼴이 온 다음에 띄운다
     if (words) { if (box.classList.contains('dots')) say(words.lines.hello, 300); if (from) carry(from); } else { box.classList.remove('dots'); box.querySelector('.ko').textContent = 'content/cards.json을 읽지 못했어요.'; } })();

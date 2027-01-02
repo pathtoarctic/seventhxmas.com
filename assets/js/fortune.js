@@ -1,4 +1,4 @@
-// 카드점의 속: 이름 두 개 → 늘 같은 카드 세 장, 세 장의 족보, 이름 뒤에 붙는 조사. 화면은 table.js, 글은 content/cards.json.
+// 카드점의 속: 이름 두 개와 보는 사람 → 카드 세 장, 세 장의 족보, 이름 뒤에 붙는 조사. 화면은 table.js, 글은 content/cards.json.
 // 글을 쓸 때 이름은 {A} {B}, 조사는 받침 있는 쪽으로 적는다: {A}은 {A}이 {A}을 {A}과 {A}아 {A}이랑 {A}으로 → 이름에 맞게 저절로 바뀐다.
 
 export const SUITS = ['H', 'D', 'C', 'S'];
@@ -20,12 +20,13 @@ const dice = (n) => () => { n = (n + 0x6d2b79f5) | 0; let t = Math.imul(n ^ (n >
 
 // 이름을 적은 순서가 바뀌어도 같은 페어다. key는 이미 본 페어인지 알아볼 때 쓴다(이름은 남기지 않는다)
 // read: 이름을 한글로 읽는 함수. erica와 에리카를 같은 이름으로 본다
-export function deal(a, b, read = String) {
+// mine: 보는 사람마다 다른 값. 같은 페어라도 사람마다 패가 다르고, 한 사람이 다시 보면 늘 같다
+export function deal(a, b, read = String, mine = '') {
   const two = [a, b].map((s) => ({ name: String(s).trim(), k: plain(read(String(s).trim())) })).sort((x, y) => (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
-  const [h1, h2] = hash(two.map((x) => x.k).join('\u0000')), roll = dice(h1);
+  const [h1, h2] = hash([...two.map((x) => x.k), ...(mine ? [mine] : [])].join('\u0000')), roll = dice(h1);
   if (roll() < 0.5) two.reverse();
   const left = [...DECK], cards = Array.from({ length: 3 }, () => left.splice(Math.floor(roll() * left.length), 1)[0]);
-  return { A: two[0].name, B: two[1].name, cards, end: handOf(cards), luck: roll(), key: h1.toString(36) + h2.toString(36) };
+  return { A: two[0].name, B: two[1].name, cards, end: handOf(cards), luck: roll(), key: h1.toString(36) + h2.toString(36), mine };
 }
 
 // 7이 점을 안 봐 주는 페어인지(cards.json의 ours). 순서는 상관없고, 문장 부호도 빼고 본다
