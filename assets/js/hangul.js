@@ -1,8 +1,9 @@
 // 영어로 적은 이름을 한글로 읽는다(카드점의 한국어 병기에 쓴다). 아는 이름은 목록에서 찾고, 없으면 적힌 철자대로 읽는다.
 // 읽는 법이 마음에 안 들면 아래 목록에 '철자 한글'로 한 쌍 더 적으면 된다.
-import { nation, foreign, compound } from './reading.js?v=1';
+import { nation, foreign, compound, listed } from './reading.js?v=2';
+import { WORDS } from './words.js?v=1';
 const KNOWN = Object.fromEntries(`
-aaron 아론 adipocere 애디포시어 justice 저스티스 abel 아벨 abigail 아비게일 ada 에이다 adam 아담 adel 아델 adela 아델라 adelaide 애들레이드 adele 아델 adeline 아델린 aden 에이든 adonis 아도니스 adrian 아드리안 adrienne 에이드리언 agatha 아가사 agnes 아그네스 aidan 에이든 aiden 에이든 aileen 에일린 aimee 에이미 aisha 아이샤 alan 앨런 alaric 알라릭 albert 알베르트 alec 알렉 alex 알렉스 alexa 알렉사 alexander 알렉산더 alexandra 알렉산드라 alexei 알렉세이 alexis 알렉시스 alfred 알프레드 ali 알리 alice 앨리스 alicia 알리시아 alina 알리나 alisa 알리사 alison 앨리슨 allen 앨런 alma 알마 alistair 알리스테어 alastair 알라스테어 alvin 앨빈 alyssa 알리사 amanda 아만다 amber 앰버 amelia 아멜리아 amelie 아멜리 amy 에이미 ana 아나 anastasia 아나스타샤 andre 안드레 andrea 안드레아 andrei 안드레이 andrew 앤드루 angel 엔젤 angela 안젤라 angelica 안젤리카 angelina 안젤리나 angie 앤지 anita 아니타 ann 앤 anna 안나 annabel 애너벨 anne 앤 annette 아네트 annie 애니 anthony 앤서니 antoine 앙투안 anton 안톤 antonio 안토니오 anya 아냐 apollo 아폴로 april 에이프릴 archer 아처 archie 아치 aria 아리아 ariadne 아리아드네 arian 아리안 ariel 아리엘 aries 에리즈 arnold 아널드 arthur 아서 arwen 아르웬 ash 애쉬 asher 애셔 ashley 애슐리 asher 애셔 astrid 아스트리드 athena 아테나 aubrey 오브리 audrey 오드리 august 어거스트 augustine 어거스틴 aurora 오로라 austin 오스틴 autumn 어텀 ava 에이바 avery 에이버리 axel 악셀 aurelia 아우렐리아 aurelius 아우렐리우스 axion 악시온 ace 에이스 aeon 이온 azure 애저 and 앤드 azazel 아자젤
+aaron 아론 adipocere 애디포시어 justice 저스티스 sanders 샌더스 peters 피터스 bates 베이츠 yates 예이츠 drummond 드러먼드 dustin 더스틴 pearson 피어슨 hearst 허스트 xiao 샤오 zhang 장 jihoo 지후 gawain 가웨인 yorke 요크 abel 아벨 abigail 아비게일 ada 에이다 adam 아담 adel 아델 adela 아델라 adelaide 애들레이드 adele 아델 adeline 아델린 aden 에이든 adonis 아도니스 adrian 아드리안 adrienne 에이드리언 agatha 아가사 agnes 아그네스 aidan 에이든 aiden 에이든 aileen 에일린 aimee 에이미 aisha 아이샤 alan 앨런 alaric 알라릭 albert 알베르트 alec 알렉 alex 알렉스 alexa 알렉사 alexander 알렉산더 alexandra 알렉산드라 alexei 알렉세이 alexis 알렉시스 alfred 알프레드 ali 알리 alice 앨리스 alicia 알리시아 alina 알리나 alisa 알리사 alison 앨리슨 allen 앨런 alma 알마 alistair 알리스테어 alastair 알라스테어 alvin 앨빈 alyssa 알리사 amanda 아만다 amber 앰버 amelia 아멜리아 amelie 아멜리 amy 에이미 ana 아나 anastasia 아나스타샤 andre 안드레 andrea 안드레아 andrei 안드레이 andrew 앤드루 angel 엔젤 angela 안젤라 angelica 안젤리카 angelina 안젤리나 angie 앤지 anita 아니타 ann 앤 anna 안나 annabel 애너벨 anne 앤 annette 아네트 annie 애니 anthony 앤서니 antoine 앙투안 anton 안톤 antonio 안토니오 anya 아냐 apollo 아폴로 april 에이프릴 archer 아처 archie 아치 aria 아리아 ariadne 아리아드네 arian 아리안 ariel 아리엘 aries 에리즈 arnold 아널드 arthur 아서 arwen 아르웬 ash 애쉬 asher 애셔 ashley 애슐리 asher 애셔 astrid 아스트리드 athena 아테나 aubrey 오브리 audrey 오드리 august 어거스트 augustine 어거스틴 aurora 오로라 austin 오스틴 autumn 어텀 ava 에이바 avery 에이버리 axel 악셀 aurelia 아우렐리아 aurelius 아우렐리우스 axion 악시온 ace 에이스 aeon 이온 azure 애저 and 앤드 azazel 아자젤
 baby 베이비 bear 베어 brielle 브리엘 bryce 브라이스 bunny 버니 butterfly 버터플라이 bjorn 비요른 bailey 베일리 barbara 바바라 barnaby 바나비 basil 바질 beatrice 베아트리체 beatrix 베아트릭스 becky 베키 bella 벨라 belle 벨 ben 벤 benedict 베네딕트 benjamin 벤자민 bennett 베넷 bernard 버나드 beth 베스 betty 베티 bianca 비앙카 bill 빌 billy 빌리 blair 블레어 blake 블레이크 blanche 블랑슈 blue 블루 bob 밥 bonnie 보니 boris 보리스 brad 브래드 brandon 브랜든 brenda 브렌다 brian 브라이언 bridget 브리짓 brooke 브룩 bruce 브루스 bruno 브루노 bryan 브라이언 byron 바이런
 callum 칼럼 cat 캣 cillian 킬리언 cobra 코브라 cole 콜 caesar 카이사르 cain 카인 caleb 케일럽 calvin 캘빈 cameron 캐머런 camilla 카밀라 camille 카미유 candy 캔디 carl 칼 carla 칼라 carlos 카를로스 carmen 카르멘 carol 캐롤 caroline 캐롤라인 carrie 캐리 carter 카터 casey 케이시 caspian 카스피안 casper 캐스퍼 cassandra 카산드라 cassian 카시안 cassie 캐시 castiel 카스티엘 catherine 캐서린 cathy 캐시 cecil 세실 cecilia 세실리아 cecile 세실 cedric 세드릭 celeste 셀레스트 celestine 셀레스틴 celia 셀리아 celine 셀린 chan 찬 chad 채드 charles 찰스 charlie 찰리 charlotte 샬럿 chase 체이스 chelsea 첼시 cherry 체리 cheryl 셰릴 chester 체스터 chloe 클로이 chris 크리스 christian 크리스천 christina 크리스티나 christine 크리스틴 christopher 크리스토퍼 cinderella 신데렐라 cindy 신디 circe 키르케 citadel 시타델 claire 클레어 clara 클라라 clarence 클래런스 clarissa 클라리사 claude 클로드 claudia 클라우디아 cleo 클레오 cliff 클리프 clover 클로버 clyde 클라이드 cody 코디 colin 콜린 connor 코너 constantine 콘스탄틴 cora 코라 corbin 코빈 cordelia 코델리아 cornelia 코넬리아 craig 크레이그 crow 크로우 crystal 크리스탈 cynthia 신시아 cyril 시릴 cyrus 사이러스
 de 드 declan 데클런 dex 덱스 diamond 다이아몬드 doctor 닥터 dog 도그 dorothea 도로테아 dr 닥터 daisy 데이지 dahlia 달리아 damian 데미안 damien 데미안 damon 데이먼 dan 댄 dana 다나 daniel 다니엘 daniela 다니엘라 danny 대니 dante 단테 daphne 다프네 darcy 다시 darius 다리우스 darren 대런 dave 데이브 david 데이비드 dawn 던 dean 딘 deborah 데보라 deimos 데이모스 delilah 델릴라 delta 델타 demian 데미안 denis 데니스 dennis 데니스 derek 데릭 desmond 데스먼드 diana 다이애나 diane 다이앤 dia 디아 diego 디에고 dimitri 드미트리 dion 디온 dior 디올 dmitri 드미트리 dolores 돌로레스 dominic 도미닉 donald 도널드 donna 도나 dora 도라 dorian 도리안 doris 도리스 dorothy 도로시 douglas 더글러스 dove 도브 drake 드레이크 drew 드류 duke 듀크 duncan 덩컨 dylan 딜런
@@ -71,7 +72,7 @@ function spelled(word) {
     if (c === 'n' && next?.[1] === 'g' && !(after?.[0] === 'v')) { if (shut('ㅇ')) { i += 1; continue; } }
     if (c === 'n' && /^[gk]$/.test(next?.[1] || '') && !jp && shut('ㅇ')) continue;
     if (c === 'n' && shut('ㄴ')) continue; if (c === 'm' && shut('ㅁ')) continue; if (c === 'l' && shut('ㄹ')) continue;
-    if (c === 'r') { const v = last()?.[1]; if (!v) { out.push(['ㄹ', 'ㅡ', ' ']); continue; } if (v === 'ㅔ' && (!next || unit.length > 3)) { last()[1] = 'ㅓ'; last()[3] = 1; continue; } if (v === 'ㅗ' && next) { last()[3] = 1; continue; } if (v === 'ㅏ' && next && /[lkt]/.test(next[1])) { last()[3] = 1; continue; } out.push(['ㄹ', 'ㅡ', ' ']); continue; }
+    if (c === 'r') { const v = last()?.[1]; if (!v) { out.push(['ㄹ', 'ㅡ', ' ']); continue; } if (v === 'ㅔ' && (!next || unit.length > 3)) { last()[1] = 'ㅓ'; last()[3] = 1; continue; } if (v === 'ㅗ' && next) { last()[3] = 1; continue; } if (v === 'ㅏ' && next && /[lkt]/.test(next[1])) { last()[3] = 1; continue; } out.push(['ㄹ', 'ㅡ', ' ', 1]); continue; }
     if (!next && /[ptk]/.test(c) && out.length && shut({ p: 'ㅂ', t: 'ㅅ', k: 'ㄱ' }[c])) continue;
     if (next && /[pk]/.test(c) && /[tsSC]/.test(next[1]) && shut({ p: 'ㅂ', k: 'ㄱ' }[c])) continue;
     out.push([ON[c], c === 'S' && !out.length ? 'ㅠ' : /[CSj]/.test(c) ? 'ㅣ' : 'ㅡ', ' ', 1]); // 끼워 넣은 '으'에는 ㄹ 말고 받침을 달지 않는다
@@ -81,16 +82,27 @@ function spelled(word) {
 
 // 이름 전체를 보고 나라를 먼저 정한 뒤(reading.js) 한 낱말씩 읽는다
 const cache = {};
-function word(w, land) {
-  const k = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), id = `${land || ''} ${w.normalize('NFC').toLowerCase()}`; if (cache[id]) return cache[id];
-  if (/^[a-z]$/.test(k) || (/^[A-Z]{2,}$/.test(w) && !KNOWN[k] && (w.length < 4 || !/[AEIOUY]/.test(w))) || (!/[aeiouy]/.test(k) && !KNOWN[k])) return w; // 머리글자(J, JH, LK)는 그대로
-  const s = foreign(w, land, KNOWN) || korean(k) || compound(k, KNOWN) || spelled(k); return (cache[id] = /^[가-힣]+$/.test(s) ? s : w);
+// 영어 낱말로 지은 이름: 목록에 있거나(chaos), 낱말 둘을 붙였거나(deathstar), 여럿을 뜻하는 s가 붙은 것(guardians)
+const PART = /^(?:sun|sea|war|god|gun|owl|sky|ice|day)$/; // 짧은 낱말은 이것만 붙은 것으로 본다(이름을 잘못 자르지 않게)
+function plain(k, land) {
+  if (listed(k, land)) return null; if (WORDS[k]) return WORDS[k]; if (KNOWN[k] || listed(k)) return null;
+  for (let i = 3; i <= k.length - 3; i++) { const a = k.slice(0, i), b = k.slice(i); if (WORDS[a] && WORDS[b] && (i > 3 || PART.test(a)) && (b.length > 3 || PART.test(b)) && (i > 3 || b.length > 3)) return WORDS[a] + WORDS[b]; }
+  // 여럿을 뜻하는 s: hearts 하츠, rabbits 래비츠, roses 로지즈, foxes 폭시즈, ladies 레이디즈
+  if (k.length < 4 || !/[^s]s$/.test(k)) return null; const one = WORDS[k.slice(0, -1)] || (/(?:x|ch|sh|ss|z)es$/.test(k) && WORDS[k.slice(0, -2)]) || (k.endsWith('ies') && WORDS[k.slice(0, -3) + 'y']); if (!one) return null;
+  const end = one.at(-1), n = end.charCodeAt(0) - 0xac00; if (/te?s$/.test(k)) { if (end === '트') return one.slice(0, -1) + '츠'; if (n % 28 === 19) return one.slice(0, -1) + String.fromCharCode(0xac00 + n - 19) + '츠'; }
+  if (/de?s$/.test(k) && end === '드') return one.slice(0, -1) + '즈'; // diamonds 다이아몬즈
+  return /[sxzcg]es$/.test(k) && /[스즈]/.test(end) ? one.slice(0, -1) + (end === '스' ? '시즈' : '지즈') : one + (/(?:[pkf]|th)e?s$/.test(k) ? '스' : '즈');
+}
+function word(w, land, solo) {
+  const k = w.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), id = `${land || ''}${solo ? '1' : ''} ${w.normalize('NFC').toLowerCase()}`; if (cache[id]) return cache[id];
+  if (/^[a-z]$/.test(k) || (/^[A-Z]{2,}$/.test(w) && !KNOWN[k] && !WORDS[k] && (w.length < 4 || !/[AEIOUY]/.test(w))) || (!/[aeiouy]/.test(k) && !KNOWN[k] && !WORDS[k])) return w; // 머리글자(J, JH, LK)는 그대로
+  const s = (/^[a-z]+$/i.test(w) && plain(k, solo ? null : land)) || foreign(w, land, KNOWN) || korean(k) || compound(k, KNOWN) || spelled(k); return (cache[id] = /^[가-힣]+$/.test(s) ? s : w);
 }
 const LATIN = /[A-Za-z\u00c0-\u024f]+/g, lead = (c, r) => { const n = r.charCodeAt(0) - 0xac00; return Math.floor(n / 588) === 11 ? String.fromCharCode(r.charCodeAt(0) + (CHO.indexOf(c) - 11) * 588) + r.slice(1) : null; };
 // 영어가 든 이름만 바꾼다. 띄어쓰기, 줄표, 숫자는 그대로: TAIPAN-6 → 타이판-6
 export function hangul(name) {
-  const s = String(name ?? ''), land = nation(s.match(LATIN) || [], KNOWN);
-  return s.replace(/\bO['’](?=[A-Za-z])/g, '오')
+  const s = String(name ?? ''), all = s.match(LATIN) || [], solo = all.length === 1, land = nation(solo ? all : all.filter((w) => !WORDS[w.toLowerCase()] || KNOWN[w.toLowerCase()] || listed(w.toLowerCase())), KNOWN);
+  return s.replace(/\b(mrs?|dr)\.(?=\s)/gi, '$1').replace(/\bO['’](?=[A-Za-z])/g, '오')
     .replace(/\b(d|l|dell|dall)['’]([A-Za-z\u00c0-\u024f]+)/gi, (m, a, w) => { const r = word(w, land); if (!/^[가-힣]/.test(r)) return m; const d = a[0].toLowerCase() === 'd', c = a.length > 1 ? (d && a[1].toLowerCase() === 'e' ? '델' : '달') : ''; return c ? c + (lead('ㄹ', r) || r) : lead(d ? 'ㄷ' : 'ㄹ', r) || (d ? '드' : '르') + r; }) // d'Artagnan 다르타냥
-    .replace(LATIN, (w) => word(w, land));
+    .replace(LATIN, (w) => (/^man$/i.test(w) && !all.some((x) => x !== w && WORDS[x.toLowerCase()]) ? '만' : word(w, land, solo))); // Iron Man은 맨, Min-man은 만
 }

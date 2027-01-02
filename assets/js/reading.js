@@ -138,3 +138,6 @@ export function foreign(w, land, known) {
   if (land && !(land !== 'DE' && /[wk]|sh|ng$|ee|oo/.test(k))) return byRule(w, land);
   return null;
 }
+
+// 나라별 이름 목록에 있는가. land를 주면 그 나라 목록만, 안 주면 모든 나라와 영어 이름까지 본다
+export const listed = (k, land) => (land === undefined ? !!GB[k] || LANDS.some((n) => LIST[n][k]) : !!land && !!LIST[land][k]);

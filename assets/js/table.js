@@ -2,7 +2,7 @@
 // 어느 카드를 골라도 나오는 세 장은 이름과 보는 사람으로 정해져 있다(fortune.js). 같은 페어로 또 오면 7이 말리고, 뽑아도 같은 패가 나온다.
 // 글은 전부 content/cards.json: [영어와 광둥어, 한국어] 짝. 이미 본 페어는 이 브라우저에만, 이름 대신 숫자로 바꿔서 기억한다.
 import { deal, fill, isOurs, nameOf, rank, suit } from './fortune.js?v=2';
-import { hangul } from './hangul.js?v=4';
+import { hangul } from './hangul.js?v=5';
 import { esc } from './text.js';
 import { hand, pack, unpack } from './save.js';
 
