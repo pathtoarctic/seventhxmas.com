@@ -1,7 +1,7 @@
 // 2인조 꾸미기(#/duo): 동물 두 마리의 귀·털·눈·점과 흉터·장식·옷·악기를 골라 꾸민다. 양지 앨범의 스티커를 누르면 온다.
 // 이름을 적으면 그 이름의 모습이 나오고(같은 이름이면 늘 같은 모습), 한 번이라도 손대면 그때부터는 이름만 바뀐다.
 // 동물은 pals.js, 그리기는 mesh.js. 꾸민 것은 이 브라우저에만 기억한다.
-import { INK, PICK, START, bones, build, darkAt, lockOf, moleOf } from './pals.js?v=2';
+import { INK, PICK, START, bones, build, darkAt, lockOf, moleOf } from './pals.js?v=3';
 import { Painter } from './mesh.js';
 import { hand, pack, unpack } from './save.js';
 import { esc } from './text.js';
@@ -55,7 +55,7 @@ export const fromName = (n, i, other) => { const k = plain(n), us = OURS.findInd
 
 /* ── 기억 ── */
 const sane = (L, i) => { const o = { ...START[i] }; for (const k of Object.keys(o)) { const v = L?.[k]; if (k === 'marks') o.marks = Array.isArray(v) ? v.filter((m) => nameFor('marks', m)).slice(-MOST) : o.marks; else if (PICK[k]) { if (nameFor(k, v)) o[k] = v; } else if (/^#[0-9a-f]{6}$/i.test(v) || (['eye2', 'mole', 'lockC', 'lens2'].includes(k) && v === '')) o[k] = v; } return o; };
-const recall = () => { let m = {}; try { m = JSON.parse(localStorage.getItem(BOX)) || {}; } catch { /* 못 읽으면 처음으로 */ } return { name: [0, 1].map((i) => String(m.name?.[i] || '').slice(0, 16)), look: [0, 1].map((i) => sane(m.look?.[i], i)), mine: [0, 1].map((i) => !!m.mine?.[i]), low: !!m.low, bare: !!m.bare, plain: !!m.plain }; }; // low 저화질, bare 배경 투명, plain 아래 출처 빼기
+const recall = () => { let m = {}; try { m = JSON.parse(localStorage.getItem(BOX)) || {}; } catch { /* 못 읽으면 처음으로 */ } return { name: [0, 1].map((i) => String(m.name?.[i] || '').slice(0, 16)), look: [0, 1].map((i) => (!m.mine?.[i] && (!plain(m.name?.[i] || '') || OURS.some((o) => o.includes(plain(m.name[i])))) ? fromName(m.name?.[i] || '', i) : sane(m.look?.[i], i))) /* 손대지 않은 시작 모습은 기억해 둔 것 말고 늘 지금의 START로 */, mine: [0, 1].map((i) => !!m.mine?.[i]), low: m.low ?? true /* 처음에는 저화질로 시작 */, bare: !!m.bare, plain: !!m.plain }; }; // low 저화질, bare 배경 투명, plain 아래 출처 빼기
 
 export function mountDuo(main) {
   const sent = location.hash.split('/')[2]; if (sent) { const m = unpack(sent); history.replaceState(null, '', '#/duo'); if (m) try { localStorage.setItem(BOX, JSON.stringify(m)); } catch { /* 저장을 막아 둔 브라우저 */ } } // 앱 속 브라우저에서 크롬으로 넘어오면 꾸미던 그대로 잇는다

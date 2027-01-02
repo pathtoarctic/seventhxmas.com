@@ -27,8 +27,8 @@ export const INK = {
   rim: ['#1f1d21', '#f4f1ee', '#b9b8be', '#d9203b', '#8f2433', '#e88fa7', '#e0762f', '#e5c33f', '#2f8f57', '#55603a', '#2b4a84', '#8db4dc', '#7c5bb0', '#7a5238'],
 };
 export const START = [
-  { ears: 'wolf', fur: '#37343a', fur2: '#f1edef', pat: 'solid', eyes: 'sleepy', eye: '#7db4d8', eye2: '', brow: 'cock', mouth: 'fang', marks: [], mole: '', glass: 'none', glassC: '#1f1d21', lens2: '', rim: '#b9b8be', lip: 'none', lipC: '#d9203b', lock: 'lock', lockC: '', hat: 'santa', hatC: '#d9203b', neck: 'chain', neckC: '#8f8d93', wear: 'tee', cloth: '#1f1d21', tool: 'drums', tone: '#d9203b' },
-  { ears: 'shiba', fur: '#37343a', fur2: '#f1edef', pat: 'shiba', eyes: 'round', eye: '#c62a38', eye2: '', brow: 'none', mouth: 'cat', marks: ['blush'], mole: '', glass: 'none', glassC: '#1f1d21', lens2: '', rim: '#b9b8be', lip: 'none', lipC: '#d9203b', lock: 'none', lockC: '', hat: 'bow', hatC: '#d9203b', neck: 'none', neckC: '#d9203b', wear: 'rider', cloth: '#1f1d21', tool: 'guitar', tone: '#8f2433' },
+  { ears: 'wolf', fur: '#37343a', fur2: '#f1edef', pat: 'mask', eyes: 'sleepy', eye: '#5b3a29', eye2: '', brow: 'cock', mouth: 'cat', marks: ['blush'], mole: '', glass: 'none', glassC: '#1f1d21', lens2: '', rim: '#b9b8be', lip: 'none', lipC: '#d9203b', lock: 'lock', lockC: '', hat: 'santa', hatC: '#d9203b', neck: 'chain', neckC: '#8f8d93', wear: 'rider', cloth: '#1f1d21', tool: 'drums', tone: '#d9203b' },
+  { ears: 'shiba', fur: '#37343a', fur2: '#f1edef', pat: 'shiba', eyes: 'round', eye: '#c62a38', eye2: '', brow: 'none', mouth: 'cat', marks: ['blush'], mole: '', glass: 'none', glassC: '#1f1d21', lens2: '', rim: '#b9b8be', lip: 'none', lipC: '#d9203b', lock: 'none', lockC: '', hat: 'pins', hatC: '#e88fa7', neck: 'scarf', neckC: '#d9203b', wear: 'knit', cloth: '#f4f1ee', tool: 'guitar', tone: '#8f2433' },
 ];
 
 /* ── 머리 모양: [높이, 반너비, 반두께] ── */
