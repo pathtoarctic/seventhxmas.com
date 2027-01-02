@@ -4,6 +4,7 @@
 import { deal, fill, isOurs, nameOf, rank, suit } from './fortune.js';
 import { hangul } from './hangul.js';
 import { esc } from './text.js';
+import { hand, pack, unpack } from './save.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), ko = (s) => `<small lang="ko">(${s})</small>`;
 const SPOTS = [['past', 'Until now', '지금까지'], ['now', 'Now', '지금'], ['next', 'From here', '앞으로']];
@@ -125,7 +126,7 @@ export function mountTable(main) {
     const list = words.ends[d.end], close = list[Math.floor(d.luck * list.length)]; put($('.tb-end'), close);
     // 마지막 말이 들어갈 만큼 말풍선 자리를 미리 비워 두면 카드가 밀리지 않는다
     const bye = more ? again(words.lines.told) : words.lines.bye, room = box.parentElement;
-    const flat = ([o, k]) => [o.replace(/\{([AB])\}/g, (m, n) => d[n].replace(/ /g, '\u00a0')), kor(k)]; shot = { who: $('.tb-n').textContent, say: flat(bye), spots: SPOTS.map(([id, en, k], i) => ({ en, ko: k, card: cards[i], say: flat(words.cards[cards[i]][id]) })), end: flat(close), art: { PIP, PLACE, face1 } }; import('./sheet.js').catch(() => {}); // 사진에 그릴 것
+    const flat = ([o, k]) => [o.replace(/\{([AB])\}/g, (m, n) => d[n].replace(/ /g, '\u00a0')), kor(k)]; shot = { who: $('.tb-n').textContent, say: flat(bye), spots: SPOTS.map(([id, en, k], i) => ({ en, ko: k, card: cards[i], say: flat(words.cards[cards[i]][id]) })), end: flat(close), art: { PIP, PLACE, face1 } }; import('./sheet.js?v=2').catch(() => {}); // 사진에 그릴 것
     step('read'); box.classList.remove('dots'); put(box, bye); hug(); room.style.minHeight = ''; room.style.minHeight = `${room.offsetHeight}px`; up(); say(words.lines.look);
     if (!calm.matches) el.forEach((c, i) => { const [x, y, w] = at(c), [a, b, v] = was[i]; c.animate([{ translate: `${a - x}px ${b - y}px`, scale: v / w, rotate: `${lean[i]}rad` }, { translate: '0 0', scale: 1, rotate: '0rad' }], { duration: 620, easing: 'cubic-bezier(.3,.7,.15,1)' }); });
     const open = (i) => { el[i].classList.add('up'); notes[i].classList.add('on'); };
@@ -134,11 +135,14 @@ export function mountTable(main) {
     const gap = more ? 260 : 1100; [0, 1, 2].forEach((i) => later(() => open(i), 760 + i * gap)); later(end, 760 + 3 * gap + (more ? 350 : 0));
   }
   tb.addEventListener('click', (e) => { if (skip && !e.target.closest('button, a, input')) skip(); });
-  $('.tb-p').addEventListener('click', async (e) => { const b = e.currentTarget; if (!shot || b.disabled) return; b.disabled = true; try { const m = await import('./sheet.js'), s = shot, p = await m.sheet(s); await m.hand(new File([p], `${s.who.replace(/\s*×\s*/g, '_').replace(/[\\/:*?"<>|]/g, '').trim() || 'cards'}.png`, { type: 'image/png' })); } finally { b.disabled = false; } });
+  $('.tb-p').addEventListener('click', async (e) => { const b = e.currentTarget; if (!shot || b.disabled) return; b.disabled = true; try { const m = await import('./sheet.js?v=2'), s = shot, p = await m.sheet(s); await hand(new File([p], `${s.who.replace(/\s*×\s*/g, '_').replace(/[\\/:*?"<>|]/g, '').trim() || 'cards'}.png`, { type: 'image/png' }), `#/cards/${pack([d.A, d.B])}`); } finally { b.disabled = false; } });
   $('.tb-x').addEventListener('click', () => { start(); up(); form.a.focus({ preventScroll: true }); });
 
+  // 앱 속 브라우저에서 크롬으로 넘어오면 주소에 담긴 이름으로 바로 카드를 깐다
+  const sent = unpack(location.hash.split('/')[2] || ''), from = Array.isArray(sent) ? sent : null; if (location.hash.split('/')[2]) history.replaceState(null, '', '#/cards');
+  const carry = ([a, b]) => { form.a.value = String(a || '').slice(0, 16); form.b.value = String(b || '').slice(0, 16); form.requestSubmit(); [5, 2, 8].forEach((n, i) => later(() => fan.children[n]?.click(), 900 + i * 260)); };
   step('name'); spread(); gate(false);
   (async () => { try { words ||= await (await fetch('content/cards.json', { cache: 'no-cache' })).json(); } catch { words = null; } if (words) { await han; await Promise.race([document.fonts?.load('500 20px "Noto Sans HK"', words.lines.hello[0]).catch(() => {}), new Promise((ok) => setTimeout(ok, 1200))]); } if (dead || tb.dataset.step !== 'name') return; // 첫마디는 글꼴이 온 다음에 띄운다
-    if (words) { if (box.classList.contains('dots')) say(words.lines.hello, 300); } else { box.classList.remove('dots'); box.querySelector('.ko').textContent = 'content/cards.json을 읽지 못했어요.'; } })();
+    if (words) { if (box.classList.contains('dots')) say(words.lines.hello, 300); if (from) carry(from); } else { box.classList.remove('dots'); box.querySelector('.ko').textContent = 'content/cards.json을 읽지 못했어요.'; } })();
   return { stop() { dead = true; timers.forEach(clearTimeout); look.disconnect(); document.fonts?.removeEventListener('loadingdone', hug); } };
 }

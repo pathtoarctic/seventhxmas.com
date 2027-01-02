@@ -69,9 +69,3 @@ export async function sheet({ who, say, spots, end, art }) {
   seven(y5, 52, last);
   return new Promise((ok) => { cv.toBlob(ok, 'image/png'); });
 }
-
-// 폰은 공유 창(사진에 저장), 컴퓨터는 바로 내려받기
-export async function hand(file) {
-  if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (x) { if (x.name === 'AbortError') return; } }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-}

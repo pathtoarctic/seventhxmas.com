@@ -43,7 +43,7 @@
 @media (prefers-reduced-motion: reduce) { .bst { animation: none; } .bst svg, .cd, .fan, .fc-b span, .tb-w.on, .tb-end { transition: none !important; } .tb-w.on .bb, .ms-d i { animation: none !important; } }
 
 @media (max-width: 699px) {
-  .bst { left: -11px; top: -24px; width: 90px; } .item .pic > .bst { left: 8px; top: 8px; width: 118px; }
+  .bst { left: -10px; top: -21px; width: 82px; } .item .pic > .bst { left: 8px; top: 8px; width: 118px; }
   .tb { --w: min(44vw, 24svh); min-height: calc(100svh - 126px); } .tb-t { padding: 9px 0 12px; } .tb-say { gap: 16px; } .tb-say > b { font-size: 34px; padding-top: 11px; } .tb-say .bb { border-radius: 20px; padding: 13px 17px 14px; } .tb-say .bb::before { left: -9px; width: 11px; height: 18px; top: 20px; } .tb-say .og { font-size: 21px; line-height: 1.34; } .tb-say .ko { font-size: 14.5px; }
   .tb-f { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; margin-top: 16px; } .tb-f .btn { grid-column: 1 / -1; width: 100%; margin-top: 6px; } .tb-n { margin-bottom: 12px; padding: 9px 17px 10px; font-size: 18px; }
   [data-step=read] { --t: 46vw; } .tb-row { gap: 0 8px; margin-top: 16px; } .tb-row article { display: contents; } .tb-s { grid-row: 1; } .cd { --w: 25vw; } .tb-w { grid-column: 1 / -1; padding: 0 0 10px; } .tb-w h3 { padding: 12px 0 9px; } .tb-w .og { font-size: 17.5px; } .bb .ko { font-size: 14.5px; }

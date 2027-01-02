@@ -3,6 +3,7 @@
 // 동물은 pals.js, 그리기는 mesh.js. 꾸민 것은 이 브라우저에만 기억한다.
 import { INK, PICK, START, bones, build, darkAt, lockOf, moleOf } from './pals.js';
 import { Painter } from './mesh.js';
+import { hand, pack, unpack } from './save.js';
 import { esc } from './text.js';
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)'), BOX = 'hub-duo', ko = (s) => `<small lang="ko">(${s})</small>`;
@@ -54,6 +55,7 @@ const sane = (L, i) => { const o = { ...START[i] }; for (const k of Object.keys(
 const recall = () => { let m = {}; try { m = JSON.parse(localStorage.getItem(BOX)) || {}; } catch { /* 못 읽으면 처음으로 */ } return { name: [0, 1].map((i) => String(m.name?.[i] || '').slice(0, 16)), look: [0, 1].map((i) => sane(m.look?.[i], i)), mine: [0, 1].map((i) => !!m.mine?.[i]), low: !!m.low }; };
 
 export function mountDuo(main) {
+  const sent = location.hash.split('/')[2]; if (sent) { const m = unpack(sent); history.replaceState(null, '', '#/duo'); if (m) try { localStorage.setItem(BOX, JSON.stringify(m)); } catch { /* 저장을 막아 둔 브라우저 */ } } // 앱 속 브라우저에서 크롬으로 넘어오면 꾸미던 그대로 잇는다
   const me = recall(); let who = 0, tab = 0, on = true;
   main.innerHTML = `<section class="du">
     <header class="tb-t"><h1 tabindex="-1">Two-piece band</h1></header>
@@ -132,20 +134,17 @@ export function mountDuo(main) {
     return { cv: out, W: out.width, H: out.height, draw(t, loop) { const [view, list] = scene(t, 1600, 1080, loop, ms); if (!loop) for (const o of list) o.blink = 0; p.draw(view, list); g.fillStyle = '#f1f1f1'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(gl, 0, 20 * k, W, 1080 * k); g.drawImage(words, 0, 0); if (low) og.drawImage(cv, 0, 0, out.width, out.height); return loop ? og.getImageData(0, 0, out.width, out.height).data : null; }, end() { p.gl.getExtension('WEBGL_lose_context')?.loseContext(); } };
   }
   const title2 = (ext) => `${me.name.filter(Boolean).map((n) => n.replace(/[\\/:*?"<>|]/g, '')).join('_') || 'two-piece'}.${ext}`;
-  async function hand(file) { // 폰은 공유 창(사진에 저장), PC는 내려받기. 시간이 지나 공유 창이 막히면 false
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); return true; } catch (x) { if (x.name === 'AbortError') return true; if (x.name === 'NotAllowedError') return false; } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); return true;
-  }
-  async function still(b) { b.disabled = true; try { const s = await paper(1600, me.low); s.draw(performance.now() / 1000); s.end(); await hand(new File([await new Promise((r) => { s.cv.toBlob(r, 'image/png'); })], title2('png'), { type: 'image/png' })); } finally { b.disabled = false; } }
+  const give = (file) => hand(file, `#/duo/${pack(me)}`, true); // 시간이 지나 아이폰 공유 창이 막히면 false
+  async function still(b) { b.disabled = true; try { const s = await paper(1600, me.low); s.draw(performance.now() / 1000); s.end(); await give(new File([await new Promise((r) => { s.cv.toBlob(r, 'image/png'); })], title2('png'), { type: 'image/png' })); } finally { b.disabled = false; } }
   let ready = null; const GIFS = `GIF ${ko('저장')}`;
   async function moving(b) {
-    if (ready) { const f = ready; ready = null; b.innerHTML = GIFS; return hand(f); } // 폰에서 한 번 더 눌러 받기
+    if (ready) { const f = ready; ready = null; b.innerHTML = GIFS; return give(f); } // 폰에서 한 번 더 눌러 받기
     b.disabled = true; b.style.minWidth = `${b.offsetWidth}px`; const breath = () => new Promise((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); }); let s = null;
     try {
       b.textContent = 'GIF 0%'; const { Gif } = await import('./gif.js'), n = Math.round((LOOP * 100) / TICK), file = title2('gif'); s = await paper(me.low ? 960 : 800, me.low); const gif = new Gif(s.W, s.H, TICK), at = (i) => s.draw((i / n) * LOOP, LOOP);
       for (let i = 0; i < 6; i++) { gif.look(at(Math.round((i * n) / 6))); await breath(); } gif.choose([[241, 241, 241], [17, 17, 17]]);
       for (let i = 0; i < n; i++) { if (!on) return; gif.add(at(i)); b.textContent = `GIF ${Math.round(((i + 1) / n) * 100)}%`; await breath(); }
-      const f = new File([gif.done()], file, { type: 'image/gif' }); if (await hand(f)) b.innerHTML = GIFS; else { ready = f; b.innerHTML = `Get GIF ${ko('받기')}`; }
+      const f = new File([gif.done()], file, { type: 'image/gif' }); if (await give(f)) b.innerHTML = GIFS; else { ready = f; b.innerHTML = `Get GIF ${ko('받기')}`; }
     } catch (x) { b.innerHTML = GIFS; throw x; } finally { s?.end(); b.disabled = false; b.style.minWidth = ''; }
   }
   $('.du-a').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset.do; if (d === 'png') still(b).catch(() => {}); if (d === 'gif') moving(b).catch(() => {}); if (d === 'low') { rough(!me.low); keep(); } if (d === 'reset') reset(who); if (d === 'shuffle') { me.look[who] = roll(`${Math.random()}`, me.look[1 - who]); me.mine[who] = true; keep(); dress(who); jump(who); panel(); } });
